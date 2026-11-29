@@ -1,0 +1,57 @@
+name: Upnext
+options:
+  bundleIdPrefix: io.github.xenofex7
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Upnext:
+    type: application
+    platform: macOS
+    sources:
+      - Upnext
+    info:
+      path: Upnext/Info.plist
+      properties:
+        CFBundleDisplayName: Upnext
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        NSCalendarsFullAccessUsageDescription: Upnext reads your calendars to show your next meeting in the menu bar.
+    entitlements:
+      path: Upnext/Upnext.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.personal-information.calendars: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.xenofex7.upnext
+        ENABLE_HARDENED_RUNTIME: true
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: false
+  UpnextTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - UpnextTests
+    dependencies:
+      - target: Upnext
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+schemes:
+  Upnext:
+    build:
+      targets:
+        Upnext: all
+        UpnextTests: [test]
+    test:
+      targets:
+        - UpnextTests
