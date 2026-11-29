@@ -48,14 +48,20 @@ struct MenuContentView: View {
         }
     }
 
+    private var launchAtLoginBinding: Binding<Bool> {
+        Binding(
+            get: { launchAtLogin },
+            set: { enabled in
+                try? enabled ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister()
+                launchAtLogin = SMAppService.mainApp.status == .enabled
+            }
+        )
+    }
+
     private var footer: some View {
         HStack {
-            Toggle("Launch at login", isOn: $launchAtLogin)
+            Toggle("Launch at login", isOn: launchAtLoginBinding)
                 .toggleStyle(.checkbox)
-                .onChange(of: launchAtLogin) { _, enabled in
-                    try? enabled ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister()
-                    launchAtLogin = SMAppService.mainApp.status == .enabled
-                }
             Spacer()
             Button("Quit") { NSApplication.shared.terminate(nil) }
         }

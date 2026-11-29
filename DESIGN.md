@@ -11,7 +11,7 @@ Upnext has two surfaces. Both stay native and quiet until a meeting is close.
 
 ## Full-screen reminder
 
-Shown one minute before start, on the main screen, above all windows and spaces.
+Shown one minute before start, on every connected screen, above all windows and spaces.
 
 | Element | Spec |
 |---|---|

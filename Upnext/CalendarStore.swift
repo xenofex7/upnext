@@ -14,6 +14,7 @@ final class CalendarStore {
     private let eventStore = EKEventStore()
     private let reminderLeadTime: TimeInterval = 60
     private var remindedIDs: Set<String> = []
+    private var loadedDay: Date?
     private var timer: Timer?
 
     var nextMeeting: Meeting? {
@@ -25,9 +26,9 @@ final class CalendarStore {
     }
 
     func start() async {
+        guard timer == nil else { return }
         let granted = (try? await eventStore.requestFullAccessToEvents()) ?? false
         access = granted ? .granted : .denied
-        guard granted else { return }
 
         NotificationCenter.default.addObserver(
             forName: .EKEventStoreChanged, object: eventStore, queue: .main
@@ -41,9 +42,11 @@ final class CalendarStore {
     }
 
     private func reload() {
+        guard access == .granted else { return }
         let calendar = Calendar.current
         let startOfDay = calendar.startOfDay(for: Date())
         guard let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay) else { return }
+        loadedDay = startOfDay
 
         let predicate = eventStore.predicateForEvents(withStart: startOfDay, end: endOfDay, calendars: nil)
         todaysMeetings = eventStore.events(matching: predicate)
@@ -55,7 +58,16 @@ final class CalendarStore {
 
     private func tick() {
         now = Date()
-        if let meeting = todaysMeetings.first(where: isImminent), !remindedIDs.contains(meeting.id) {
+        if access != .granted, EKEventStore.authorizationStatus(for: .event) == .fullAccess {
+            access = .granted
+            reload()
+            return
+        }
+        if let loadedDay, loadedDay != Calendar.current.startOfDay(for: now) {
+            reload()
+            return
+        }
+        if let meeting = todaysMeetings.first(where: { isImminent($0) && !remindedIDs.contains($0.id) }) {
             remindedIDs.insert(meeting.id)
             onMeetingImminent?(meeting)
         }
