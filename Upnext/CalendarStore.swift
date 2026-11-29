@@ -27,7 +27,11 @@ final class CalendarStore {
 
     func start() async {
         guard timer == nil else { return }
-        let granted = (try? await eventStore.requestFullAccessToEvents()) ?? false
+        let granted = await withCheckedContinuation { continuation in
+            eventStore.requestFullAccessToEvents { granted, _ in
+                continuation.resume(returning: granted)
+            }
+        }
         access = granted ? .granted : .denied
 
         NotificationCenter.default.addObserver(
