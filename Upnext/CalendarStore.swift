@@ -1,21 +1,33 @@
 import EventKit
 import SwiftUI
 
+struct CalendarInfo: Identifiable, Hashable {
+    let id: String
+    let title: String
+    let source: String
+    let color: Color
+}
+
 @MainActor
 @Observable
 final class CalendarStore {
     enum Access { case unknown, granted, denied }
 
     private(set) var access: Access = .unknown
+    private(set) var calendars: [CalendarInfo] = []
     private(set) var todaysMeetings: [Meeting] = []
     private(set) var now = Date()
     @ObservationIgnored var onMeetingImminent: ((Meeting) -> Void)?
 
-    private let eventStore = EKEventStore()
-    private let reminderLeadTime: TimeInterval = 60
-    private var remindedIDs: Set<String> = []
-    private var loadedDay: Date?
-    private var timer: Timer?
+    @ObservationIgnored private let settings: AppSettings
+    @ObservationIgnored private let eventStore = EKEventStore()
+    @ObservationIgnored private var remindedIDs: Set<String> = []
+    @ObservationIgnored private var loadedDay: Date?
+    @ObservationIgnored private var timer: Timer?
+
+    init(settings: AppSettings) {
+        self.settings = settings
+    }
 
     var nextMeeting: Meeting? {
         todaysMeetings.first { $0.end > now }
@@ -27,12 +39,7 @@ final class CalendarStore {
 
     func start() async {
         guard timer == nil else { return }
-        let granted = await withCheckedContinuation { continuation in
-            eventStore.requestFullAccessToEvents { granted, _ in
-                continuation.resume(returning: granted)
-            }
-        }
-        access = granted ? .granted : .denied
+        await requestAccess()
 
         NotificationCenter.default.addObserver(
             forName: .EKEventStoreChanged, object: eventStore, queue: .main
@@ -45,14 +52,35 @@ final class CalendarStore {
         reload()
     }
 
-    private func reload() {
+    func requestAccess() async {
+        let granted = await withCheckedContinuation { continuation in
+            eventStore.requestFullAccessToEvents { granted, _ in
+                continuation.resume(returning: granted)
+            }
+        }
+        access = granted ? .granted : .denied
+        reload()
+    }
+
+    func reload() {
         guard access == .granted else { return }
         let calendar = Calendar.current
         let startOfDay = calendar.startOfDay(for: Date())
         guard let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay) else { return }
         loadedDay = startOfDay
 
-        let predicate = eventStore.predicateForEvents(withStart: startOfDay, end: endOfDay, calendars: nil)
+        let eventCalendars = eventStore.calendars(for: .event)
+        calendars = eventCalendars
+            .map { CalendarInfo(id: $0.calendarIdentifier, title: $0.title, source: $0.source.title, color: Color(cgColor: $0.cgColor)) }
+            .sorted { ($0.source, $0.title) < ($1.source, $1.title) }
+
+        let included = eventCalendars.filter { !settings.excludedCalendarIDs.contains($0.calendarIdentifier) }
+        guard !included.isEmpty else {
+            todaysMeetings = []
+            tick()
+            return
+        }
+        let predicate = eventStore.predicateForEvents(withStart: startOfDay, end: endOfDay, calendars: included)
         todaysMeetings = eventStore.events(matching: predicate)
             .filter { !$0.isAllDay && $0.status != .canceled && !isDeclined($0) }
             .sorted { $0.startDate < $1.startDate }
@@ -79,7 +107,7 @@ final class CalendarStore {
 
     private func isImminent(_ meeting: Meeting) -> Bool {
         let secondsUntilStart = meeting.start.timeIntervalSince(now)
-        return secondsUntilStart <= reminderLeadTime && secondsUntilStart > -reminderLeadTime
+        return secondsUntilStart <= TimeInterval(settings.leadMinutes * 60) && secondsUntilStart > -60
     }
 
     private func isDeclined(_ event: EKEvent) -> Bool {

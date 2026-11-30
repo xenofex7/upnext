@@ -1,6 +1,10 @@
 # Upnext
 
 <p align="center">
+  <img src="assets/logo.png" alt="Upnext logo" width="160">
+</p>
+
+<p align="center">
   <a href="https://github.com/xenofex7/Upnext/actions/workflows/ci.yml"><img src="https://github.com/xenofex7/Upnext/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/xenofex7/Upnext/blob/main/LICENSE"><img src="https://img.shields.io/github/license/xenofex7/Upnext" alt="license"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white" alt="macOS 14+">
@@ -16,8 +20,11 @@ Upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 - Next meeting and countdown in the menu bar
 - List of today's remaining meetings
 - One-click join for Zoom, Google Meet, Microsoft Teams, Webex, Whereby, Jitsi and FaceTime
-- Full-screen reminder one minute before a meeting starts, hard to miss
-- Works with every calendar macOS knows: iCloud, Google, Exchange, CalDAV
+- Full-screen reminder before a meeting starts, hard to miss
+- Reminder lead time from "at start" up to 10 minutes before
+- Built-in reminder templates plus your own (background, colors, font, size)
+- Choose which calendars to include: iCloud, Google, Exchange, CalDAV
+- Permission status at a glance, with a one-click relaunch
 - Hides cancelled, declined and all-day events
 - Launch at login
 
@@ -45,6 +52,7 @@ Run the `Upnext` scheme. On first launch macOS asks for calendar access, allow i
 
 - Click the menu bar item to see today's meetings and join one.
 - When the full-screen reminder appears, press `Return` to join or `Esc` to dismiss.
+- Open Settings from the menu to pick calendars, lead time and reminder template. Use "Show test reminder" in the Appearance tab to try a template.
 - Calendars you want to include must be set up in the macOS Calendar app or in System Settings > Internet Accounts.
 
 ## Development

@@ -5,7 +5,7 @@ import SwiftUI
 final class ReminderController {
     private var panels: [NSPanel] = []
 
-    func show(_ meeting: Meeting) {
+    func show(_ meeting: Meeting, template: ReminderTemplate) {
         dismiss()
         panels = NSScreen.screens.map { screen in
             let panel = ReminderPanel(
@@ -20,7 +20,7 @@ final class ReminderController {
             panel.backgroundColor = .clear
             panel.hidesOnDeactivate = false
             panel.contentView = NSHostingView(
-                rootView: ReminderView(meeting: meeting) { [weak self] in self?.dismiss() }
+                rootView: ReminderView(meeting: meeting, template: template) { [weak self] in self?.dismiss() }
             )
             panel.setFrame(screen.frame, display: true)
             panel.orderFrontRegardless()

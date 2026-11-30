@@ -1,9 +1,7 @@
-import ServiceManagement
 import SwiftUI
 
 struct MenuContentView: View {
     let store: CalendarStore
-    @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -48,20 +46,12 @@ struct MenuContentView: View {
         }
     }
 
-    private var launchAtLoginBinding: Binding<Bool> {
-        Binding(
-            get: { launchAtLogin },
-            set: { enabled in
-                try? enabled ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister()
-                launchAtLogin = SMAppService.mainApp.status == .enabled
-            }
-        )
-    }
-
     private var footer: some View {
         HStack {
-            Toggle("Launch at login", isOn: launchAtLoginBinding)
-                .toggleStyle(.checkbox)
+            SettingsLink {
+                Text("Settings…")
+            }
+            .simultaneousGesture(TapGesture().onEnded { NSApplication.shared.activate() })
             Spacer()
             Button("Quit") { NSApplication.shared.terminate(nil) }
         }

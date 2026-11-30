@@ -11,16 +11,23 @@ struct UpnextApp: App {
             MenuBarLabel(store: appDelegate.store)
         }
         .menuBarExtraStyle(.window)
+
+        Settings {
+            SettingsView(settings: appDelegate.settings, store: appDelegate.store, reminder: appDelegate.reminder)
+        }
     }
 }
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    let store = CalendarStore()
-    private let reminder = ReminderController()
+    let settings = AppSettings()
+    let reminder = ReminderController()
+    lazy var store = CalendarStore(settings: settings)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        store.onMeetingImminent = { [reminder] in reminder.show($0) }
+        store.onMeetingImminent = { [settings, reminder] meeting in
+            reminder.show(meeting, template: settings.selectedTemplate)
+        }
         Task { await store.start() }
     }
 }

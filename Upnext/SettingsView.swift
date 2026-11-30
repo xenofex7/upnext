@@ -1,0 +1,368 @@
+import EventKit
+import ServiceManagement
+import SwiftUI
+
+struct SettingsView: View {
+    let settings: AppSettings
+    let store: CalendarStore
+    let reminder: ReminderController
+
+    var body: some View {
+        TabView {
+            GeneralSettingsView(settings: settings)
+                .tabItem { Label("General", systemImage: "gearshape") }
+            CalendarSettingsView(settings: settings, store: store)
+                .tabItem { Label("Calendars", systemImage: "calendar") }
+            AppearanceSettingsView(settings: settings, reminder: reminder)
+                .tabItem { Label("Appearance", systemImage: "paintbrush") }
+            PermissionsSettingsView(store: store)
+                .tabItem { Label("Permissions", systemImage: "lock.shield") }
+            AboutView()
+                .tabItem { Label("About", systemImage: "info.circle") }
+        }
+        .frame(width: 560, height: 460)
+        .onAppear { NSApplication.shared.activate() }
+    }
+}
+
+private struct GeneralSettingsView: View {
+    @Bindable var settings: AppSettings
+    @State private var launchAtLogin = Self.isLaunchAtLoginOn
+
+    private static var isLaunchAtLoginOn: Bool {
+        [.enabled, .requiresApproval].contains(SMAppService.mainApp.status)
+    }
+
+    var body: some View {
+        Form {
+            Picker("Show reminder", selection: $settings.leadMinutes) {
+                ForEach(AppSettings.leadTimeOptions, id: \.self) { minutes in
+                    Text(minutes == 0 ? "When the meeting starts" : "\(minutes) min before").tag(minutes)
+                }
+            }
+            Toggle("Launch at login", isOn: Binding(
+                get: { launchAtLogin },
+                set: { enabled in
+                    try? enabled ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister()
+                    launchAtLogin = Self.isLaunchAtLoginOn
+                }
+            ))
+            if SMAppService.mainApp.status == .requiresApproval {
+                Text("Waiting for approval in System Settings > General > Login Items.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .formStyle(.grouped)
+        .onAppear { launchAtLogin = Self.isLaunchAtLoginOn }
+    }
+}
+
+private struct CalendarSettingsView: View {
+    @Bindable var settings: AppSettings
+    let store: CalendarStore
+
+    private var sources: [String] {
+        Array(Set(store.calendars.map(\.source))).sorted()
+    }
+
+    var body: some View {
+        Form {
+            if store.calendars.isEmpty {
+                Text("No calendars available. Check the Permissions tab.")
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(sources, id: \.self) { source in
+                Section(source) {
+                    ForEach(store.calendars.filter { $0.source == source }) { calendar in
+                        Toggle(isOn: binding(for: calendar)) {
+                            HStack(spacing: 8) {
+                                Circle().fill(calendar.color).frame(width: 10, height: 10)
+                                Text(calendar.title)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .formStyle(.grouped)
+    }
+
+    private func binding(for calendar: CalendarInfo) -> Binding<Bool> {
+        Binding(
+            get: { !settings.excludedCalendarIDs.contains(calendar.id) },
+            set: { included in
+                if included {
+                    settings.excludedCalendarIDs.remove(calendar.id)
+                } else {
+                    settings.excludedCalendarIDs.insert(calendar.id)
+                }
+                store.reload()
+            }
+        )
+    }
+}
+
+private struct AppearanceSettingsView: View {
+    @Bindable var settings: AppSettings
+    let reminder: ReminderController
+    @State private var editing: ReminderTemplate?
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 16) {
+            VStack(alignment: .leading, spacing: 8) {
+                List(selection: $settings.templateID) {
+                    Section("Built-in") {
+                        ForEach(ReminderTemplate.builtIns) { Text($0.name).tag($0.id) }
+                    }
+                    if !settings.customTemplates.isEmpty {
+                        Section("Custom") {
+                            ForEach(settings.customTemplates) { Text($0.name).tag($0.id) }
+                        }
+                    }
+                }
+                .frame(width: 170)
+
+                HStack {
+                    Button("New") {
+                        editing = settings.selectedTemplate.duplicated(named: "My template")
+                    }
+                    Button("Edit") { editing = settings.selectedTemplate }
+                        .disabled(settings.selectedTemplate.isBuiltIn)
+                    Button("Delete") { settings.delete(settings.selectedTemplate) }
+                        .disabled(settings.selectedTemplate.isBuiltIn)
+                }
+                .controlSize(.small)
+            }
+
+            VStack(alignment: .leading, spacing: 12) {
+                ReminderPreview(template: settings.selectedTemplate)
+                Button("Show test reminder") {
+                    reminder.show(.sample(), template: settings.selectedTemplate)
+                }
+            }
+        }
+        .padding()
+        .sheet(item: $editing) { template in
+            TemplateEditor(template: template) { saved in
+                settings.save(saved)
+                settings.templateID = saved.id
+            }
+        }
+    }
+}
+
+private struct ReminderPreview: View {
+    let template: ReminderTemplate
+
+    var body: some View {
+        ReminderView(meeting: .sample(), template: template, isInteractive: false) {}
+            .frame(width: 1280, height: 800)
+            .scaleEffect(0.27)
+            .frame(width: 1280 * 0.27, height: 800 * 0.27)
+            .background(Color.gray.opacity(0.4))
+            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .allowsHitTesting(false)
+    }
+}
+
+private struct TemplateEditor: View {
+    @State var template: ReminderTemplate
+    let onSave: (ReminderTemplate) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(alignment: .top, spacing: 16) {
+                Form {
+                    TextField("Name", text: $template.name)
+                    Picker("Background", selection: $template.background) {
+                        ForEach(ReminderTemplate.Background.allCases) { Text($0.label).tag($0) }
+                    }
+                    if template.background == .solid {
+                        ColorPicker("Background color", selection: colorBinding(\.solidColor), supportsOpacity: false)
+                    }
+                    ColorPicker("Text color", selection: colorBinding(\.textColor), supportsOpacity: false)
+                    Picker("Font", selection: $template.fontStyle) {
+                        ForEach(ReminderTemplate.FontStyle.allCases) { Text($0.label).tag($0) }
+                    }
+                    Slider(value: $template.titleSize, in: 32...112, step: 4) {
+                        Text("Title size")
+                    }
+                    Toggle("Show countdown", isOn: $template.showCountdown)
+                    Toggle("Show calendar color accent", isOn: $template.showAccent)
+                }
+                .formStyle(.grouped)
+                .frame(width: 320)
+
+                ReminderPreview(template: template)
+                    .padding(.top, 20)
+            }
+            Divider()
+            HStack {
+                Spacer()
+                Button("Cancel") { dismiss() }
+                    .keyboardShortcut(.cancelAction)
+                Button("Save") {
+                    onSave(template)
+                    dismiss()
+                }
+                .keyboardShortcut(.defaultAction)
+                .disabled(template.name.trimmingCharacters(in: .whitespaces).isEmpty)
+            }
+            .padding()
+        }
+        .frame(width: 720)
+    }
+
+    private func colorBinding(_ keyPath: WritableKeyPath<ReminderTemplate, RGBColor>) -> Binding<Color> {
+        Binding(
+            get: { template[keyPath: keyPath].color },
+            set: { template[keyPath: keyPath] = RGBColor($0) }
+        )
+    }
+}
+
+private struct PermissionsSettingsView: View {
+    let store: CalendarStore
+    @State private var calendarStatus = EKEventStore.authorizationStatus(for: .event)
+    @State private var loginStatus = SMAppService.mainApp.status
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Form {
+            Section {
+                PermissionRow(
+                    title: "Calendar full access",
+                    detail: calendarDetail,
+                    isGranted: calendarStatus == .fullAccess
+                ) {
+                    if calendarStatus == .notDetermined {
+                        Button("Request access") {
+                            Task {
+                                await store.requestAccess()
+                                refresh()
+                            }
+                        }
+                    } else if calendarStatus != .fullAccess {
+                        Button("Open System Settings") {
+                            open("x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars")
+                        }
+                    }
+                }
+                PermissionRow(
+                    title: "Launch at login",
+                    detail: loginDetail,
+                    isGranted: loginStatus == .enabled
+                ) {
+                    if loginStatus == .requiresApproval {
+                        Button("Open System Settings") {
+                            SMAppService.openSystemSettingsLoginItems()
+                        }
+                    }
+                }
+            } footer: {
+                Text("Changed a permission in System Settings? Relaunch Upnext to apply it.")
+                    .foregroundStyle(.secondary)
+            }
+            Section {
+                Button("Relaunch Upnext", action: relaunch)
+            }
+        }
+        .formStyle(.grouped)
+        .onAppear(perform: refresh)
+        .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in refresh() }
+    }
+
+    private var calendarDetail: String {
+        switch calendarStatus {
+        case .fullAccess: "Upnext can read all your calendars."
+        case .notDetermined: "Upnext has not asked for access yet."
+        case .writeOnly: "Only write access granted. Upnext needs full access."
+        default: "Access denied. Enable Upnext under Privacy & Security > Calendars."
+        }
+    }
+
+    private var loginDetail: String {
+        switch loginStatus {
+        case .enabled: "Upnext starts when you log in."
+        case .requiresApproval: "Waiting for approval in System Settings > General > Login Items."
+        default: "Off. Turn it on in the General tab."
+        }
+    }
+
+    private func refresh() {
+        calendarStatus = EKEventStore.authorizationStatus(for: .event)
+        loginStatus = SMAppService.mainApp.status
+    }
+
+    private func open(_ string: String) {
+        if let url = URL(string: string) { openURL(url) }
+    }
+
+    private func relaunch() {
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.createsNewApplicationInstance = true
+        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { app, error in
+            guard app != nil, error == nil else { return }
+            DispatchQueue.main.async { NSApplication.shared.terminate(nil) }
+        }
+    }
+}
+
+private struct PermissionRow<Actions: View>: View {
+    let title: String
+    let detail: String
+    let isGranted: Bool
+    @ViewBuilder let actions: () -> Actions
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: isGranted ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
+                .foregroundStyle(isGranted ? .green : .orange)
+                .font(.title3)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                Text(detail).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            actions()
+        }
+    }
+}
+
+private struct AboutView: View {
+    private let repository = URL(string: "https://github.com/xenofex7/Upnext")!
+    private let license = URL(string: "https://github.com/xenofex7/Upnext/blob/main/LICENSE")!
+
+    private var version: String {
+        let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "-"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "-"
+        return "Version \(short) (\(build))"
+    }
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Image(nsImage: NSApplication.shared.applicationIconImage)
+                .resizable()
+                .frame(width: 96, height: 96)
+            Text("Upnext").font(.title.bold())
+            Text(version).foregroundStyle(.secondary)
+            Text("Keeps your next meeting in sight. Reads local calendars only, no accounts, no tracking.")
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 360)
+                .padding(.top, 4)
+            HStack(spacing: 16) {
+                Link("GitHub", destination: repository)
+                Link("MIT License", destination: license)
+            }
+            .padding(.top, 8)
+            Text("Inspired by MeetingBar and In Your Face.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .padding(.top, 12)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding()
+    }
+}

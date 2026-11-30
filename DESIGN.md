@@ -9,9 +9,19 @@ Upnext has two surfaces. Both stay native and quiet until a meeting is close.
 - Popover (300 pt wide): "Today" list with calendar color bar, title, time range and a `Join` button when a link is found.
 - System controls and system fonts only. No custom colors in the popover.
 
+## App icon
+
+Dark indigo squircle, white calendar tile, violet capsule badge with a right arrow ("up next"). Source: `assets/logo.png` (1024 px), sizes in `Upnext/Assets.xcassets/AppIcon.appiconset`.
+
+## Settings
+
+Standard macOS settings window with tabs: General, Calendars, Appearance, Permissions, About. System controls only, grouped forms. Permission rows use a green check when granted and an orange exclamation mark otherwise.
+
 ## Full-screen reminder
 
-Shown one minute before start, on every connected screen, above all windows and spaces.
+Shown at the configured lead time (default one minute) before start, on every connected screen, above all windows and spaces. Its look comes from a template: built-in `Midnight` (default, spec below), `Daylight`, `Calendar color`, `Minimal`, or a custom one (background, colors, font, title size, countdown, accent).
+
+Midnight:
 
 | Element | Spec |
 |---|---|
