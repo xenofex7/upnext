@@ -25,6 +25,7 @@ struct SettingsView: View {
                 .tabItem { Label("About", systemImage: "info.circle") }
         }
         .frame(width: 560, height: 500)
+        .toolbarBackground(.visible, for: .windowToolbar)
         .onAppear { NSApplication.shared.activate() }
     }
 }
