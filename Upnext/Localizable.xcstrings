@@ -631,6 +631,41 @@
         }
       }
     },
+    "Continue" : {
+      "comment" : "What's new: close button",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        }
+      }
+    },
     "Custom template, editable and stored on this Mac." : {
       "comment" : "Appearance settings footer when a custom template is selected.",
       "localizations" : {
@@ -911,6 +946,41 @@
         }
       }
     },
+    "Fixed" : {
+      "comment" : "What's new: group of bug fixes",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behoben"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrigé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risolto"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corregido"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrigido"
+          }
+        }
+      }
+    },
     "Font" : {
       "comment" : "Template editor picker label for the font style.",
       "localizations" : {
@@ -985,6 +1055,41 @@
       "comment" : "About page link to the GitHub repository. Brand name.",
       "shouldTranslate" : false
     },
+    "Here is what changed since you last opened upnext." : {
+      "comment" : "What's new subtitle after an update",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das hat sich seit Deinem letzten Start von upnext geändert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voici ce qui a changé depuis votre dernière ouverture d'upnext."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ecco cosa è cambiato dall'ultima volta che hai aperto upnext."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto es lo que ha cambiado desde la última vez que abriste upnext."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veja o que mudou desde a última vez que você abriu o upnext."
+          }
+        }
+      }
+    },
     "Hidden while screen sharing" : {
       "comment" : "Menu bar popover headline while meetings are hidden during screen sharing.",
       "localizations" : {
@@ -1051,6 +1156,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meetings während Bildschirmfreigabe ausblenden"
+          }
+        }
+      }
+    },
+    "Improved" : {
+      "comment" : "What's new: group of changed features",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbessert"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amélioré"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Migliorato"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mejorado"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melhorado"
           }
         }
       }
@@ -1191,6 +1331,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Behält Dein nächstes Meeting im Blick. Liest nur lokale Kalender, keine Konten, kein Tracking."
+          }
+        }
+      }
+    },
+    "Language" : {
+      "comment" : "General tab: app language picker",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingua"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma"
           }
         }
       }
@@ -1506,6 +1681,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Name"
+          }
+        }
+      }
+    },
+    "New" : {
+      "comment" : "What's new: group of added features",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novità"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuevo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo"
           }
         }
       }
@@ -2066,6 +2276,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "upnext neu starten"
+          }
+        }
+      }
+    },
+    "Relaunch upnext to apply the language." : {
+      "comment" : "General tab: hint after changing the language",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte upnext neu, um die Sprache zu übernehmen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relancez upnext pour appliquer la langue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riavvia upnext per applicare la lingua."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinicia upnext para aplicar el idioma."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reabra o upnext para aplicar o idioma."
           }
         }
       }
@@ -2735,6 +2980,41 @@
         }
       }
     },
+    "System default" : {
+      "comment" : "General tab: language follows macOS",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemstandard"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langue du système"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingua di sistema"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma del sistema"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma do sistema"
+          }
+        }
+      }
+    },
     "Text color" : {
       "comment" : "Template editor color picker label for the text color.",
       "localizations" : {
@@ -2945,6 +3225,41 @@
         }
       }
     },
+    "Version %@" : {
+      "comment" : "What's new: heading per release",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión %@"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão %@"
+          }
+        }
+      }
+    },
     "Version %@ (%@)" : {
       "comment" : "About page version line. First %@ is the version number, second %@ is the build number.",
       "localizations" : {
@@ -3050,6 +3365,76 @@
         }
       }
     },
+    "Welcome to upnext" : {
+      "comment" : "What's new window title on first launch",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei upnext"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenue dans upnext"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benvenuto in upnext"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te damos la bienvenida a upnext"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boas-vindas ao upnext"
+          }
+        }
+      }
+    },
+    "What's new in upnext" : {
+      "comment" : "What's new window title after an update",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu in upnext"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveautés d'upnext"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novità di upnext"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novedades de upnext"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novidades do upnext"
+          }
+        }
+      }
+    },
     "When the meeting starts" : {
       "comment" : "Lead time option in the Show reminder picker (General settings): reminder at meeting start.",
       "localizations" : {
@@ -3116,6 +3501,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Während Dein Bildschirm geteilt, aufgenommen oder synchronisiert wird, zeigt die Menüleiste nur \"Als Nächstes\" und Vollbild-Erinnerungen werden übersprungen."
+          }
+        }
+      }
+    },
+    "Your next meeting stays in the menu bar. Here is what this version brings." : {
+      "comment" : "What's new subtitle on first launch",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein nächster Termin bleibt in der Menüleiste. Das bringt diese Version."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre prochaine réunion reste dans la barre des menus. Voici ce qu'apporte cette version."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua prossima riunione resta nella barra dei menu. Ecco le novità di questa versione."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu próxima reunión se queda en la barra de menús. Esto es lo que trae esta versión."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua próxima reunião fica na barra de menus. Veja o que esta versão traz."
           }
         }
       }

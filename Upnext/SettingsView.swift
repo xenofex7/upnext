@@ -37,6 +37,19 @@ private struct GeneralSettingsView: View {
     let notifier: MeetingNotifier
     @State private var launchAtLogin = Self.isLaunchAtLoginOn
     @State private var notificationsDenied = false
+    @State private var language = Self.storedLanguage
+    @State private var languageChanged = false
+
+    private static let languages: [(code: String, name: String)] = [
+        ("en", "English"), ("de", "Deutsch"), ("fr", "Français"),
+        ("it", "Italiano"), ("es", "Español"), ("pt", "Português"),
+    ]
+
+    private static var storedLanguage: String {
+        let domain = UserDefaults.standard.persistentDomain(forName: Bundle.main.bundleIdentifier ?? "")
+        let code = (domain?["AppleLanguages"] as? [String])?.first.map { String($0.prefix(2)) } ?? ""
+        return languages.contains { $0.code == code } ? code : ""
+    }
 
     private static var isLaunchAtLoginOn: Bool {
         [.enabled, .requiresApproval].contains(SMAppService.mainApp.status)
@@ -60,6 +73,32 @@ private struct GeneralSettingsView: View {
                     launchAtLogin = Self.isLaunchAtLoginOn
                 }
             ))
+            Picker("Language", selection: Binding(
+                get: { language },
+                set: { code in
+                    language = code
+                    if code.isEmpty {
+                        UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+                    } else {
+                        UserDefaults.standard.set([code], forKey: "AppleLanguages")
+                    }
+                    languageChanged = true
+                }
+            )) {
+                Text("System default").tag("")
+                ForEach(Self.languages, id: \.code) { language in
+                    Text(verbatim: language.name).tag(language.code)
+                }
+            }
+            if languageChanged {
+                HStack {
+                    Text("Relaunch upnext to apply the language.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Relaunch upnext", action: relaunchApp)
+                }
+            }
             if SMAppService.mainApp.status == .requiresApproval {
                 Text("Waiting for approval in System Settings > General > Login Items.")
                     .font(.caption)
@@ -404,7 +443,7 @@ private struct PermissionsSettingsView: View {
                     .foregroundStyle(.secondary)
             }
             Section {
-                Button("Relaunch upnext", action: relaunch)
+                Button("Relaunch upnext", action: relaunchApp)
             }
         }
         .formStyle(.grouped)
@@ -447,14 +486,15 @@ private struct PermissionsSettingsView: View {
         if let url = URL(string: string) { openURL(url) }
     }
 
-    private func relaunch() {
+}
+
+private func relaunchApp() {
         let configuration = NSWorkspace.OpenConfiguration()
         configuration.createsNewApplicationInstance = true
         NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { @Sendable app, error in
             guard app != nil, error == nil else { return }
             Task { @MainActor in NSApplication.shared.terminate(nil) }
         }
-    }
 }
 
 private struct PermissionRow<Actions: View>: View {

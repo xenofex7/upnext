@@ -31,6 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let reminder = ReminderController()
     let updater = UpdaterModel()
     let notifier = MeetingNotifier()
+    lazy var whatsNew = WhatsNewController(settings: settings)
     lazy var store = CalendarStore(settings: settings)
     lazy var screenShare = ScreenShareMonitor(settings: settings)
 
@@ -48,6 +49,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         screenShare.onHideMeetings = { [reminder] in reminder.dismiss() }
         screenShare.start()
-        Task { await store.start() }
+        Task {
+            await store.start()
+            whatsNew.showIfNeeded()
+        }
     }
 }

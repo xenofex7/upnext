@@ -21,6 +21,8 @@ targets:
     productName: upnext
     sources:
       - Upnext
+      - path: CHANGELOG.md
+        buildPhase: resources
     dependencies:
       - package: Sparkle
     info:

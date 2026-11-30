@@ -1,0 +1,846 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "App available in English, German, French, Italian, Spanish and Portuguese" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App disponible en anglais, allemand, français, italien, espagnol et portugais"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App verfügbar auf Englisch, Deutsch, Französisch, Italienisch, Spanisch und Portugiesisch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App disponible en inglés, alemán, francés, italiano, español y portugués"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App disponível em inglês, alemão, francês, italiano, espanhol e português"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App disponibile in inglese, tedesco, francese, italiano, spagnolo e portoghese"
+          }
+        }
+      }
+    },
+    "App icon and menu bar glyph when no meeting is left today" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icône de l'app et symbole dans la barre des menus lorsqu'il ne reste aucune réunion aujourd'hui"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Symbol und Menüleisten-Symbol, wenn heute kein Meeting mehr ansteht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icono de la app e icono de la barra de menús cuando no quedan reuniones hoy"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ícone do app e símbolo na barra de menus quando não houver mais reuniões hoje"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icona dell'app e simbolo nella barra dei menu quando oggi non ci sono più riunioni"
+          }
+        }
+      }
+    },
+    "App name is now written in lowercase as \"upnext\"" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nom de l'app s'écrit désormais en minuscules : \"upnext\""
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der App-Name wird jetzt kleingeschrieben: \"upnext\""
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El nombre de la app ahora se escribe en minúsculas: \"upnext\""
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O nome do app agora é escrito em minúsculas como \"upnext\""
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il nome dell'app ora è scritto in minuscolo: \"upnext\""
+          }
+        }
+      }
+    },
+    "Changelog with the history of all versions, linked from the About tab" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journal des modifications avec l'historique de toutes les versions, accessible depuis l'onglet À propos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungsprotokoll mit dem Verlauf aller Versionen, verlinkt im Tab Über"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro de cambios con el historial de todas las versiones, enlazado desde la pestaña Acerca de"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Histórico de alterações com todas as versões, com link na aba Sobre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro delle modifiche con la cronologia di tutte le versioni, accessibile dal pannello Info"
+          }
+        }
+      }
+    },
+    "Crash on launch after granting calendar access" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plantage au lancement après l'autorisation d'accès aux calendriers"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absturz beim Start nach dem Erteilen des Kalenderzugriffs behoben"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cierre inesperado al abrir la app tras conceder acceso al calendario"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha ao abrir o app depois de conceder acesso ao calendário"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arresto anomalo all'avvio dopo aver concesso l'accesso al calendario"
+          }
+        }
+      }
+    },
+    "Full-screen reminder fades and zooms in smoothly and fades out when closed" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le rappel plein écran apparaît avec un fondu et un zoom fluides, puis disparaît en fondu à la fermeture"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollbild-Erinnerung wird sanft ein- und herangezoomt und beim Schliessen ausgeblendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El recordatorio a pantalla completa aparece con un fundido y zoom suaves, y se desvanece al cerrarlo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O lembrete em tela cheia aparece com transição e zoom suaves e desaparece gradualmente ao fechar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il promemoria a schermo intero appare con una dissolvenza e uno zoom fluidi e scompare con una dissolvenza alla chiusura"
+          }
+        }
+      }
+    },
+    "Full-screen reminder on all screens shortly before a meeting starts, covering all meetings starting at the same time" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappel plein écran sur tous les écrans peu avant le début d'une réunion, regroupant toutes les réunions qui commencent en même temps"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollbild-Erinnerung auf allen Bildschirmen kurz vor Meetingbeginn, mit allen Meetings, die gleichzeitig beginnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordatorio a pantalla completa en todas las pantallas poco antes de que empiece una reunión, que incluye todas las reuniones que empiezan a la misma hora"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembrete em tela cheia em todas as telas pouco antes de uma reunião começar, incluindo todas as reuniões que começam no mesmo horário"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promemoria a schermo intero su tutti gli schermi poco prima dell'inizio di una riunione, comprese tutte le riunioni che iniziano alla stessa ora"
+          }
+        }
+      }
+    },
+    "In-app updates with automatic update checks and a \"Check for Updates\" button in settings and About" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mises à jour intégrées avec recherche automatique et bouton \"Rechercher les mises à jour\" dans les Réglages et l'onglet À propos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates direkt in der App mit automatischer Suche nach Updates und der Taste \"Nach Updates suchen\" in den Einstellungen und im Tab Über"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizaciones dentro de la app con búsqueda automática de actualizaciones y un botón \"Buscar actualizaciones\" en Ajustes y en Acerca de"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualizações no app com verificação automática e um botão \"Buscar Atualizações\" nos Ajustes e em Sobre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamenti integrati nell'app con controllo automatico e pulsante \"Controlla aggiornamenti\" nelle Impostazioni e in Info"
+          }
+        }
+      }
+    },
+    "Installer DMG with background image and Applications shortcut for drag-and-drop install" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DMG d'installation avec image de fond et raccourci vers Applications pour une installation par glisser-déposer"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installations-DMG mit Hintergrundbild und Verknüpfung zum Ordner Programme für die Installation per Drag-and-drop"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DMG de instalación con imagen de fondo y acceso directo a Aplicaciones para instalar arrastrando y soltando"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DMG de instalação com imagem de fundo e atalho para Aplicativos para instalar arrastando e soltando"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DMG di installazione con immagine di sfondo e collegamento ad Applicazioni per installare trascinando"
+          }
+        }
+      }
+    },
+    "Join button in the test reminder no longer opens the sample link" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le bouton Rejoindre du rappel de test n'ouvre plus le lien d'exemple"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Taste Beitreten in der Test-Erinnerung öffnet den Beispiel-Link nicht mehr"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El botón Unirse del recordatorio de prueba ya no abre el enlace de ejemplo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O botão Entrar no lembrete de teste não abre mais o link de exemplo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il pulsante Partecipa nel promemoria di prova non apre più il link di esempio"
+          }
+        }
+      }
+    },
+    "Language setting in the General tab" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglage de la langue dans l'onglet Général"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spracheinstellung im Tab Allgemein"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste de idioma en la pestaña General"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste de idioma na aba Geral"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazione della lingua nel pannello Generali"
+          }
+        }
+      }
+    },
+    "Meeting link detection for Zoom, Google Meet, Teams, Webex, Whereby, Jitsi and FaceTime" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détection des liens de réunion pour Zoom, Google Meet, Teams, Webex, Whereby, Jitsi et FaceTime"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erkennung von Meeting-Links für Zoom, Google Meet, Teams, Webex, Whereby, Jitsi und FaceTime"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detección de enlaces de reunión para Zoom, Google Meet, Teams, Webex, Whereby, Jitsi y FaceTime"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detecção de links de reunião para Zoom, Google Meet, Teams, Webex, Whereby, Jitsi e FaceTime"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riconoscimento dei link alle riunioni per Zoom, Google Meet, Teams, Webex, Whereby, Jitsi e FaceTime"
+          }
+        }
+      }
+    },
+    "Meeting list popup no longer grows empty space above and below over the day" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La liste des réunions n'accumule plus d'espace vide en haut et en bas au fil de la journée"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Popup mit der Meetingliste bekommt im Laufe des Tages keinen leeren Platz oben und unten mehr"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La lista de reuniones ya no acumula espacio vacío arriba y abajo a lo largo del día"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A lista de reuniões não acumula mais espaço vazio acima e abaixo ao longo do dia"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il popup con l'elenco delle riunioni non accumula più spazio vuoto sopra e sotto nel corso della giornata"
+          }
+        }
+      }
+    },
+    "Menu bar app showing the next meeting with a countdown and today's meeting list from your macOS calendars" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App de la barre des menus affichant la prochaine réunion avec un compte à rebours et la liste des réunions du jour issues de vos calendriers macOS"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menüleisten-App, die das nächste Meeting mit Countdown und die heutigen Meetings aus Deinen macOS-Kalendern anzeigt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App para la barra de menús que muestra la próxima reunión con una cuenta atrás y la lista de reuniones de hoy de tus calendarios de macOS"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App da barra de menus que mostra a próxima reunião com contagem regressiva e a lista de reuniões de hoje dos seus calendários do macOS"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App nella barra dei menu che mostra la prossima riunione con un conto alla rovescia e l'elenco delle riunioni di oggi dai calendari di macOS"
+          }
+        }
+      }
+    },
+    "Notification permission status in the Permissions tab" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État de l'autorisation des notifications dans l'onglet Autorisations"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status der Mitteilungsberechtigung im Tab Berechtigungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado del permiso de notificaciones en la pestaña Permisos"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status da permissão de notificações na aba Permissões"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato dell'autorizzazione alle notifiche nel pannello Autorizzazioni"
+          }
+        }
+      }
+    },
+    "Optional notifications at each event's calendar alert times, off by default and skipped while privacy mode is active" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications facultatives aux heures d'alerte de chaque événement du calendrier, désactivées par défaut et ignorées lorsque le mode confidentialité est actif"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optionale Mitteilungen zu den Erinnerungszeiten der Kalenderereignisse, standardmässig aus und im Privatmodus unterdrückt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificaciones opcionales a la hora de las alertas de calendario de cada evento, desactivadas por omisión y omitidas mientras el modo de privacidad está activo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificações opcionais nos horários de alerta de cada evento do calendário, desativadas por padrão e omitidas enquanto o modo de privacidade estiver ativo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifiche opzionali agli orari di avviso di ogni evento del calendario, disattivate per impostazione predefinita e saltate quando la modalità privacy è attiva"
+          }
+        }
+      }
+    },
+    "Privacy mode that hides meetings while screen sharing, mirroring or recording" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode confidentialité qui masque les réunions pendant le partage d'écran, la recopie vidéo ou l'enregistrement"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privatmodus, der Meetings während Bildschirmfreigabe, Bildschirmsynchronisierung oder Aufnahme ausblendet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de privacidad que oculta las reuniones al compartir, duplicar o grabar la pantalla"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de privacidade que oculta as reuniões durante compartilhamento, espelhamento ou gravação da tela"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità privacy che nasconde le riunioni durante la condivisione, la duplicazione o la registrazione dello schermo"
+          }
+        }
+      }
+    },
+    "Release script that records every new version in the changelog" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Script de publication qui consigne chaque nouvelle version dans le journal des modifications"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Release-Skript, das jede neue Version im Änderungsprotokoll festhält"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Script de publicación que registra cada nueva versión en el registro de cambios"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Script de lançamento que registra cada nova versão no histórico de alterações"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Script di rilascio che registra ogni nuova versione nel registro delle modifiche"
+          }
+        }
+      }
+    },
+    "Reminder templates with thumbnails and a custom template editor with preview" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modèles de rappel avec vignettes et éditeur de modèles personnalisés avec aperçu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungsvorlagen mit Vorschaubildern und ein Editor für eigene Vorlagen mit Vorschau"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plantillas de recordatorio con miniaturas y un editor de plantillas personalizadas con vista previa"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelos de lembrete com miniaturas e um editor de modelos personalizados com pré-visualização"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelli di promemoria con miniature e un editor di modelli personalizzati con anteprima"
+          }
+        }
+      }
+    },
+    "Removed the duplicate update button from the About tab" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suppression du bouton de mise à jour en double dans l'onglet À propos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doppelte Update-Taste im Tab Über entfernt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se eliminó el botón de actualización duplicado de la pestaña Acerca de"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removido o botão de atualização duplicado da aba Sobre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimosso il pulsante di aggiornamento duplicato dal pannello Info"
+          }
+        }
+      }
+    },
+    "Settings for calendars, reminder lead time, launch at login and permissions" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages pour les calendriers, le délai du rappel, l'ouverture à la connexion et les autorisations"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen für Kalender, Vorlaufzeit der Erinnerung, Start bei der Anmeldung und Berechtigungen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes para calendarios, antelación del recordatorio, abrir al iniciar sesión y permisos"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes para calendários, antecedência do lembrete, abrir ao iniciar sessão e permissões"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni per calendari, anticipo del promemoria, apertura al login e autorizzazioni"
+          }
+        }
+      }
+    },
+    "Settings toolbar keeps the same look when switching tabs" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barre d'outils des Réglages garde le même aspect lors du changement d'onglet"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Symbolleiste der Einstellungen sieht beim Wechseln der Tabs immer gleich aus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barra de herramientas de Ajustes mantiene el mismo aspecto al cambiar de pestaña"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A barra de ferramentas dos Ajustes mantém a mesma aparência ao trocar de aba"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barra degli strumenti delle Impostazioni mantiene lo stesso aspetto quando si cambia pannello"
+          }
+        }
+      }
+    },
+    "Signed and notarized DMG download" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargement DMG signé et notarié"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signierter und notarisierter DMG-Download"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descarga del DMG firmada y notarizada"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download do DMG assinado e notarizado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download DMG firmato e autenticato da Apple"
+          }
+        }
+      }
+    },
+    "Welcome screen on first launch and a summary of what's new after each update, in every supported language" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écran de bienvenue au premier lancement et résumé des nouveautés après chaque mise à jour, dans toutes les langues prises en charge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommensbildschirm beim ersten Start und eine Übersicht der Neuerungen nach jedem Update, in allen unterstützten Sprachen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pantalla de bienvenida al abrir la app por primera vez y un resumen de las novedades tras cada actualización, en todos los idiomas compatibles"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela de boas-vindas na primeira abertura e um resumo das novidades após cada atualização, em todos os idiomas suportados"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schermata di benvenuto al primo avvio e riepilogo delle novità dopo ogni aggiornamento, in tutte le lingue supportate"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

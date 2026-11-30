@@ -4,8 +4,15 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Welcome screen on first launch and a summary of what's new after each update, in every supported language
+- Language setting in the General tab
+
 ### Changed
 - Full-screen reminder fades and zooms in smoothly and fades out when closed
+
+### Fixed
+- Settings toolbar keeps the same look when switching tabs
 
 ## [2.0.0] - 2026-11-30
 
