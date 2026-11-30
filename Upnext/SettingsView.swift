@@ -430,10 +430,6 @@ private struct AboutView: View {
                 Link("MIT License", destination: license)
             }
             .padding(.top, 8)
-            Text("Inspired by MeetingBar and In Your Face.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .padding(.top, 12)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()

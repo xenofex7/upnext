@@ -17,17 +17,27 @@ Upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 
 ## Features
 
-- Next meeting and countdown in the menu bar
-- List of today's remaining meetings
+### Menu bar
+
+- Next meeting with countdown, e.g. `Standup in 12m`, or just the Upnext icon when the day is clear
+- List of today's remaining meetings with calendar colors
 - One-click join for Zoom, Google Meet, Microsoft Teams, Webex, Whereby, Jitsi and FaceTime
-- Full-screen reminder before a meeting starts, hard to miss
-- Reminder lead time from "at start" up to 10 minutes before
-- Built-in reminder templates plus your own (background, colors, font, size)
-- Choose which calendars to include: iCloud, Google, Exchange, CalDAV
-- Optional privacy mode: while your screen is shared, recorded or mirrored, the menu bar shows only "Up next" and full-screen reminders are skipped
-- Permission status at a glance, with a one-click relaunch
 - Hides cancelled, declined and all-day events
+
+### Full-screen reminder
+
+- Covers every screen right before a meeting starts, hard to miss
+- Lead time from "when the meeting starts" up to 10 minutes before
+- `Return` joins the meeting, `Esc` dismisses
+- Four built-in templates (Midnight, Daylight, Calendar color, Minimal) plus your own: background, colors, font, title size, countdown and accent, with live preview
+
+### Privacy and control
+
+- Choose which calendars to include: iCloud, Google, Exchange, CalDAV and every other account macOS knows
+- Optional privacy mode: while your screen is shared, recorded or mirrored, the menu bar shows only "Up next", the meeting list is hidden and full-screen reminders wait until sharing ends
+- Permission status at a glance, with a one-click relaunch
 - Launch at login
+- Local only: no accounts, no server, no tracking
 
 ## Requirements
 
@@ -47,14 +57,19 @@ xcodegen generate
 open Upnext.xcodeproj
 ```
 
-Run the `Upnext` scheme. On first launch macOS asks for calendar access, allow it and the calendar icon in the menu bar turns into your next meeting.
+Run the `Upnext` scheme. On first launch macOS asks for calendar access. Allow it and the Upnext icon in the menu bar turns into your next meeting.
 
 ## Usage
 
 - Click the menu bar item to see today's meetings and join one.
 - When the full-screen reminder appears, press `Return` to join or `Esc` to dismiss.
-- Open Settings from the menu to pick calendars, lead time and reminder template. Use "Show test reminder" in the Appearance tab to try a template.
-- Calendars you want to include must be set up in the macOS Calendar app or in System Settings > Internet Accounts.
+- Open Settings from the menu:
+  - **General**: reminder lead time, launch at login, privacy mode while screen sharing
+  - **Calendars**: pick the calendars Upnext should watch
+  - **Appearance**: choose or create a reminder template, try it with "Show test reminder"
+  - **Permissions**: check calendar and login item access, relaunch Upnext
+  - **About**: version, GitHub and license
+- Calendars must be set up in the macOS Calendar app or in System Settings > Internet Accounts.
 
 ## Development
 
@@ -70,9 +85,9 @@ Commit style: prefixes Add, Fix, Update, Remove, Refactor, Polish. Imperative mo
 
 ## Troubleshooting
 
-### The menu bar only shows a calendar icon
+### The menu bar only shows the Upnext icon
 
-Upnext has no calendar access. Open System Settings > Privacy & Security > Calendars and enable Upnext.
+Either there are no more meetings today, or Upnext has no calendar access. Open Settings > Permissions to check, or enable Upnext under System Settings > Privacy & Security > Calendars.
 
 ### Privacy mode does not hide my meetings while sharing
 
@@ -81,10 +96,6 @@ Check Settings > General > Privacy. "Screen sharing right now" shows what Upnext
 ### A meeting is missing
 
 Check that its calendar is enabled in the Calendar app. Cancelled, declined and all-day events are hidden on purpose.
-
-## Credits
-
-- Inspired by [MeetingBar](https://github.com/leits/MeetingBar) and the full-screen reminder idea of In Your Face.
 
 ## License
 
