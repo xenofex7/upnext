@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import Upnext
 
@@ -48,5 +49,19 @@ struct ChangelogTests {
     @Test func comparesVersionsNumerically() {
         #expect(Changelog.compare("2.10.0", "2.9.1") > 0)
         #expect(Changelog.compare("1.0", "1.0.0") == 0)
+    }
+
+    @Test(arguments: ["de", "fr", "it", "es", "pt"])
+    func everyBundledEntryIsTranslated(language: String) throws {
+        let changelog = try #require(Bundle.main.url(forResource: "CHANGELOG", withExtension: "md"))
+        let entries = try String(contentsOf: changelog, encoding: .utf8)
+            .components(separatedBy: .newlines)
+            .filter { $0.hasPrefix("- ") }
+            .map { String($0.dropFirst(2)).trimmingCharacters(in: .whitespaces) }
+        let translations = try #require(Bundle.main.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)))
+        let missing = "\u{0}"
+        let untranslated = entries.filter { translations.localizedString(forKey: $0, value: missing, table: "Changelog") == missing }
+        #expect(!entries.isEmpty)
+        #expect(untranslated.isEmpty)
     }
 }

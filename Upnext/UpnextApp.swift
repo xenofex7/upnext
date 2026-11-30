@@ -36,6 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     lazy var screenShare = ScreenShareMonitor(settings: settings)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        updater.start()
         store.onMeetingImminent = { [settings, reminder, screenShare] meeting in
             screenShare.refresh()
             guard !screenShare.hidesMeetings else { return false }

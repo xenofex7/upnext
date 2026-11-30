@@ -7,13 +7,17 @@ final class UpdaterModel: ObservableObject {
     @Published private(set) var canCheckForUpdates = false
 
     private let controller = SPUStandardUpdaterController(
-        startingUpdater: true,
+        startingUpdater: false,
         updaterDelegate: nil,
         userDriverDelegate: nil
     )
 
     init() {
         controller.updater.publisher(for: \.canCheckForUpdates).assign(to: &$canCheckForUpdates)
+    }
+
+    func start() {
+        controller.startUpdater()
     }
 
     var automaticallyChecksForUpdates: Bool {
