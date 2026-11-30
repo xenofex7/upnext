@@ -4,6 +4,8 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-11-30
+
 ### Added
 
 - Guided introduction on first launch: calendar access, reminder timing and look, and optional settings, available again under Settings > About
