@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/xenofex7/upnext/releases/latest"><img src="https://img.shields.io/github/v/release/xenofex7/upnext?label=version" alt="latest release"></a>
   <a href="https://github.com/xenofex7/upnext/actions/workflows/ci.yml"><img src="https://github.com/xenofex7/upnext/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/xenofex7/upnext/blob/main/LICENSE"><img src="https://img.shields.io/github/license/xenofex7/upnext" alt="license"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white" alt="macOS 14+">
@@ -42,22 +43,18 @@ Upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 ## Requirements
 
 - macOS 14 Sonoma or later
-- Xcode 16 or later
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 
 ## Installation
 
-There are no prebuilt releases yet. Build it from source:
+1. Download `Upnext-vX.Y.Z.dmg` from the [latest release](https://github.com/xenofex7/upnext/releases/latest).
+2. Open the DMG and drag `Upnext.app` into your Applications folder.
+3. Start Upnext. macOS asks for calendar access once, allow it and the Upnext icon in the menu bar turns into your next meeting.
 
-```bash
-brew install xcodegen
-git clone https://github.com/xenofex7/upnext.git
-cd upnext
-xcodegen generate
-open Upnext.xcodeproj
-```
+The app is signed with a Developer ID and notarized by Apple, so it opens without a Gatekeeper warning.
 
-Run the `Upnext` scheme. On first launch macOS asks for calendar access. Allow it and the Upnext icon in the menu bar turns into your next meeting.
+## Updating
+
+Download the latest DMG and replace `Upnext.app` in your Applications folder. Settings and custom templates are kept.
 
 ## Usage
 
@@ -73,6 +70,16 @@ Run the `Upnext` scheme. On first launch macOS asks for calendar access. Allow i
 
 ## Development
 
+Requirements: Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+```bash
+brew install xcodegen
+git clone https://github.com/xenofex7/upnext.git
+cd upnext
+xcodegen generate
+open Upnext.xcodeproj
+```
+
 The Xcode project is generated from [`project.yml`](project.yml) and not checked in. Run `xcodegen generate` after pulling or after changing `project.yml`.
 
 Run the tests from the command line:
@@ -80,6 +87,10 @@ Run the tests from the command line:
 ```bash
 xcodebuild -project Upnext.xcodeproj -scheme Upnext -destination 'platform=macOS' test
 ```
+
+### Releases
+
+Pushing a tag `vX.Y.Z` runs the [release workflow](.github/workflows/release.yml): it builds the app with the tag as version, signs it with the Developer ID certificate, notarizes the DMG and publishes it as a GitHub release. The signing certificate and the App Store Connect API key live in the repository secrets.
 
 Commit style: prefixes Add, Fix, Update, Remove, Refactor, Polish. Imperative mood, first line max 72 characters.
 
