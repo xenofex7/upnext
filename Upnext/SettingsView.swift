@@ -20,7 +20,7 @@ struct SettingsView: View {
             AboutView()
                 .tabItem { Label("About", systemImage: "info.circle") }
         }
-        .frame(width: 560, height: 460)
+        .frame(width: 560, height: 500)
         .onAppear { NSApplication.shared.activate() }
     }
 }
@@ -108,41 +108,49 @@ private struct AppearanceSettingsView: View {
     let reminder: ReminderController
     @State private var editing: ReminderTemplate?
 
-    var body: some View {
-        HStack(alignment: .top, spacing: 16) {
-            VStack(alignment: .leading, spacing: 8) {
-                List(selection: $settings.templateID) {
-                    Section("Built-in") {
-                        ForEach(ReminderTemplate.builtIns) { Text($0.name).tag($0.id) }
-                    }
-                    if !settings.customTemplates.isEmpty {
-                        Section("Custom") {
-                            ForEach(settings.customTemplates) { Text($0.name).tag($0.id) }
-                        }
-                    }
-                }
-                .frame(width: 170)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 16), count: 3)
 
-                HStack {
-                    Button("New") {
-                        editing = settings.selectedTemplate.duplicated(named: "My template")
+    var body: some View {
+        Form {
+            Section("Reminder template") {
+                LazyVGrid(columns: columns, spacing: 16) {
+                    ForEach(settings.allTemplates) { template in
+                        Button { settings.templateID = template.id } label: {
+                            TemplateCard(template: template, isSelected: template.id == settings.templateID)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    Button("Edit") { editing = settings.selectedTemplate }
-                        .disabled(settings.selectedTemplate.isBuiltIn)
-                    Button("Delete") { settings.delete(settings.selectedTemplate) }
-                        .disabled(settings.selectedTemplate.isBuiltIn)
+                    Button { editing = settings.selectedTemplate.duplicated(named: "My template") } label: {
+                        NewTemplateCard()
+                    }
+                    .buttonStyle(.plain)
                 }
-                .controlSize(.small)
+                .padding(.vertical, 6)
             }
 
-            VStack(alignment: .leading, spacing: 12) {
-                ReminderPreview(template: settings.selectedTemplate)
-                Button("Show test reminder") {
-                    reminder.show(.sample(), template: settings.selectedTemplate)
+            Section {
+                HStack {
+                    Button("Show test reminder") {
+                        reminder.show(.sample(), template: settings.selectedTemplate)
+                    }
+                    Spacer()
+                    if settings.selectedTemplate.isBuiltIn {
+                        Button("Duplicate…") {
+                            editing = settings.selectedTemplate.duplicated(named: "\(settings.selectedTemplate.name) copy")
+                        }
+                    } else {
+                        Button("Edit…") { editing = settings.selectedTemplate }
+                        Button("Delete", role: .destructive) { settings.delete(settings.selectedTemplate) }
+                    }
                 }
+            } footer: {
+                Text(settings.selectedTemplate.isBuiltIn
+                     ? "Built-in templates can't be changed. Duplicate one to make it your own."
+                     : "Custom template, editable and stored on this Mac.")
+                    .foregroundStyle(.secondary)
             }
         }
-        .padding()
+        .formStyle(.grouped)
         .sheet(item: $editing) { template in
             TemplateEditor(template: template) { saved in
                 settings.save(saved)
@@ -152,15 +160,60 @@ private struct AppearanceSettingsView: View {
     }
 }
 
+private struct TemplateCard: View {
+    let template: ReminderTemplate
+    let isSelected: Bool
+
+    var body: some View {
+        VStack(spacing: 6) {
+            ReminderPreview(template: template, width: 140)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .strokeBorder(isSelected ? Color.accentColor : Color.primary.opacity(0.12), lineWidth: isSelected ? 3 : 1)
+                )
+            Text(template.name)
+                .font(.callout)
+                .fontWeight(isSelected ? .semibold : .regular)
+                .foregroundStyle(isSelected ? .primary : .secondary)
+                .lineLimit(1)
+        }
+        .contentShape(Rectangle())
+    }
+}
+
+private struct NewTemplateCard: View {
+    var body: some View {
+        VStack(spacing: 6) {
+            RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(Color.primary.opacity(0.25), style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                .frame(width: 140, height: 140 * 800 / 1280)
+                .overlay(Image(systemName: "plus").font(.title2).foregroundStyle(.secondary))
+            Text("New template")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+        .contentShape(Rectangle())
+    }
+}
+
 private struct ReminderPreview: View {
     let template: ReminderTemplate
+    let width: CGFloat
+
+    private var scale: CGFloat { width / 1280 }
 
     var body: some View {
         ReminderView(meeting: .sample(), template: template, isInteractive: false) {}
             .frame(width: 1280, height: 800)
-            .scaleEffect(0.27)
-            .frame(width: 1280 * 0.27, height: 800 * 0.27)
-            .background(Color.gray.opacity(0.4))
+            .scaleEffect(scale)
+            .frame(width: width, height: 800 * scale)
+            .background(
+                LinearGradient(
+                    colors: [Color(red: 0.25, green: 0.45, blue: 0.85), Color(red: 0.85, green: 0.45, blue: 0.6), Color(red: 0.98, green: 0.75, blue: 0.45)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
             .clipShape(RoundedRectangle(cornerRadius: 8))
             .allowsHitTesting(false)
     }
@@ -195,7 +248,7 @@ private struct TemplateEditor: View {
                 .formStyle(.grouped)
                 .frame(width: 320)
 
-                ReminderPreview(template: template)
+                ReminderPreview(template: template, width: 340)
                     .padding(.top, 20)
             }
             Divider()
