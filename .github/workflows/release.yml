@@ -64,8 +64,8 @@ jobs:
 
       - name: Create DMG
         run: |
-          hdiutil create -volname Upnext -srcfolder build/export/Upnext.app -ov -format UDZO "build/Upnext-$VERSION.dmg"
-          codesign --sign "Developer ID Application" --timestamp "build/Upnext-$VERSION.dmg"
+          hdiutil create -volname upnext -srcfolder build/export/Upnext.app -ov -format UDZO "build/upnext-$VERSION.dmg"
+          codesign --sign "Developer ID Application" --timestamp "build/upnext-$VERSION.dmg"
 
       - name: Notarize and staple
         env:
@@ -74,12 +74,12 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
           echo "$ASC_KEY_P8" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
-          xcrun notarytool submit "build/Upnext-$VERSION.dmg" \
+          xcrun notarytool submit "build/upnext-$VERSION.dmg" \
             --key "$RUNNER_TEMP/AuthKey.p8" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" --wait
-          xcrun stapler staple "build/Upnext-$VERSION.dmg"
+          xcrun stapler staple "build/upnext-$VERSION.dmg"
           rm "$RUNNER_TEMP/AuthKey.p8"
 
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$VERSION" "build/Upnext-$VERSION.dmg" --title "Upnext $VERSION" --generate-notes
+        run: gh release create "$VERSION" "build/upnext-$VERSION.dmg" --title "upnext $VERSION" --generate-notes

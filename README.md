@@ -1,7 +1,7 @@
-# Upnext
+# upnext
 
 <p align="center">
-  <img src="assets/logo.png" alt="Upnext logo" width="160">
+  <img src="assets/logo.png" alt="upnext logo" width="160">
 </p>
 
 <p align="center">
@@ -14,13 +14,13 @@
   <img src="https://img.shields.io/github/commit-activity/y/xenofex7/upnext" alt="commit activity">
 </p>
 
-Upnext is a small macOS menu bar app that keeps your next meeting in sight. It reads the calendars already set up on your Mac, shows what is coming up and puts a full-screen reminder in front of you right before a meeting starts. No accounts, no server, no tracking.
+upnext is a small macOS menu bar app that keeps your next meeting in sight. It reads the calendars already set up on your Mac, shows what is coming up and puts a full-screen reminder in front of you right before a meeting starts. No accounts, no server, no tracking.
 
 ## Features
 
 ### Menu bar
 
-- Next meeting with countdown, e.g. `Standup in 12m`, or just the Upnext icon when the day is clear
+- Next meeting with countdown, e.g. `Standup in 12m`, or just the upnext icon when the day is clear
 - List of today's remaining meetings with calendar colors
 - One-click join for Zoom, Google Meet, Microsoft Teams, Webex, Whereby, Jitsi and FaceTime
 - Hides cancelled, declined and all-day events
@@ -46,9 +46,9 @@ Upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 
 ## Installation
 
-1. Download `Upnext-vX.Y.Z.dmg` from the [latest release](https://github.com/xenofex7/upnext/releases/latest).
+1. Download `upnext-vX.Y.Z.dmg` from the [latest release](https://github.com/xenofex7/upnext/releases/latest).
 2. Open the DMG and drag `Upnext.app` into your Applications folder.
-3. Start Upnext. macOS asks for calendar access once, allow it and the Upnext icon in the menu bar turns into your next meeting.
+3. Start upnext. macOS asks for calendar access once, allow it and the upnext icon in the menu bar turns into your next meeting.
 
 The app is signed with a Developer ID and notarized by Apple, so it opens without a Gatekeeper warning.
 
@@ -62,9 +62,9 @@ Download the latest DMG and replace `Upnext.app` in your Applications folder. Se
 - When the full-screen reminder appears, press `Return` to join or `Esc` to dismiss.
 - Open Settings from the menu:
   - **General**: reminder lead time, launch at login, privacy mode while screen sharing
-  - **Calendars**: pick the calendars Upnext should watch
+  - **Calendars**: pick the calendars upnext should watch
   - **Appearance**: choose or create a reminder template, try it with "Show test reminder"
-  - **Permissions**: check calendar and login item access, relaunch Upnext
+  - **Permissions**: check calendar and login item access, relaunch upnext
   - **About**: version, GitHub and license
 - Calendars must be set up in the macOS Calendar app or in System Settings > Internet Accounts.
 
@@ -96,13 +96,13 @@ Commit style: prefixes Add, Fix, Update, Remove, Refactor, Polish. Imperative mo
 
 ## Troubleshooting
 
-### The menu bar only shows the Upnext icon
+### The menu bar only shows the upnext icon
 
-Either there are no more meetings today, or Upnext has no calendar access. Open Settings > Permissions to check, or enable Upnext under System Settings > Privacy & Security > Calendars.
+Either there are no more meetings today, or upnext has no calendar access. Open Settings > Permissions to check, or enable upnext under System Settings > Privacy & Security > Calendars.
 
 ### Privacy mode does not hide my meetings while sharing
 
-Check Settings > General > Privacy. "Screen sharing right now" shows what Upnext detects. Detection uses a private macOS function that reports any active screen capture, plus screen mirroring and macOS Screen Sharing. It also triggers on screen recorders, and a share started on another device is not detected.
+Check Settings > General > Privacy. "Screen sharing right now" shows what upnext detects. Detection uses a private macOS function that reports any active screen capture, plus screen mirroring and macOS Screen Sharing. It also triggers on screen recorders, and a share started on another device is not detected.
 
 ### A meeting is missing
 
