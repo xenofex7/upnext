@@ -15,7 +15,11 @@ final class MeetingNotifier {
     }
 
     func isDenied() async -> Bool {
-        await center.notificationSettings().authorizationStatus == .denied
+        await authorizationStatus() == .denied
+    }
+
+    func authorizationStatus() async -> UNAuthorizationStatus {
+        await center.notificationSettings().authorizationStatus
     }
 
     func post(_ meeting: Meeting, secondsBeforeStart: TimeInterval) {

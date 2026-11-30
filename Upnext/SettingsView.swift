@@ -1,6 +1,7 @@
 import EventKit
 import ServiceManagement
 import SwiftUI
+import UserNotifications
 
 struct SettingsView: View {
     let settings: AppSettings
@@ -18,7 +19,7 @@ struct SettingsView: View {
                 .tabItem { Label("Calendars", systemImage: "calendar") }
             AppearanceSettingsView(settings: settings, reminder: reminder)
                 .tabItem { Label("Appearance", systemImage: "paintbrush") }
-            PermissionsSettingsView(store: store)
+            PermissionsSettingsView(store: store, notifier: notifier)
                 .tabItem { Label("Permissions", systemImage: "lock.shield") }
             AboutView()
                 .tabItem { Label("About", systemImage: "info.circle") }
@@ -341,6 +342,8 @@ private struct TemplateEditor: View {
 
 private struct PermissionsSettingsView: View {
     let store: CalendarStore
+    let notifier: MeetingNotifier
+    @State private var notificationStatus = UNAuthorizationStatus.notDetermined
     @State private var calendarStatus = EKEventStore.authorizationStatus(for: .event)
     @State private var loginStatus = SMAppService.mainApp.status
     @Environment(\.openURL) private var openURL
@@ -377,6 +380,24 @@ private struct PermissionsSettingsView: View {
                         }
                     }
                 }
+                PermissionRow(
+                    title: "Notifications",
+                    detail: notificationDetail,
+                    isGranted: [.authorized, .provisional].contains(notificationStatus)
+                ) {
+                    if notificationStatus == .notDetermined {
+                        Button("Request access") {
+                            Task {
+                                _ = await notifier.requestAuthorization()
+                                refresh()
+                            }
+                        }
+                    } else if notificationStatus == .denied {
+                        Button("Open System Settings") {
+                            open("x-apple.systempreferences:com.apple.Notifications-Settings.extension")
+                        }
+                    }
+                }
             } footer: {
                 Text("Changed a permission in System Settings? Relaunch upnext to apply it.")
                     .foregroundStyle(.secondary)
@@ -407,9 +428,18 @@ private struct PermissionsSettingsView: View {
         }
     }
 
+    private var notificationDetail: LocalizedStringKey {
+        switch notificationStatus {
+        case .authorized, .provisional, .ephemeral: "upnext can send notifications at calendar alert times."
+        case .notDetermined: "Only needed for notifications at calendar alert times. Not requested yet."
+        default: "Notifications are off. Enable upnext under Notifications."
+        }
+    }
+
     private func refresh() {
         calendarStatus = EKEventStore.authorizationStatus(for: .event)
         loginStatus = SMAppService.mainApp.status
+        Task { notificationStatus = await notifier.authorizationStatus() }
     }
 
     private func open(_ string: String) {

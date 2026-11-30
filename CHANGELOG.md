@@ -9,6 +9,7 @@ All notable changes to upnext are documented in this file.
 - App available in English, German, French, Italian, Spanish and Portuguese
 - Changelog with the history of all versions, linked from the About tab
 - Release script that records every new version in the changelog
+- Notification permission status in the Permissions tab
 
 ### Changed
 - Removed the duplicate update button from the About tab

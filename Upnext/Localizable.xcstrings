@@ -1685,6 +1685,41 @@
         }
       }
     },
+    "Notifications are off. Enable upnext under Notifications." : {
+      "comment" : "Permissions tab: notification permission denied",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen sind aus. Aktiviere upnext unter Mitteilungen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les notifications sont désactivées. Activez upnext dans Notifications."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le notifiche sono disattivate. Attiva upnext in Notifiche."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las notificaciones están desactivadas. Activa upnext en Notificaciones."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As notificações estão desativadas. Ative o upnext em Notificações."
+          }
+        }
+      }
+    },
     "Notifications are turned off for upnext in System Settings > Notifications." : {
       "comment" : "General settings warning when notifications are denied by the system.",
       "localizations" : {
@@ -1786,6 +1821,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aus. Aktiviere es im Tab \"Allgemein\"."
+          }
+        }
+      }
+    },
+    "Only needed for notifications at calendar alert times. Not requested yet." : {
+      "comment" : "Permissions tab: notification permission not requested yet",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur für Mitteilungen zu Kalenderhinweisen nötig. Noch nicht angefragt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessaire uniquement pour les notifications aux heures des alertes du calendrier. Pas encore demandé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necessario solo per le notifiche agli orari di avviso del calendario. Non ancora richiesto."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se necesita para las notificaciones a la hora de los avisos del calendario. Aún no se ha solicitado."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necessário apenas para notificações nos horários de alerta do calendário. Ainda não solicitado."
           }
         }
       }
@@ -3190,6 +3260,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "upnext kann alle Deine Kalender lesen."
+          }
+        }
+      }
+    },
+    "upnext can send notifications at calendar alert times." : {
+      "comment" : "Permissions tab: notification permission granted",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext kann zu Kalenderhinweisen Mitteilungen senden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext peut envoyer des notifications aux heures des alertes du calendrier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext può inviare notifiche agli orari di avviso del calendario."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext puede enviar notificaciones a la hora de los avisos del calendario."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O upnext pode enviar notificações nos horários de alerta do calendário."
           }
         }
       }
