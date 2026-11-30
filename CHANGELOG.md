@@ -4,6 +4,8 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-30
+
 ### Added
 - Optional notifications at each event's calendar alert times, off by default and skipped while privacy mode is active
 - App available in English, German, French, Italian, Spanish and Portuguese
@@ -50,7 +52,8 @@ All notable changes to upnext are documented in this file.
 - App icon and menu bar glyph when no meeting is left today
 - Signed and notarized DMG download
 
-[Unreleased]: https://github.com/xenofex7/upnext/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/xenofex7/upnext/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/xenofex7/upnext/releases/tag/v2.0.0
 [1.1.0]: https://github.com/xenofex7/upnext/releases/tag/v1.1.0
 [1.0.3]: https://github.com/xenofex7/upnext/releases/tag/v1.0.3
 [1.0.2]: https://github.com/xenofex7/upnext/releases/tag/v1.0.2
