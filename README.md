@@ -47,14 +47,14 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 ## Installation
 
 1. Download `upnext-vX.Y.Z.dmg` from the [latest release](https://github.com/xenofex7/upnext/releases/latest).
-2. Open the DMG and drag `Upnext.app` into your Applications folder.
+2. Open the DMG and drag `upnext.app` into your Applications folder.
 3. Start upnext. macOS asks for calendar access once, allow it and the upnext icon in the menu bar turns into your next meeting.
 
 The app is signed with a Developer ID and notarized by Apple, so it opens without a Gatekeeper warning.
 
 ## Updating
 
-Download the latest DMG and replace `Upnext.app` in your Applications folder. Settings and custom templates are kept.
+Download the latest DMG and replace `upnext.app` in your Applications folder. Settings and custom templates are kept.
 
 ## Usage
 

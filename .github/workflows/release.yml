@@ -64,7 +64,7 @@ jobs:
 
       - name: Create DMG
         run: |
-          hdiutil create -volname upnext -srcfolder build/export/Upnext.app -ov -format UDZO "build/upnext-$VERSION.dmg"
+          hdiutil create -volname upnext -srcfolder build/export/upnext.app -ov -format UDZO "build/upnext-$VERSION.dmg"
           codesign --sign "Developer ID Application" --timestamp "build/upnext-$VERSION.dmg"
 
       - name: Notarize and staple

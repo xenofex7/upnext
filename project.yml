@@ -13,17 +13,18 @@ targets:
   Upnext:
     type: application
     platform: macOS
+    productName: upnext
     sources:
       - Upnext
     info:
       path: Upnext/Info.plist
       properties:
-        CFBundleDisplayName: Upnext
+        CFBundleDisplayName: upnext
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSUIElement: true
         LSApplicationCategoryType: public.app-category.productivity
-        NSCalendarsFullAccessUsageDescription: Upnext reads your calendars to show your next meeting in the menu bar.
+        NSCalendarsFullAccessUsageDescription: upnext reads your calendars to show your next meeting in the menu bar.
     entitlements:
       path: Upnext/Upnext.entitlements
       properties:
@@ -33,6 +34,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.xenofex7.upnext
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_MODULE_NAME: Upnext
+        PRODUCT_NAME: upnext
         ENABLE_HARDENED_RUNTIME: true
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_IDENTITY: "-"

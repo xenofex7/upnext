@@ -335,11 +335,11 @@ private struct PermissionsSettingsView: View {
                     }
                 }
             } footer: {
-                Text("Changed a permission in System Settings? Relaunch Upnext to apply it.")
+                Text("Changed a permission in System Settings? Relaunch upnext to apply it.")
                     .foregroundStyle(.secondary)
             }
             Section {
-                Button("Relaunch Upnext", action: relaunch)
+                Button("Relaunch upnext", action: relaunch)
             }
         }
         .formStyle(.grouped)
@@ -349,16 +349,16 @@ private struct PermissionsSettingsView: View {
 
     private var calendarDetail: String {
         switch calendarStatus {
-        case .fullAccess: "Upnext can read all your calendars."
-        case .notDetermined: "Upnext has not asked for access yet."
-        case .writeOnly: "Only write access granted. Upnext needs full access."
-        default: "Access denied. Enable Upnext under Privacy & Security > Calendars."
+        case .fullAccess: "upnext can read all your calendars."
+        case .notDetermined: "upnext has not asked for access yet."
+        case .writeOnly: "Only write access granted. upnext needs full access."
+        default: "Access denied. Enable upnext under Privacy & Security > Calendars."
         }
     }
 
     private var loginDetail: String {
         switch loginStatus {
-        case .enabled: "Upnext starts when you log in."
+        case .enabled: "upnext starts when you log in."
         case .requiresApproval: "Waiting for approval in System Settings > General > Login Items."
         default: "Off. Turn it on in the General tab."
         }
@@ -419,7 +419,7 @@ private struct AboutView: View {
             Image(nsImage: NSApplication.shared.applicationIconImage)
                 .resizable()
                 .frame(width: 96, height: 96)
-            Text("Upnext").font(.title.bold())
+            Text("upnext").font(.title.bold())
             Text(version).foregroundStyle(.secondary)
             Text("Keeps your next meeting in sight. Reads local calendars only, no accounts, no tracking.")
                 .multilineTextAlignment(.center)

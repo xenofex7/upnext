@@ -50,7 +50,7 @@ struct MenuContentView: View {
     private var accessDenied: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Calendar access needed").font(.headline)
-            Text("Allow Upnext to read your calendars in System Settings.")
+            Text("Allow upnext to read your calendars in System Settings.")
                 .foregroundStyle(.secondary)
             Button("Open System Settings") {
                 if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars") {
