@@ -1,0 +1,57 @@
+# Changelog
+
+All notable changes to upnext are documented in this file.
+
+## [Unreleased]
+
+### Added
+- Optional notifications at each event's calendar alert times, off by default and skipped while privacy mode is active
+- App available in English, German, French, Italian, Spanish and Portuguese
+- Changelog with the history of all versions, linked from the About tab
+- Release script that records every new version in the changelog
+
+### Changed
+- Removed the duplicate update button from the About tab
+
+### Fixed
+- Join button in the test reminder no longer opens the sample link
+- Meeting list popup no longer grows empty space above and below over the day
+
+## [1.1.0] - 2026-11-30
+
+### Added
+- In-app updates with automatic update checks and a "Check for Updates" button in settings and About
+
+## [1.0.3] - 2026-11-30
+
+### Changed
+- Installer DMG with background image and Applications shortcut for drag-and-drop install
+
+## [1.0.2] - 2026-11-30
+
+### Changed
+- App name is now written in lowercase as "upnext"
+
+## [1.0.1] - 2026-11-30
+
+### Fixed
+- Crash on launch after granting calendar access
+
+## [1.0.0] - 2026-11-30
+
+### Added
+- Menu bar app showing the next meeting with a countdown and today's meeting list from your macOS calendars
+- Meeting link detection for Zoom, Google Meet, Teams, Webex, Whereby, Jitsi and FaceTime
+- Full-screen reminder on all screens shortly before a meeting starts, covering all meetings starting at the same time
+- Settings for calendars, reminder lead time, launch at login and permissions
+- Reminder templates with thumbnails and a custom template editor with preview
+- Privacy mode that hides meetings while screen sharing, mirroring or recording
+- App icon and menu bar glyph when no meeting is left today
+- Signed and notarized DMG download
+
+[Unreleased]: https://github.com/xenofex7/upnext/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/xenofex7/upnext/releases/tag/v1.1.0
+[1.0.3]: https://github.com/xenofex7/upnext/releases/tag/v1.0.3
+[1.0.2]: https://github.com/xenofex7/upnext/releases/tag/v1.0.2
+[1.0.1]: https://github.com/xenofex7/upnext/releases/tag/v1.0.1
+[1.0.0]: https://github.com/xenofex7/upnext/releases/tag/v1.0.0
