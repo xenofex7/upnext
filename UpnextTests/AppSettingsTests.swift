@@ -17,6 +17,7 @@ struct AppSettingsTests {
         #expect(settings.excludedCalendarIDs.isEmpty)
         #expect(settings.selectedTemplate == .midnight)
         #expect(!settings.hideWhileScreenSharing)
+        #expect(!settings.notifyAtCalendarAlerts)
     }
 
     @Test func persistsScreenSharingPrivacy() {

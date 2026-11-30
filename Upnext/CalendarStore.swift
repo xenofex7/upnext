@@ -18,10 +18,12 @@ final class CalendarStore {
     private(set) var todaysMeetings: [Meeting] = []
     private(set) var now = Date()
     @ObservationIgnored var onMeetingImminent: ((Meeting) -> Bool)?
+    @ObservationIgnored var onCalendarAlert: ((Meeting, TimeInterval) -> Void)?
 
     @ObservationIgnored private let settings: AppSettings
     @ObservationIgnored private let eventStore = EKEventStore()
     @ObservationIgnored private var remindedIDs: Set<String> = []
+    @ObservationIgnored private var alertedKeys: Set<String> = []
     @ObservationIgnored private var loadedDay: Date?
     @ObservationIgnored private var timer: Timer?
 
@@ -104,6 +106,21 @@ final class CalendarStore {
                 remindedIDs.insert(meeting.id)
             }
         }
+        if settings.notifyAtCalendarAlerts {
+            sendDueCalendarAlerts()
+        }
+    }
+
+    private func sendDueCalendarAlerts() {
+        for meeting in todaysMeetings {
+            for offset in meeting.alarmOffsets {
+                let fireDate = meeting.start.addingTimeInterval(-offset)
+                let key = "\(meeting.id)-\(offset)"
+                guard now >= fireDate, now.timeIntervalSince(fireDate) < 60, !alertedKeys.contains(key) else { continue }
+                alertedKeys.insert(key)
+                onCalendarAlert?(meeting, offset)
+            }
+        }
     }
 
     private func isImminent(_ meeting: Meeting) -> Bool {
@@ -122,7 +139,10 @@ final class CalendarStore {
             start: event.startDate,
             end: event.endDate,
             color: Color(cgColor: event.calendar.cgColor),
-            link: MeetingLink.find(in: [event.url?.absoluteString, event.location, event.notes])
+            link: MeetingLink.find(in: [event.url?.absoluteString, event.location, event.notes]),
+            alarmOffsets: (event.alarms ?? []).map { alarm in
+                alarm.absoluteDate.map { event.startDate.timeIntervalSince($0) } ?? -alarm.relativeOffset
+            }
         )
     }
 }

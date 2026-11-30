@@ -8,10 +8,11 @@ struct SettingsView: View {
     let reminder: ReminderController
     let screenShare: ScreenShareMonitor
     let updater: UpdaterModel
+    let notifier: MeetingNotifier
 
     var body: some View {
         TabView {
-            GeneralSettingsView(settings: settings, screenShare: screenShare, updater: updater)
+            GeneralSettingsView(settings: settings, screenShare: screenShare, updater: updater, notifier: notifier)
                 .tabItem { Label("General", systemImage: "gearshape") }
             CalendarSettingsView(settings: settings, store: store)
                 .tabItem { Label("Calendars", systemImage: "calendar") }
@@ -31,7 +32,9 @@ private struct GeneralSettingsView: View {
     @Bindable var settings: AppSettings
     let screenShare: ScreenShareMonitor
     @ObservedObject var updater: UpdaterModel
+    let notifier: MeetingNotifier
     @State private var launchAtLogin = Self.isLaunchAtLoginOn
+    @State private var notificationsDenied = false
 
     private static var isLaunchAtLoginOn: Bool {
         [.enabled, .requiresApproval].contains(SMAppService.mainApp.status)
@@ -54,6 +57,30 @@ private struct GeneralSettingsView: View {
             if SMAppService.mainApp.status == .requiresApproval {
                 Text("Waiting for approval in System Settings > General > Login Items.")
                     .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                Toggle("Notify at calendar alert times", isOn: Binding(
+                    get: { settings.notifyAtCalendarAlerts },
+                    set: { enabled in
+                        settings.notifyAtCalendarAlerts = enabled
+                        guard enabled else { return }
+                        Task {
+                            _ = await notifier.requestAuthorization()
+                            notificationsDenied = await notifier.isDenied()
+                        }
+                    }
+                ))
+                if settings.notifyAtCalendarAlerts && notificationsDenied {
+                    Text("Notifications are turned off for upnext in System Settings > Notifications.")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                }
+            } header: {
+                Text("Notifications")
+            } footer: {
+                Text("Sends a notification at the alert times set on each event, for example 15 minutes before.")
                     .foregroundStyle(.secondary)
             }
 
@@ -86,6 +113,7 @@ private struct GeneralSettingsView: View {
         }
         .formStyle(.grouped)
         .onAppear { launchAtLogin = Self.isLaunchAtLoginOn }
+        .task { notificationsDenied = await notifier.isDenied() }
     }
 }
 

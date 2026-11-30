@@ -7,6 +7,7 @@ struct Meeting: Identifiable, Equatable {
     let end: Date
     let color: Color
     let link: URL?
+    var alarmOffsets: [TimeInterval] = []
 
     var isSample: Bool { id == Self.sampleID }
 

@@ -40,6 +40,12 @@ Rules:
 - `Return` joins, `Esc` dismisses.
 - Nothing else on screen. No settings, no branding.
 
+## Notifications
+
+Optional (off by default). At each alert time set on an event, a standard macOS notification: meeting title as title, body `Starts in 15 min, 10:00 - 10:30` or `Starting now, ...`. Skipped while privacy mode hides meetings.
+
+The test reminder in Settings uses a sample meeting. Its `Join meeting` button only dismisses and never opens the sample link.
+
 ## Copy
 
 - English, short, sentence case.

@@ -18,7 +18,8 @@ struct UpnextApp: App {
                 store: appDelegate.store,
                 reminder: appDelegate.reminder,
                 screenShare: appDelegate.screenShare,
-                updater: appDelegate.updater
+                updater: appDelegate.updater,
+                notifier: appDelegate.notifier
             )
         }
     }
@@ -29,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let settings = AppSettings()
     let reminder = ReminderController()
     let updater = UpdaterModel()
+    let notifier = MeetingNotifier()
     lazy var store = CalendarStore(settings: settings)
     lazy var screenShare = ScreenShareMonitor(settings: settings)
 
@@ -38,6 +40,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             guard !screenShare.hidesMeetings else { return false }
             reminder.show(meeting, template: settings.selectedTemplate)
             return true
+        }
+        store.onCalendarAlert = { [notifier, screenShare] meeting, offset in
+            screenShare.refresh()
+            guard !screenShare.hidesMeetings else { return }
+            notifier.post(meeting, secondsBeforeStart: offset)
         }
         screenShare.onHideMeetings = { [reminder] in reminder.dismiss() }
         screenShare.start()
