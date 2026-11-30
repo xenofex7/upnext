@@ -24,6 +24,8 @@ struct MenuContentView: View {
         }
         .padding(14)
         .frame(width: 300)
+        .fixedSize(horizontal: false, vertical: true)
+        .background(MenuBarWindowAnchor())
     }
 
     private var hiddenWhileSharing: some View {
