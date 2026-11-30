@@ -10,7 +10,7 @@ struct MenuBarLabel: View {
         } else if let meeting = store.nextMeeting {
             Text("\(meeting.title.truncated(to: 24)) \(RelativeTime.short(until: meeting, now: store.now))")
         } else {
-            Image(systemName: "calendar")
+            Image("MenuBarIcon")
         }
     }
 }
