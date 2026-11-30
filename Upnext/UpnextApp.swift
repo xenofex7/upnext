@@ -1,3 +1,4 @@
+import EventKit
 import SwiftUI
 
 @main
@@ -19,7 +20,8 @@ struct UpnextApp: App {
                 reminder: appDelegate.reminder,
                 screenShare: appDelegate.screenShare,
                 updater: appDelegate.updater,
-                notifier: appDelegate.notifier
+                notifier: appDelegate.notifier,
+                onboarding: appDelegate.onboarding
             )
         }
     }
@@ -34,9 +36,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     lazy var whatsNew = WhatsNewController(settings: settings)
     lazy var store = CalendarStore(settings: settings)
     lazy var screenShare = ScreenShareMonitor(settings: settings)
+    lazy var onboarding = OnboardingController(settings: settings, store: store, reminder: reminder, notifier: notifier)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        updater.start()
         store.onMeetingImminent = { [settings, reminder, screenShare] meeting in
             screenShare.refresh()
             guard !screenShare.hidesMeetings else { return false }
@@ -55,9 +57,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         screenShare.onHideMeetings = { [reminder] in reminder.dismissAll() }
         screenShare.start()
-        Task {
-            await store.start()
-            whatsNew.showIfNeeded()
+        onboarding.onFinish = { [store, updater] in
+            updater.start()
+            Task { await store.start() }
+        }
+        if settings.isFirstLaunch {
+            if EKEventStore.authorizationStatus(for: .event) != .notDetermined {
+                Task { await store.start() }
+            }
+            onboarding.show()
+        } else {
+            updater.start()
+            Task {
+                await store.start()
+                whatsNew.showIfNeeded()
+            }
         }
     }
 }

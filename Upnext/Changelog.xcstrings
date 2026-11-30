@@ -281,6 +281,41 @@
         }
       }
     },
+    "Guided introduction on first launch: calendar access, reminder timing and look, and optional settings, available again under Settings > About" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduction guidée au premier lancement : accès aux calendriers, moment et apparence du rappel, et réglages facultatifs, de nouveau disponible dans Réglages > À propos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geführte Einführung beim ersten Start: Kalenderzugriff, Zeitpunkt und Aussehen der Erinnerung sowie optionale Einstellungen, jederzeit wieder unter Einstellungen > Über"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introducción guiada en el primer inicio: acceso a los calendarios, momento y aspecto del recordatorio y ajustes opcionales, disponible de nuevo en Ajustes > Acerca de"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introdução guiada na primeira abertura: acesso aos calendários, momento e aparência do lembrete e ajustes opcionais, disponível novamente em Ajustes > Sobre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduzione guidata al primo avvio: accesso ai calendari, tempi e aspetto del promemoria e impostazioni facoltative, di nuovo disponibile in Impostazioni > Info"
+          }
+        }
+      }
+    },
     "In-app updates with automatic update checks and a \"Check for Updates\" button in settings and About" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {

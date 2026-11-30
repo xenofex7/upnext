@@ -1,7 +1,6 @@
 import SwiftUI
 
 struct WhatsNewView: View {
-    let isFirstLaunch: Bool
     let releases: [ChangelogRelease]
     let onContinue: () -> Void
 
@@ -11,11 +10,9 @@ struct WhatsNewView: View {
                 Image(nsImage: NSApplication.shared.applicationIconImage)
                     .resizable()
                     .frame(width: 72, height: 72)
-                Text(isFirstLaunch ? "Welcome to upnext" : "What's new in upnext")
+                Text("What's new in upnext")
                     .font(.title2.bold())
-                Text(isFirstLaunch
-                     ? "Your next meeting stays in the menu bar. Here is what this version brings."
-                     : "Here is what changed since you last opened upnext.")
+                Text("Here is what changed since you last opened upnext.")
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)

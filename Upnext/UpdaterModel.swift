@@ -5,6 +5,7 @@ import Sparkle
 @MainActor
 final class UpdaterModel: ObservableObject {
     @Published private(set) var canCheckForUpdates = false
+    private var isStarted = false
 
     private let controller = SPUStandardUpdaterController(
         startingUpdater: false,
@@ -17,6 +18,8 @@ final class UpdaterModel: ObservableObject {
     }
 
     func start() {
+        guard !isStarted else { return }
+        isStarted = true
         controller.startUpdater()
     }
 

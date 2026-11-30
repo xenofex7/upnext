@@ -61,6 +61,8 @@ final class AppSettings {
             .flatMap { try? JSONDecoder().decode([ReminderTemplate].self, from: $0) } ?? []
     }
 
+    var isFirstLaunch: Bool { lastSeenVersion == nil && !hadLaunchedBefore }
+
     var allTemplates: [ReminderTemplate] { ReminderTemplate.builtIns + customTemplates }
 
     var selectedTemplate: ReminderTemplate {

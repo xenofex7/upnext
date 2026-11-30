@@ -10,6 +10,7 @@ struct SettingsView: View {
     let screenShare: ScreenShareMonitor
     let updater: UpdaterModel
     let notifier: MeetingNotifier
+    let onboarding: OnboardingController
 
     var body: some View {
         TabView {
@@ -21,7 +22,7 @@ struct SettingsView: View {
                 .tabItem { Label("Appearance", systemImage: "paintbrush") }
             PermissionsSettingsView(store: store, notifier: notifier)
                 .tabItem { Label("Permissions", systemImage: "lock.shield") }
-            AboutView()
+            AboutView(onboarding: onboarding)
                 .tabItem { Label("About", systemImage: "info.circle") }
         }
         .frame(width: 560, height: 500)
@@ -35,7 +36,7 @@ private struct GeneralSettingsView: View {
     let screenShare: ScreenShareMonitor
     @ObservedObject var updater: UpdaterModel
     let notifier: MeetingNotifier
-    @State private var launchAtLogin = Self.isLaunchAtLoginOn
+    @State private var launchAtLogin = LaunchAtLogin.isOn
     @State private var notificationsDenied = false
     @State private var language = Self.storedLanguage
     @State private var languageChanged = false
@@ -51,14 +52,6 @@ private struct GeneralSettingsView: View {
         return languages.contains { $0.code == code } ? code : ""
     }
 
-    private static var isLaunchAtLoginOn: Bool {
-        [.enabled, .requiresApproval].contains(SMAppService.mainApp.status)
-    }
-
-    private func leadTimeLabel(_ minutes: Int) -> LocalizedStringKey {
-        minutes == 0 ? "When the meeting starts" : "\(minutes) min before"
-    }
-
     var body: some View {
         Form {
             Picker("Show reminder", selection: $settings.leadMinutes) {
@@ -69,8 +62,8 @@ private struct GeneralSettingsView: View {
             Toggle("Launch at login", isOn: Binding(
                 get: { launchAtLogin },
                 set: { enabled in
-                    try? enabled ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister()
-                    launchAtLogin = Self.isLaunchAtLoginOn
+                    LaunchAtLogin.set(enabled)
+                    launchAtLogin = LaunchAtLogin.isOn
                 }
             ))
             Picker("Language", selection: Binding(
@@ -157,7 +150,7 @@ private struct GeneralSettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .onAppear { launchAtLogin = Self.isLaunchAtLoginOn }
+        .onAppear { launchAtLogin = LaunchAtLogin.isOn }
         .task { notificationsDenied = await notifier.isDenied() }
     }
 }
@@ -269,13 +262,14 @@ private struct AppearanceSettingsView: View {
     }
 }
 
-private struct TemplateCard: View {
+struct TemplateCard: View {
     let template: ReminderTemplate
     let isSelected: Bool
+    var width: CGFloat = 140
 
     var body: some View {
         VStack(spacing: 6) {
-            ReminderPreview(template: template, width: 140)
+            ReminderPreview(template: template, width: width)
                 .overlay(
                     RoundedRectangle(cornerRadius: 8)
                         .strokeBorder(isSelected ? Color.accentColor : Color.primary.opacity(0.12), lineWidth: isSelected ? 3 : 1)
@@ -305,7 +299,7 @@ private struct NewTemplateCard: View {
     }
 }
 
-private struct ReminderPreview: View {
+struct ReminderPreview: View {
     let template: ReminderTemplate
     let width: CGFloat
 
@@ -398,13 +392,13 @@ private struct PermissionsSettingsView: View {
             Section {
                 PermissionRow(
                     title: "Calendar full access",
-                    detail: calendarDetail,
+                    detail: calendarStatus.permissionDetail,
                     isGranted: calendarStatus == .fullAccess
                 ) {
                     if calendarStatus == .notDetermined {
                         Button("Request access") {
                             Task {
-                                await store.requestAccess()
+                                await store.start()
                                 refresh()
                             }
                         }
@@ -456,15 +450,6 @@ private struct PermissionsSettingsView: View {
         .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in refresh() }
     }
 
-    private var calendarDetail: LocalizedStringKey {
-        switch calendarStatus {
-        case .fullAccess: "upnext can read all your calendars."
-        case .notDetermined: "upnext has not asked for access yet."
-        case .writeOnly: "Only write access granted. upnext needs full access."
-        default: "Access denied. Enable upnext under Privacy & Security > Calendars."
-        }
-    }
-
     private var loginDetail: LocalizedStringKey {
         switch loginStatus {
         case .enabled: "upnext starts when you log in."
@@ -502,7 +487,7 @@ private func relaunchApp() {
     }
 }
 
-private struct PermissionRow<Actions: View>: View {
+struct PermissionRow<Actions: View>: View {
     let title: LocalizedStringKey
     let detail: LocalizedStringKey
     let isGranted: Bool
@@ -524,6 +509,7 @@ private struct PermissionRow<Actions: View>: View {
 }
 
 private struct AboutView: View {
+    let onboarding: OnboardingController
     private let repository = URL(string: "https://github.com/xenofex7/upnext")!
     private let license = URL(string: "https://github.com/xenofex7/upnext/blob/main/LICENSE")!
     private let changelog = URL(string: "https://github.com/xenofex7/upnext/blob/main/CHANGELOG.md")!
@@ -551,8 +537,35 @@ private struct AboutView: View {
                 Link("MIT License", destination: license)
             }
             .padding(.top, 8)
+            Button("Show introduction", action: onboarding.show)
+                .padding(.top, 8)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()
+    }
+}
+
+func leadTimeLabel(_ minutes: Int) -> LocalizedStringKey {
+    minutes == 0 ? "When the meeting starts" : "\(minutes) min before"
+}
+
+enum LaunchAtLogin {
+    static var isOn: Bool {
+        [.enabled, .requiresApproval].contains(SMAppService.mainApp.status)
+    }
+
+    static func set(_ enabled: Bool) {
+        try? enabled ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister()
+    }
+}
+
+extension EKAuthorizationStatus {
+    var permissionDetail: LocalizedStringKey {
+        switch self {
+        case .fullAccess: "upnext can read all your calendars."
+        case .notDetermined: "upnext has not asked for access yet."
+        case .writeOnly: "Only write access granted. upnext needs full access."
+        default: "Access denied. Enable upnext under Privacy & Security > Calendars."
+        }
     }
 }

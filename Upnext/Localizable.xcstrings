@@ -106,6 +106,41 @@
         }
       }
     },
+    "A few more options" : {
+      "comment" : "Onboarding window: step title.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualche altra opzione"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelques options de plus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algunas opciones más"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais algumas opções"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein paar weitere Optionen"
+          }
+        }
+      }
+    },
     "About" : {
       "comment" : "Settings tab title for the About page.",
       "localizations" : {
@@ -172,6 +207,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zugriff verweigert. Aktiviere upnext unter Datenschutz & Sicherheit > Kalender."
+          }
+        }
+      }
+    },
+    "All optional. You can change them any time under Settings > General." : {
+      "comment" : "Onboarding window: options step text.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutto facoltativo. Puoi cambiarle in qualsiasi momento in Impostazioni > Generali."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout est facultatif. Vous pouvez les modifier à tout moment dans Réglages > Général."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo es opcional. Puedes cambiarlas cuando quieras en Ajustes > General."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo opcional. Você pode alterá-las a qualquer momento em Ajustes > Geral."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles optional. Du kannst es jederzeit unter Einstellungen > Allgemein ändern."
           }
         }
       }
@@ -246,6 +316,41 @@
         }
       }
     },
+    "Appears on every screen right before a meeting starts." : {
+      "comment" : "Onboarding window: feature text on the welcome step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appare su ogni schermo poco prima dell'inizio di una riunione."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apparaît sur chaque écran juste avant le début d'une réunion."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparece en todas las pantallas justo antes de que empiece una reunión."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparece em todas as telas pouco antes de uma reunião começar."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erscheint auf jedem Bildschirm kurz bevor ein Meeting beginnt."
+          }
+        }
+      }
+    },
     "Automatically check for updates" : {
       "comment" : "Toggle in General settings, Updates section.",
       "localizations" : {
@@ -277,6 +382,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automatisch nach Updates suchen"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "comment" : "Onboarding window: goes to the previous step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indietro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück"
           }
         }
       }
@@ -382,6 +522,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Integrierte Vorlagen können nicht geändert werden. Dupliziere eine, um sie anzupassen."
+          }
+        }
+      }
+    },
+    "Calendar access" : {
+      "comment" : "Onboarding window: step title.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accesso ai calendari"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accès aux calendriers"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acceso a los calendarios"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acesso aos calendários"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalenderzugriff"
           }
         }
       }
@@ -526,6 +701,41 @@
         }
       }
     },
+    "Calendars from other accounts, such as Exchange or Google, appear once the account is added under System Settings > Internet Accounts. Pick the calendars upnext watches under Settings > Calendars." : {
+      "comment" : "Onboarding window: footer of the calendar step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I calendari di altri account, come Exchange o Google, compaiono dopo aver aggiunto l'account in Impostazioni di Sistema > Account internet. Scegli i calendari che upnext controlla in Impostazioni > Calendari."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les calendriers d'autres comptes, comme Exchange ou Google, apparaissent une fois le compte ajouté dans Réglages Système > Comptes Internet. Choisissez les calendriers suivis par upnext dans Réglages > Calendriers."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los calendarios de otras cuentas, como Exchange o Google, aparecen cuando la cuenta se añade en Ajustes del Sistema > Cuentas de internet. Elige qué calendarios vigila upnext en Ajustes > Calendarios."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendários de outras contas, como Exchange ou Google, aparecem quando a conta é adicionada em Ajustes do Sistema > Contas de Internet. Escolha os calendários que o upnext acompanha em Ajustes > Calendários."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalender aus anderen Konten wie Exchange oder Google erscheinen, sobald das Konto unter Systemeinstellungen > Internetaccounts hinzugefügt ist. Welche Kalender upnext beachtet, wählst Du unter Einstellungen > Kalender."
+          }
+        }
+      }
+    },
     "Cancel" : {
       "comment" : "Template editor button that closes the sheet without saving.",
       "localizations" : {
@@ -557,6 +767,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Change anything later" : {
+      "comment" : "Onboarding window: hint title on the last step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica tutto in seguito"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout modifier plus tard"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cámbialo todo más tarde"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altere tudo depois"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles später änderbar"
           }
         }
       }
@@ -697,6 +942,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continuar"
+          }
+        }
+      }
+    },
+    "Create your own templates under Settings > Appearance." : {
+      "comment" : "Onboarding window: footer of the template choice.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea i tuoi modelli in Impostazioni > Aspetto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créez vos propres modèles dans Réglages > Apparence."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea tus propias plantillas en Ajustes > Apariencia."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie seus próprios modelos em Ajustes > Aparência."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Vorlagen erstellst Du unter Einstellungen > Darstellung."
           }
         }
       }
@@ -946,6 +1226,41 @@
         }
       }
     },
+    "Done" : {
+      "comment" : "Onboarding window: button on the last step that closes the window.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concluir"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
     "Duplicate…" : {
       "comment" : "Appearance settings button that copies the selected built-in template into the editor.",
       "localizations" : {
@@ -1086,6 +1401,41 @@
         }
       }
     },
+    "Full-screen reminder" : {
+      "comment" : "Onboarding window: feature title and step title.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promemoria a schermo intero"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappel en plein écran"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordatorio a pantalla completa"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembrete em tela cheia"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollbild-Erinnerung"
+          }
+        }
+      }
+    },
     "General" : {
       "comment" : "Settings tab title for general options.",
       "localizations" : {
@@ -1117,6 +1467,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allgemein"
+          }
+        }
+      }
+    },
+    "Get started" : {
+      "comment" : "Onboarding window: button on the first step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empezar"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Começar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los geht's"
           }
         }
       }
@@ -1370,6 +1755,111 @@
         }
       }
     },
+    "Join with one click" : {
+      "comment" : "Onboarding window: feature title on the welcome step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partecipa con un clic"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejoindre en un clic"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Únete con un clic"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre com um clique"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit einem Klick beitreten"
+          }
+        }
+      }
+    },
+    "Keeps upnext running, so no meeting slips by." : {
+      "comment" : "Onboarding window: caption of Launch at login.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantiene upnext attivo, così nessuna riunione ti sfugge."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garde upnext actif pour ne manquer aucune réunion."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantiene upnext en marcha para que no se te escape ninguna reunión."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantém o upnext aberto para que nenhuma reunião passe despercebida."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hält upnext am Laufen, damit Dir kein Meeting entgeht."
+          }
+        }
+      }
+    },
+    "Keeps your next meeting in sight. A few steps and you are set." : {
+      "comment" : "Onboarding window: welcome text.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiene sempre in vista la tua prossima riunione. Pochi passaggi e sei pronto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gardez votre prochaine réunion en vue. Quelques étapes et tout est prêt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantiene tu próxima reunión a la vista. Unos pocos pasos y listo."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantém sua próxima reunião à vista. Alguns passos e tudo fica pronto."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behält Dein nächstes Meeting im Blick. Ein paar Schritte, und alles ist bereit."
+          }
+        }
+      }
+    },
     "Keeps your next meeting in sight. Reads local calendars only, no accounts, no tracking." : {
       "comment" : "About page app description.",
       "localizations" : {
@@ -1475,6 +1965,41 @@
         }
       }
     },
+    "Lead time, calendars, templates and permissions are all in Settings." : {
+      "comment" : "Onboarding window: hint text on the last step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anticipo, calendari, modelli e autorizzazioni sono tutti nelle impostazioni."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Délai, calendriers, modèles et autorisations se trouvent tous dans les réglages."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antelación, calendarios, plantillas y permisos están todos en los ajustes."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antecedência, calendários, modelos e permissões estão todos nos ajustes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlaufzeit, Kalender, Vorlagen und Berechtigungen findest Du alle in den Einstellungen."
+          }
+        }
+      }
+    },
     "Light blur" : {
       "comment" : "Reminder background option: blurred light overlay.",
       "localizations" : {
@@ -1506,6 +2031,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Helle Unschärfe"
+          }
+        }
+      }
+    },
+    "Links from Zoom, Google Meet, Teams, Webex and others are detected." : {
+      "comment" : "Onboarding window: feature text on the welcome step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I link di Zoom, Google Meet, Teams, Webex e altri vengono riconosciuti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les liens Zoom, Google Meet, Teams, Webex et d'autres sont détectés."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se detectan los enlaces de Zoom, Google Meet, Teams, Webex y otros."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links do Zoom, Google Meet, Teams, Webex e outros são detectados."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links von Zoom, Google Meet, Teams, Webex und weiteren werden erkannt."
           }
         }
       }
@@ -1821,6 +2381,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neue Vorlage"
+          }
+        }
+      }
+    },
+    "Next meeting in the menu bar" : {
+      "comment" : "Onboarding window: feature title on the welcome step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prossima riunione nella barra dei menu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prochaine réunion dans la barre des menus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima reunión en la barra de menús"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima reunião na barra de menus"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächstes Meeting in der Menüleiste"
           }
         }
       }
@@ -2280,6 +2875,41 @@
         }
       }
     },
+    "Private by design" : {
+      "comment" : "Onboarding window: hint title on the last step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privato per natura"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentiel par conception"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privado por diseño"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privado por padrão"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privat von Grund auf"
+          }
+        }
+      }
+    },
     "Quit" : {
       "comment" : "Menu bar popover button that quits the app.",
       "localizations" : {
@@ -2521,6 +3151,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zugriff anfordern"
+          }
+        }
+      }
+    },
+    "Right before a meeting, a reminder covers every screen. Return joins, Esc dismisses, or snooze it for a few minutes." : {
+      "comment" : "Onboarding window: reminder step text.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poco prima di una riunione, un promemoria copre ogni schermo. Invio partecipa, Esc chiude, oppure posticipalo di qualche minuto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juste avant une réunion, un rappel couvre chaque écran. Retour rejoint, Échap ferme, ou reportez-le de quelques minutes."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Justo antes de una reunión, un recordatorio cubre todas las pantallas. Retorno te une, Esc lo cierra, o pospónlo unos minutos."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouco antes de uma reunião, um lembrete cobre todas as telas. Return entra, Esc fecha, ou adie por alguns minutos."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurz vor einem Meeting erscheint eine Erinnerung auf jedem Bildschirm. Return tritt bei, Esc schliesst, oder Du lässt Dich in ein paar Minuten erneut erinnern."
           }
         }
       }
@@ -2840,6 +3505,41 @@
         }
       }
     },
+    "Show introduction" : {
+      "comment" : "Button in Settings > About that opens the onboarding window again.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra introduzione"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher l'introduction"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar introducción"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar introdução"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einführung zeigen"
+          }
+        }
+      }
+    },
     "Show reminder" : {
       "comment" : "General settings picker label for the reminder lead time.",
       "localizations" : {
@@ -3120,6 +3820,41 @@
         }
       }
     },
+    "Step %lld of %lld" : {
+      "comment" : "Accessibility label of the step dots in the onboarding window. First %lld is the current step, second the number of steps.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passaggio %lld di %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape %lld sur %lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paso %lld de %lld"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etapa %lld de %lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt %lld von %lld"
+          }
+        }
+      }
+    },
     "System default" : {
       "comment" : "General tab: language follows macOS",
       "localizations" : {
@@ -3186,6 +3921,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Textfarbe"
+          }
+        }
+      }
+    },
+    "Title and time left, plus today's meetings with one click." : {
+      "comment" : "Onboarding window: feature text on the welcome step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titolo e tempo rimanente, più le riunioni di oggi con un clic."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titre et temps restant, ainsi que les réunions du jour en un clic."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Título y tiempo restante, además de las reuniones de hoy con un clic."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Título e tempo restante, além das reuniões de hoje com um clique."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel und verbleibende Zeit, dazu die heutigen Meetings mit einem Klick."
           }
         }
       }
@@ -3506,7 +4276,7 @@
       }
     },
     "Welcome to upnext" : {
-      "comment" : "What's new window title on first launch",
+      "comment" : "Onboarding window: title of the welcome step.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3645,37 +4415,72 @@
         }
       }
     },
-    "Your next meeting stays in the menu bar. Here is what this version brings." : {
-      "comment" : "What's new subtitle on first launch",
+    "You're all set" : {
+      "comment" : "Onboarding window: title of the last step.",
       "localizations" : {
-        "de" : {
+        "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein nächster Termin bleibt in der Menüleiste. Das bringt diese Version."
+            "value" : "Tutto pronto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre prochaine réunion reste dans la barre des menus. Voici ce qu'apporte cette version."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La tua prossima riunione resta nella barra dei menu. Ecco le novità di questa versione."
+            "value" : "Tout est prêt"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu próxima reunión se queda en la barra de menús. Esto es lo que trae esta versión."
+            "value" : "Todo listo"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sua próxima reunião fica na barra de menus. Veja o que esta versão traz."
+            "value" : "Tudo pronto"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles bereit"
+          }
+        }
+      }
+    },
+    "Your next meeting now shows in the menu bar. Click it for today's meetings, Join buttons and Settings." : {
+      "comment" : "Onboarding window: text of the last step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua prossima riunione ora appare nella barra dei menu. Fai clic per le riunioni di oggi, i pulsanti Partecipa e le impostazioni."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre prochaine réunion s'affiche maintenant dans la barre des menus. Cliquez dessus pour les réunions du jour, les boutons Rejoindre et les réglages."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu próxima reunión ya aparece en la barra de menús. Haz clic para ver las reuniones de hoy, los botones Unirse y los ajustes."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua próxima reunião agora aparece na barra de menus. Clique nela para ver as reuniões de hoje, os botões Entrar e os ajustes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein nächstes Meeting steht jetzt in der Menüleiste. Ein Klick darauf zeigt die heutigen Meetings, Beitreten-Buttons und die Einstellungen."
           }
         }
       }
@@ -3890,6 +4695,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "upnext hat noch keinen Zugriff angefordert."
+          }
+        }
+      }
+    },
+    "upnext reads the calendars on this Mac to find your meetings. Nothing leaves your Mac." : {
+      "comment" : "Onboarding window: calendar step text.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext legge i calendari di questo Mac per trovare le tue riunioni. Nulla lascia il tuo Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext lit les calendriers de ce Mac pour trouver vos réunions. Rien ne quitte votre Mac."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext lee los calendarios de este Mac para encontrar tus reuniones. Nada sale de tu Mac."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O upnext lê os calendários deste Mac para encontrar suas reuniões. Nada sai do seu Mac."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext liest die Kalender auf diesem Mac, um Deine Meetings zu finden. Nichts verlässt Deinen Mac."
+          }
+        }
+      }
+    },
+    "upnext reads your calendars on this Mac only. No accounts, no tracking." : {
+      "comment" : "Onboarding window: hint text on the last step.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext legge i tuoi calendari solo su questo Mac. Nessun account, nessun tracciamento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext lit vos calendriers uniquement sur ce Mac. Sans compte ni suivi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext lee tus calendarios solo en este Mac. Sin cuentas ni rastreo."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O upnext lê seus calendários apenas neste Mac. Sem contas, sem rastreamento."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upnext liest Deine Kalender nur auf diesem Mac. Keine Konten, kein Tracking."
           }
         }
       }

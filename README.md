@@ -61,7 +61,7 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 2. Open the DMG and drag `upnext.app` into the Applications folder.
 3. Start upnext and allow calendar access when macOS asks.
 
-The app is signed with a Developer ID and notarized by Apple. upnext greets you with a short welcome screen, and the menu bar icon turns into your next meeting.
+The app is signed with a Developer ID and notarized by Apple. On first launch a short introduction walks you through calendar access, the reminder's timing and look, and the optional settings. Afterwards the menu bar icon turns into your next meeting.
 
 ## Updating
 
@@ -76,7 +76,7 @@ upnext uses [Sparkle](https://sparkle-project.org) for updates. On its second la
   - **Calendars**: pick the calendars upnext watches, grouped by account. All are on by default.
   - **Appearance**: choose a template, duplicate a built-in one or create your own, try it with "Show test reminder"
   - **Permissions**: status of calendar access, launch at login and notifications, with shortcuts to System Settings and a relaunch button
-  - **About**: version and links to GitHub, the changelog and the license
+  - **About**: version, links to GitHub, the changelog and the license, and "Show introduction" to run the first-launch walkthrough again
 
 ## Development
 

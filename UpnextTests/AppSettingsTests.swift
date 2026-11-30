@@ -27,6 +27,18 @@ struct AppSettingsTests {
         #expect(AppSettings(defaults: defaults).hadLaunchedBefore)
     }
 
+    @Test func firstLaunchEndsOnceAVersionWasSeenOrTheUpdaterRanBefore() {
+        #expect(AppSettings(defaults: makeDefaults()).isFirstLaunch)
+
+        let seen = makeDefaults()
+        AppSettings(defaults: seen).lastSeenVersion = "2.2.0"
+        #expect(!AppSettings(defaults: seen).isFirstLaunch)
+
+        let updated = makeDefaults()
+        updated.set(true, forKey: "SUHasLaunchedBefore")
+        #expect(!AppSettings(defaults: updated).isFirstLaunch)
+    }
+
     @Test func persistsScreenSharingPrivacy() {
         let defaults = makeDefaults()
         AppSettings(defaults: defaults).hideWhileScreenSharing = true

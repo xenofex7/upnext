@@ -26,6 +26,7 @@ final class CalendarStore {
     @ObservationIgnored private var alertedKeys: Set<String> = []
     @ObservationIgnored private var loadedDay: Date?
     @ObservationIgnored private var timer: Timer?
+    @ObservationIgnored private var isStarted = false
 
     init(settings: AppSettings) {
         self.settings = settings
@@ -40,7 +41,8 @@ final class CalendarStore {
     }
 
     func start() async {
-        guard timer == nil else { return }
+        guard !isStarted else { return }
+        isStarted = true
         await requestAccess()
 
         NotificationCenter.default.addObserver(
@@ -54,7 +56,7 @@ final class CalendarStore {
         reload()
     }
 
-    func requestAccess() async {
+    private func requestAccess() async {
         let granted = await withCheckedContinuation { continuation in
             eventStore.requestFullAccessToEvents { @Sendable granted, _ in
                 continuation.resume(returning: granted)

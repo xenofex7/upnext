@@ -18,6 +18,16 @@ Dark indigo squircle, white calendar tile, violet capsule badge with a right arr
 
 Standard macOS settings window with tabs: General, Calendars, Appearance, Permissions, About. System controls only, grouped forms. Permission rows use a green check when granted and an orange exclamation mark otherwise.
 
+## Onboarding
+
+Shown once on first launch, before calendar access is requested, and again via Settings > About > "Show introduction". Updates show "What's new" instead.
+
+- Window 560 x 600 pt, transparent title bar, closable. Closing it at any step counts as finished.
+- Five steps: Welcome, Calendar access, Full-screen reminder, A few more options, You're all set.
+- Welcome and the last step: short feature rows with an SF Symbol in the accent color. The steps in between: SF Symbol in the accent color, title, one or two lines of secondary text, then system controls in a grouped form.
+- Calendar access is requested from its step, not at launch. If the user moves past that step or closes the window first, upnext asks then. Sparkle starts only after the onboarding, so quitting midway shows it again on the next launch.
+- Footer: `Back` on the left, step dots in the middle, the primary button on the right (`Get started`, `Continue`, `Done`, default action).
+
 ## Full-screen reminder
 
 Shown at the configured lead time (default one minute) before start, on every connected screen, above all windows and spaces. Its look comes from a template: built-in `Midnight` (default, spec below), `Daylight`, `Calendar color`, `Minimal`, or a custom one (background, colors, font, title size, countdown, accent).
