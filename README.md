@@ -5,12 +5,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/xenofex7/Upnext/actions/workflows/ci.yml"><img src="https://github.com/xenofex7/Upnext/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/xenofex7/Upnext/blob/main/LICENSE"><img src="https://img.shields.io/github/license/xenofex7/Upnext" alt="license"></a>
+  <a href="https://github.com/xenofex7/upnext/actions/workflows/ci.yml"><img src="https://github.com/xenofex7/upnext/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/xenofex7/upnext/blob/main/LICENSE"><img src="https://img.shields.io/github/license/xenofex7/upnext" alt="license"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white" alt="macOS 14+">
   <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
-  <img src="https://img.shields.io/github/last-commit/xenofex7/Upnext" alt="last commit">
-  <img src="https://img.shields.io/github/commit-activity/y/xenofex7/Upnext" alt="commit activity">
+  <img src="https://img.shields.io/github/last-commit/xenofex7/upnext" alt="last commit">
+  <img src="https://img.shields.io/github/commit-activity/y/xenofex7/upnext" alt="commit activity">
 </p>
 
 Upnext is a small macOS menu bar app that keeps your next meeting in sight. It reads the calendars already set up on your Mac, shows what is coming up and puts a full-screen reminder in front of you right before a meeting starts. No accounts, no server, no tracking.
@@ -51,8 +51,8 @@ There are no prebuilt releases yet. Build it from source:
 
 ```bash
 brew install xcodegen
-git clone https://github.com/xenofex7/Upnext.git
-cd Upnext
+git clone https://github.com/xenofex7/upnext.git
+cd upnext
 xcodegen generate
 open Upnext.xcodeproj
 ```

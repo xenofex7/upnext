@@ -405,8 +405,8 @@ private struct PermissionRow<Actions: View>: View {
 }
 
 private struct AboutView: View {
-    private let repository = URL(string: "https://github.com/xenofex7/Upnext")!
-    private let license = URL(string: "https://github.com/xenofex7/Upnext/blob/main/LICENSE")!
+    private let repository = URL(string: "https://github.com/xenofex7/upnext")!
+    private let license = URL(string: "https://github.com/xenofex7/upnext/blob/main/LICENSE")!
 
     private var version: String {
         let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "-"
