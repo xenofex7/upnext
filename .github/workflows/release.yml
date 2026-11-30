@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: brew install xcodegen
+      - run: brew install xcodegen create-dmg
 
       - name: Import Developer ID certificate
         env:
@@ -64,7 +64,12 @@ jobs:
 
       - name: Create DMG
         run: |
-          hdiutil create -volname upnext -srcfolder build/export/upnext.app -ov -format UDZO "build/upnext-$VERSION.dmg"
+          mkdir -p build/dmg
+          ditto build/export/upnext.app build/dmg/upnext.app
+          create-dmg --volname upnext --background assets/dmg/background.tiff \
+            --window-pos 200 120 --window-size 660 400 --icon-size 128 \
+            --icon upnext.app 165 185 --hide-extension upnext.app --app-drop-link 495 185 \
+            --no-internet-enable "build/upnext-$VERSION.dmg" build/dmg
           codesign --sign "Developer ID Application" --timestamp "build/upnext-$VERSION.dmg"
 
       - name: Notarize and staple
