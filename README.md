@@ -20,7 +20,7 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 
 ### Menu bar
 
-- Next meeting with time left, e.g. `Standup in 12m`, `Workshop in 1h 30m` or `Standup now` during the first 10 minutes of a running meeting, then the next one that has not started yet
+- Next meeting with time left, e.g. `Standup in 12m`, `Workshop in 1h 30m` or `Standup now` during the first 10 minutes of a running meeting, then the next one that has not started yet. A meeting that starts within 5 minutes always takes over
 - The upnext icon when the day is clear, no Dock icon
 - Today's remaining meetings with calendar color and time, plus a `Join` button (`Join now` once the meeting has started)
 - Join links detected in the event URL, location or notes: Zoom, Google Meet, Microsoft Teams, Webex, Whereby, Jitsi and FaceTime

@@ -8,6 +8,7 @@ enum MeetingSchedule {
     }
 
     static let ongoingDisplayDuration: TimeInterval = 10 * 60
+    static let startingSoonWindow: TimeInterval = 5 * 60
     static let lateReminderTolerance: TimeInterval = 60
     static let alertWindow: TimeInterval = 60
 
@@ -16,13 +17,16 @@ enum MeetingSchedule {
     }
 
     static func next(_ meetings: [Meeting], now: Date) -> Meeting? {
+        let firstNotStarted = meetings.filter { $0.start > now && $0.end > now }.min { $0.start < $1.start }
+        if let firstNotStarted, firstNotStarted.start.timeIntervalSince(now) <= startingSoonWindow {
+            return firstNotStarted
+        }
         let ongoing = meetings.filter { $0.isOngoing(at: now) }
         let mostRecentlyStarted = ongoing.max { $0.start < $1.start }
         if let mostRecentlyStarted, now.timeIntervalSince(mostRecentlyStarted.start) < ongoingDisplayDuration {
             return mostRecentlyStarted
         }
-        let notStarted = meetings.filter { $0.start > now && $0.end > now }
-        return notStarted.min { $0.start < $1.start } ?? mostRecentlyStarted
+        return firstNotStarted ?? mostRecentlyStarted
     }
 
     static func isImminent(_ meeting: Meeting, now: Date, leadMinutes: Int) -> Bool {

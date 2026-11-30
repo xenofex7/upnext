@@ -52,6 +52,14 @@ struct MeetingScheduleTests {
         #expect(MeetingSchedule.next([tenMinutes, later], now: now)?.id == "later")
     }
 
+    @Test func meetingStartingWithinFiveMinutesTakesOverFromRunningOne() {
+        let justStarted = meeting("ongoing", startsIn: -120, endsIn: 3600)
+        let inFiveMinutes = meeting("soon", startsIn: 300, endsIn: 3600)
+        let inSixMinutes = meeting("soon", startsIn: 360, endsIn: 3600)
+        #expect(MeetingSchedule.next([justStarted, inFiveMinutes], now: now)?.id == "soon")
+        #expect(MeetingSchedule.next([justStarted, inSixMinutes], now: now)?.id == "ongoing")
+    }
+
     @Test func mostRecentlyStartedOverlappingMeetingWins() {
         let meetings = [
             meeting("first", startsIn: -480, endsIn: 3600),
