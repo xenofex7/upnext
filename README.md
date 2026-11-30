@@ -14,67 +14,72 @@
   <img src="https://img.shields.io/github/commit-activity/y/xenofex7/upnext" alt="commit activity">
 </p>
 
-upnext is a small macOS menu bar app that keeps your next meeting in sight. It reads the calendars already set up on your Mac, shows what is coming up and puts a full-screen reminder in front of you right before a meeting starts. No accounts, no server, no tracking.
+upnext is a small macOS menu bar app that keeps your next meeting in sight. It reads the calendars already set up on your Mac, shows what is coming up and puts a full-screen reminder in front of you right before a meeting starts. No accounts, no server, no tracking: the only network access is the update check.
 
 ## Features
 
 ### Menu bar
 
-- Next meeting with countdown, e.g. `Standup in 12m`, or just the upnext icon when the day is clear
-- List of today's remaining meetings with calendar colors
-- One-click join for Zoom, Google Meet, Microsoft Teams, Webex, Whereby, Jitsi and FaceTime
-- Hides cancelled, declined and all-day events
+- Next meeting with time left, e.g. `Standup in 12m`, `Workshop in 1h 30m` or `Standup now` while it runs
+- The upnext icon when the day is clear, no Dock icon
+- Today's remaining meetings with calendar color and time, plus a `Join` button (`Join now` once the meeting has started)
+- Join links detected in the event URL, location or notes: Zoom, Google Meet, Microsoft Teams, Webex, Whereby, Jitsi and FaceTime
+- Cancelled, declined and all-day events are left out, changes in your calendars show up right away
 
 ### Full-screen reminder
 
-- Covers every screen right before a meeting starts, hard to miss
-- Lead time from "when the meeting starts" up to 10 minutes before
-- `Return` joins the meeting, `Esc` dismisses
-- Four built-in templates (Midnight, Daylight, Calendar color, Minimal) plus your own: background, colors, font, title size, countdown and accent, with live preview
+- Appears on every screen right before a meeting, above full-screen apps and on all Spaces
+- Lead time: when the meeting starts, or 1, 2, 3, 5 or 10 minutes before (default 1 minute)
+- Fades and zooms in, or only fades when "Reduce motion" is on
+- `Return` joins when the meeting has a link, `Esc` dismisses
+- Kept out of screen recordings and screen shares where macOS allows it
+- Four built-in templates (Midnight, Daylight, Calendar color, Minimal) and your own: background, text color, font, title size, countdown and accent, with live preview
 
-### Privacy and control
+### Privacy and notifications
 
-- Choose which calendars to include: iCloud, Google, Exchange, CalDAV and every other account macOS knows
-- Optional privacy mode: while your screen is shared, recorded or mirrored, the menu bar shows only "Up next", the meeting list is hidden and full-screen reminders wait until sharing ends
-- Optional notifications at the alert times set on each event (for example 15 minutes before), off by default
-- Permission status at a glance, with a one-click relaunch
-- Launch at login
+- Choose which calendars upnext watches: iCloud, Google, Exchange, CalDAV and every other account macOS knows
+- Optional privacy mode: while your screen is shared, recorded or mirrored, the menu bar shows only "Up next", the meeting list is hidden and full-screen reminders and notifications are skipped
+- Optional notifications for today's meetings at the alert times set on each event, for example 15 minutes before, off by default
+
+### App
+
+- English, German, French, Italian, Spanish and Portuguese, following the macOS language or chosen in Settings
+- Welcome screen on first launch and a short "What's new" after updates
 - Built-in updates: upnext checks for new versions, asks and installs them
-- Available in English, German, French, Italian, Spanish and Portuguese, following the macOS language or chosen in Settings
-- Welcome screen on first launch and a short "what's new" after every update
-- Local only: no accounts, no server, no tracking
+- Permission overview for calendars, launch at login and notifications
+- Launch at login
 
 ## Requirements
 
 - macOS 14 Sonoma or later
+- Calendars set up in the Calendar app or under System Settings > Internet Accounts
 
 ## Installation
 
 1. Download `upnext-vX.Y.Z.dmg` from the [latest release](https://github.com/xenofex7/upnext/releases/latest).
-2. Open the DMG and drag `upnext.app` into your Applications folder.
-3. Start upnext. macOS asks for calendar access once, allow it and the upnext icon in the menu bar turns into your next meeting.
+2. Open the DMG and drag `upnext.app` into the Applications folder.
+3. Start upnext and allow calendar access when macOS asks.
 
-The app is signed with a Developer ID and notarized by Apple, so it opens without a Gatekeeper warning.
+The app is signed with a Developer ID and notarized by Apple. upnext greets you with a short welcome screen, and the menu bar icon turns into your next meeting.
 
 ## Updating
 
-On its second launch upnext asks whether it may check for updates automatically. If you allow it, it checks GitHub once a day and asks before installing a new version. Check manually under Settings > General > "Check for Updates…". You can also download the latest DMG and replace `upnext.app` in your Applications folder. Settings and custom templates are kept.
+upnext uses [Sparkle](https://sparkle-project.org) for updates. On its second launch it asks whether it may check for updates automatically. Once allowed, it checks GitHub in the background and asks before installing a new version. Check manually under Settings > General > "Check for Updates…". After an update, upnext shows what is new. Settings and custom templates are kept.
 
 ## Usage
 
 - Click the menu bar item to see today's meetings and join one.
 - When the full-screen reminder appears, press `Return` to join or `Esc` to dismiss.
 - Open Settings from the menu:
-  - **General**: reminder lead time, launch at login, language, notifications at calendar alert times, privacy mode while screen sharing
-  - **Calendars**: pick the calendars upnext should watch
-  - **Appearance**: choose or create a reminder template, try it with "Show test reminder"
-  - **Permissions**: check calendar and login item access, relaunch upnext
-  - **About**: version, GitHub, changelog and license
-- Calendars must be set up in the macOS Calendar app or in System Settings > Internet Accounts.
+  - **General**: reminder lead time, launch at login, language (applies after a relaunch), notifications at calendar alert times, updates, privacy mode while screen sharing
+  - **Calendars**: pick the calendars upnext watches, grouped by account. All are on by default.
+  - **Appearance**: choose a template, duplicate a built-in one or create your own, try it with "Show test reminder"
+  - **Permissions**: status of calendar access, launch at login and notifications, with shortcuts to System Settings and a relaunch button
+  - **About**: version and links to GitHub, the changelog and the license
 
 ## Development
 
-Requirements: Xcode 16 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Requirements: a current Xcode with Swift 6 and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
 brew install xcodegen
@@ -86,33 +91,35 @@ open Upnext.xcodeproj
 
 The Xcode project is generated from [`project.yml`](project.yml) and not checked in. Run `xcodegen generate` after pulling or after changing `project.yml`.
 
-Run the tests from the command line:
+Run the tests:
 
 ```bash
 xcodebuild -project Upnext.xcodeproj -scheme Upnext -destination 'platform=macOS' test
 ```
 
+Texts live in String Catalogs: `Upnext/Localizable.xcstrings` for the app, `Upnext/Changelog.xcstrings` for the translated "What's new" entries and `Upnext/InfoPlist.xcstrings` for the permission prompt and display name. English is the source language. New "What's new" entries show in English until they are translated.
+
 ### Releases
 
-Start a release with `scripts/deploy.sh patch` (or `minor`, `major`, `vX.Y.Z`). The script runs the tests, bumps `MARKETING_VERSION` in `project.yml`, writes the new entry in [`CHANGELOG.md`](CHANGELOG.md), commits, tags and pushes, then watches the release workflow. GitHub Actions publishes the signed DMG and `appcast.xml`, with the changelog entry as release notes and in the Sparkle update dialog.
+Start a release with `scripts/deploy.sh patch` (or `minor`, `major`, `vX.Y.Z`). The script runs the tests, bumps `MARKETING_VERSION` in `project.yml`, writes the release notes, commits, tags and pushes, then watches the release workflow.
 
-Pushing a tag `vX.Y.Z` runs the [release workflow](.github/workflows/release.yml): it builds the app with the tag as version, signs it with the Developer ID certificate, notarizes the DMG, signs it for [Sparkle](https://sparkle-project.org) updates and publishes the DMG plus `appcast.xml` as a GitHub release. The signing certificate, the App Store Connect API key and the Sparkle private key live in the repository secrets.
+The tag starts the [release workflow](.github/workflows/release.yml): it builds the app, signs it with the Developer ID certificate, notarizes the DMG, signs it for Sparkle and publishes the DMG plus `appcast.xml` as a GitHub release. The release notes appear on GitHub and in the update dialog. The signing certificate, the App Store Connect API key and the Sparkle private key live in the repository secrets.
 
-Commit style: prefixes Add, Fix, Update, Remove, Refactor, Polish. Imperative mood, first line max 72 characters.
+Commit style: start with an imperative verb such as Add, Fix, Update, Remove, Refactor or Polish, first line max 72 characters. Release commits are written by `scripts/deploy.sh`.
 
 ## Troubleshooting
 
 ### The menu bar only shows the upnext icon
 
-Either there are no more meetings today, or upnext has no calendar access. Open Settings > Permissions to check, or enable upnext under System Settings > Privacy & Security > Calendars.
-
-### Privacy mode does not hide my meetings while sharing
-
-Check Settings > General > Privacy. "Screen sharing right now" shows what upnext detects. Detection uses a private macOS function that reports any active screen capture, plus screen mirroring and macOS Screen Sharing. It also triggers on screen recorders, and a share started on another device is not detected.
+Either there are no more meetings today, all calendars are switched off under Settings > Calendars, or upnext has no calendar access. Open Settings > Permissions to check, or enable upnext under System Settings > Privacy & Security > Calendars.
 
 ### A meeting is missing
 
-Check that its calendar is enabled in the Calendar app. Cancelled, declined and all-day events are hidden on purpose.
+upnext shows today's meetings only. Check that its calendar is switched on under Settings > Calendars. Cancelled, declined and all-day events are hidden on purpose.
+
+### No reminder appeared while I was sharing my screen
+
+With privacy mode on, reminders and notifications are skipped while your screen is shared, recorded or mirrored. "Screen sharing right now" under Settings > General shows what upnext detects. Detection uses a private macOS function that reports any active screen capture, plus screen mirroring and macOS Screen Sharing. It also triggers on screen recorders, and a share started on another device is not detected.
 
 ## License
 
