@@ -1,13 +1,11 @@
 import SwiftUI
 
 struct MenuBarLabel: View {
-    let meeting: Meeting?
+    let store: CalendarStore
 
     var body: some View {
-        if let meeting {
-            TimelineView(.periodic(from: .now, by: 15)) { context in
-                Text("\(meeting.title.truncated(to: 24)) \(RelativeTime.short(until: meeting, now: context.date))")
-            }
+        if let meeting = store.nextMeeting {
+            Text("\(meeting.title.truncated(to: 24)) \(RelativeTime.short(until: meeting, now: store.now))")
         } else {
             Image(systemName: "calendar")
         }

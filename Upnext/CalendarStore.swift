@@ -9,7 +9,7 @@ final class CalendarStore {
     private(set) var access: Access = .unknown
     private(set) var todaysMeetings: [Meeting] = []
     private(set) var now = Date()
-    var onMeetingImminent: ((Meeting) -> Void)?
+    @ObservationIgnored var onMeetingImminent: ((Meeting) -> Void)?
 
     private let eventStore = EKEventStore()
     private let reminderLeadTime: TimeInterval = 60

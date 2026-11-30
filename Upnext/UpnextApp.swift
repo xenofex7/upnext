@@ -2,19 +2,25 @@ import SwiftUI
 
 @main
 struct UpnextApp: App {
-    @State private var store = CalendarStore()
-    @State private var reminder = ReminderController()
+    @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
 
     var body: some Scene {
         MenuBarExtra {
-            MenuContentView(store: store)
+            MenuContentView(store: appDelegate.store)
         } label: {
-            MenuBarLabel(meeting: store.nextMeeting)
-                .task {
-                    store.onMeetingImminent = { reminder.show($0) }
-                    await store.start()
-                }
+            MenuBarLabel(store: appDelegate.store)
         }
         .menuBarExtraStyle(.window)
+    }
+}
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    let store = CalendarStore()
+    private let reminder = ReminderController()
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        store.onMeetingImminent = { [reminder] in reminder.show($0) }
+        Task { await store.start() }
     }
 }
