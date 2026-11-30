@@ -20,7 +20,7 @@ struct SettingsView: View {
                 .tabItem { Label("Appearance", systemImage: "paintbrush") }
             PermissionsSettingsView(store: store)
                 .tabItem { Label("Permissions", systemImage: "lock.shield") }
-            AboutView(updater: updater)
+            AboutView()
                 .tabItem { Label("About", systemImage: "info.circle") }
         }
         .frame(width: 560, height: 500)
@@ -444,9 +444,9 @@ private struct PermissionRow<Actions: View>: View {
 }
 
 private struct AboutView: View {
-    @ObservedObject var updater: UpdaterModel
     private let repository = URL(string: "https://github.com/xenofex7/upnext")!
     private let license = URL(string: "https://github.com/xenofex7/upnext/blob/main/LICENSE")!
+    private let changelog = URL(string: "https://github.com/xenofex7/upnext/blob/main/CHANGELOG.md")!
 
     private var version: String {
         let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "-"
@@ -467,12 +467,10 @@ private struct AboutView: View {
                 .padding(.top, 4)
             HStack(spacing: 16) {
                 Link("GitHub", destination: repository)
+                Link("Changelog", destination: changelog)
                 Link("MIT License", destination: license)
             }
             .padding(.top, 8)
-            Button("Check for Updates…", action: updater.checkForUpdates)
-                .disabled(!updater.canCheckForUpdates)
-                .padding(.top, 8)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()

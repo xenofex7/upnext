@@ -56,7 +56,7 @@ The app is signed with a Developer ID and notarized by Apple, so it opens withou
 
 ## Updating
 
-On its second launch upnext asks whether it may check for updates automatically. If you allow it, it checks GitHub once a day and asks before installing a new version. Check manually under Settings > General > "Check for Updates…" or in the About tab. You can also download the latest DMG and replace `upnext.app` in your Applications folder. Settings and custom templates are kept.
+On its second launch upnext asks whether it may check for updates automatically. If you allow it, it checks GitHub once a day and asks before installing a new version. Check manually under Settings > General > "Check for Updates…". You can also download the latest DMG and replace `upnext.app` in your Applications folder. Settings and custom templates are kept.
 
 ## Usage
 
@@ -67,7 +67,7 @@ On its second launch upnext asks whether it may check for updates automatically.
   - **Calendars**: pick the calendars upnext should watch
   - **Appearance**: choose or create a reminder template, try it with "Show test reminder"
   - **Permissions**: check calendar and login item access, relaunch upnext
-  - **About**: version, GitHub and license
+  - **About**: version, GitHub, changelog and license
 - Calendars must be set up in the macOS Calendar app or in System Settings > Internet Accounts.
 
 ## Development
