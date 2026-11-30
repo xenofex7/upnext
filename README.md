@@ -40,7 +40,8 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 - Permission status at a glance, with a one-click relaunch
 - Launch at login
 - Built-in updates: upnext checks for new versions, asks and installs them
-- Available in English, German, French, Italian, Spanish and Portuguese, following the macOS language
+- Available in English, German, French, Italian, Spanish and Portuguese, following the macOS language or chosen in Settings
+- Welcome screen on first launch and a short "what's new" after every update
 - Local only: no accounts, no server, no tracking
 
 ## Requirements
@@ -64,7 +65,7 @@ On its second launch upnext asks whether it may check for updates automatically.
 - Click the menu bar item to see today's meetings and join one.
 - When the full-screen reminder appears, press `Return` to join or `Esc` to dismiss.
 - Open Settings from the menu:
-  - **General**: reminder lead time, launch at login, notifications at calendar alert times, privacy mode while screen sharing
+  - **General**: reminder lead time, launch at login, language, notifications at calendar alert times, privacy mode while screen sharing
   - **Calendars**: pick the calendars upnext should watch
   - **Appearance**: choose or create a reminder template, try it with "Show test reminder"
   - **Permissions**: check calendar and login item access, relaunch upnext
