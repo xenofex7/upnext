@@ -17,7 +17,8 @@ struct UpnextApp: App {
                 settings: appDelegate.settings,
                 store: appDelegate.store,
                 reminder: appDelegate.reminder,
-                screenShare: appDelegate.screenShare
+                screenShare: appDelegate.screenShare,
+                updater: appDelegate.updater
             )
         }
     }
@@ -27,6 +28,7 @@ struct UpnextApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let settings = AppSettings()
     let reminder = ReminderController()
+    let updater = UpdaterModel()
     lazy var store = CalendarStore(settings: settings)
     lazy var screenShare = ScreenShareMonitor(settings: settings)
 

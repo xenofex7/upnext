@@ -7,10 +7,11 @@ struct SettingsView: View {
     let store: CalendarStore
     let reminder: ReminderController
     let screenShare: ScreenShareMonitor
+    let updater: UpdaterModel
 
     var body: some View {
         TabView {
-            GeneralSettingsView(settings: settings, screenShare: screenShare)
+            GeneralSettingsView(settings: settings, screenShare: screenShare, updater: updater)
                 .tabItem { Label("General", systemImage: "gearshape") }
             CalendarSettingsView(settings: settings, store: store)
                 .tabItem { Label("Calendars", systemImage: "calendar") }
@@ -18,7 +19,7 @@ struct SettingsView: View {
                 .tabItem { Label("Appearance", systemImage: "paintbrush") }
             PermissionsSettingsView(store: store)
                 .tabItem { Label("Permissions", systemImage: "lock.shield") }
-            AboutView()
+            AboutView(updater: updater)
                 .tabItem { Label("About", systemImage: "info.circle") }
         }
         .frame(width: 560, height: 500)
@@ -29,6 +30,7 @@ struct SettingsView: View {
 private struct GeneralSettingsView: View {
     @Bindable var settings: AppSettings
     let screenShare: ScreenShareMonitor
+    @ObservedObject var updater: UpdaterModel
     @State private var launchAtLogin = Self.isLaunchAtLoginOn
 
     private static var isLaunchAtLoginOn: Bool {
@@ -53,6 +55,15 @@ private struct GeneralSettingsView: View {
                 Text("Waiting for approval in System Settings > General > Login Items.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+            }
+
+            Section("Updates") {
+                Toggle("Automatically check for updates", isOn: Binding(
+                    get: { updater.automaticallyChecksForUpdates },
+                    set: { updater.automaticallyChecksForUpdates = $0 }
+                ))
+                Button("Check for Updates…", action: updater.checkForUpdates)
+                    .disabled(!updater.canCheckForUpdates)
             }
 
             Section {
@@ -405,6 +416,7 @@ private struct PermissionRow<Actions: View>: View {
 }
 
 private struct AboutView: View {
+    @ObservedObject var updater: UpdaterModel
     private let repository = URL(string: "https://github.com/xenofex7/upnext")!
     private let license = URL(string: "https://github.com/xenofex7/upnext/blob/main/LICENSE")!
 
@@ -430,6 +442,9 @@ private struct AboutView: View {
                 Link("MIT License", destination: license)
             }
             .padding(.top, 8)
+            Button("Check for Updates…", action: updater.checkForUpdates)
+                .disabled(!updater.canCheckForUpdates)
+                .padding(.top, 8)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()

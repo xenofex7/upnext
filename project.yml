@@ -4,6 +4,10 @@ options:
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.1
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -16,6 +20,8 @@ targets:
     productName: upnext
     sources:
       - Upnext
+    dependencies:
+      - package: Sparkle
     info:
       path: Upnext/Info.plist
       properties:
@@ -25,11 +31,18 @@ targets:
         LSUIElement: true
         LSApplicationCategoryType: public.app-category.productivity
         NSCalendarsFullAccessUsageDescription: upnext reads your calendars to show your next meeting in the menu bar.
+        SUFeedURL: https://github.com/xenofex7/upnext/releases/latest/download/appcast.xml
+        SUPublicEDKey: $(SPARKLE_PUBLIC_KEY)
+        SUEnableInstallerLauncherService: true
     entitlements:
       path: Upnext/Upnext.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.personal-information.calendars: true
+        com.apple.security.network.client: true
+        com.apple.security.temporary-exception.mach-lookup.global-name:
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spks
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spki
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.xenofex7.upnext
@@ -40,6 +53,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_IDENTITY: "-"
         GENERATE_INFOPLIST_FILE: false
+        SPARKLE_PUBLIC_KEY: Y5WQ2Gq1XLc05RYhlPwot6Ho1SZ9YRgtChQ5WKpkidU=
   UpnextTests:
     type: bundle.unit-test
     platform: macOS

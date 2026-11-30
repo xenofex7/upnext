@@ -26,5 +26,11 @@
 	<true/>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>upnext reads your calendars to show your next meeting in the menu bar.</string>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://github.com/xenofex7/upnext/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>$(SPARKLE_PUBLIC_KEY)</string>
 </dict>
 </plist>

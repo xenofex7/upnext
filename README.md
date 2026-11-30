@@ -38,6 +38,7 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 - Optional privacy mode: while your screen is shared, recorded or mirrored, the menu bar shows only "Up next", the meeting list is hidden and full-screen reminders wait until sharing ends
 - Permission status at a glance, with a one-click relaunch
 - Launch at login
+- Built-in updates: upnext checks for new versions, asks and installs them
 - Local only: no accounts, no server, no tracking
 
 ## Requirements
@@ -54,7 +55,7 @@ The app is signed with a Developer ID and notarized by Apple, so it opens withou
 
 ## Updating
 
-Download the latest DMG and replace `upnext.app` in your Applications folder. Settings and custom templates are kept.
+On its second launch upnext asks whether it may check for updates automatically. If you allow it, it checks GitHub once a day and asks before installing a new version. Check manually under Settings > General > "Check for Updates…" or in the About tab. You can also download the latest DMG and replace `upnext.app` in your Applications folder. Settings and custom templates are kept.
 
 ## Usage
 
@@ -90,7 +91,7 @@ xcodebuild -project Upnext.xcodeproj -scheme Upnext -destination 'platform=macOS
 
 ### Releases
 
-Pushing a tag `vX.Y.Z` runs the [release workflow](.github/workflows/release.yml): it builds the app with the tag as version, signs it with the Developer ID certificate, notarizes the DMG and publishes it as a GitHub release. The signing certificate and the App Store Connect API key live in the repository secrets.
+Pushing a tag `vX.Y.Z` runs the [release workflow](.github/workflows/release.yml): it builds the app with the tag as version, signs it with the Developer ID certificate, notarizes the DMG, signs it for [Sparkle](https://sparkle-project.org) updates and publishes the DMG plus `appcast.xml` as a GitHub release. The signing certificate, the App Store Connect API key and the Sparkle private key live in the repository secrets.
 
 Commit style: prefixes Add, Fix, Update, Remove, Refactor, Polish. Imperative mood, first line max 72 characters.
 
