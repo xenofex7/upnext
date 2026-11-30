@@ -20,6 +20,13 @@ struct AppSettingsTests {
         #expect(!settings.notifyAtCalendarAlerts)
     }
 
+    @Test func detectsEarlierLaunchesFromUpdater() {
+        let defaults = makeDefaults()
+        #expect(!AppSettings(defaults: defaults).hadLaunchedBefore)
+        defaults.set(true, forKey: "SUHasLaunchedBefore")
+        #expect(AppSettings(defaults: defaults).hadLaunchedBefore)
+    }
+
     @Test func persistsScreenSharingPrivacy() {
         let defaults = makeDefaults()
         AppSettings(defaults: defaults).hideWhileScreenSharing = true

@@ -14,7 +14,7 @@ final class WhatsNewController {
         guard let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
               settings.lastSeenVersion != current else { return }
         let releases = Changelog.releases(Changelog.bundled(), after: settings.lastSeenVersion, upTo: current)
-        let isFirstLaunch = settings.lastSeenVersion == nil
+        let isFirstLaunch = settings.lastSeenVersion == nil && !settings.hadLaunchedBefore
         guard !releases.isEmpty else {
             settings.lastSeenVersion = current
             return

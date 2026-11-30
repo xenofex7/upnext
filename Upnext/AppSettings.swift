@@ -14,9 +14,11 @@ final class AppSettings {
         static let hideWhileScreenSharing = "hideWhileScreenSharing"
         static let notifyAtCalendarAlerts = "notifyAtCalendarAlerts"
         static let lastSeenVersion = "lastSeenVersion"
+        static let sparkleHasLaunchedBefore = "SUHasLaunchedBefore"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored let hadLaunchedBefore: Bool
 
     var leadMinutes: Int {
         didSet { defaults.set(leadMinutes, forKey: Key.leadMinutes) }
@@ -48,6 +50,7 @@ final class AppSettings {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        hadLaunchedBefore = defaults.bool(forKey: Key.sparkleHasLaunchedBefore)
         hideWhileScreenSharing = defaults.bool(forKey: Key.hideWhileScreenSharing)
         notifyAtCalendarAlerts = defaults.bool(forKey: Key.notifyAtCalendarAlerts)
         lastSeenVersion = defaults.string(forKey: Key.lastSeenVersion)
