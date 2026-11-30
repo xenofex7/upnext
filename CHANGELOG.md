@@ -4,6 +4,14 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Menu bar moves on to the next meeting once the current one has been running for 10 minutes
+- Meetings that start at the same time each get their own reminder, one after the other
+- Deleting a custom template asks for confirmation first
+
+### Fixed
+- Reminder ignores keys and clicks for its first second, so typing elsewhere can no longer join a meeting by accident
+
 ## [2.1.0] - 2026-11-30
 
 ### Added

@@ -6,39 +6,27 @@ final class ReminderController {
     static let revealDuration = 0.3
     private static let hideDuration = 0.2
     private var panels: [NSPanel] = []
-    private var visibleMeeting: Meeting?
-    private var queue: [(meeting: Meeting, template: ReminderTemplate)] = []
+    private var queue = ReminderQueue()
     var scheduledMeetings: () -> [Meeting] = { [] }
 
     func show(_ meeting: Meeting, template: ReminderTemplate) {
-        guard let visibleMeeting, !panels.isEmpty, visibleMeeting.end > Date() else {
-            closeVisible()
-            present(meeting, template: template)
-            return
-        }
-        guard meeting.id != visibleMeeting.id, !queue.contains(where: { $0.meeting.id == meeting.id }) else { return }
-        queue.append((meeting, template))
+        guard queue.offer(.init(meeting: meeting, template: template), now: Date()) else { return }
+        closePanels()
+        present(meeting, template: template)
     }
 
     func dismiss() {
-        closeVisible()
-        let scheduled = scheduledMeetings()
-        let now = Date()
-        while !queue.isEmpty {
-            let next = queue.removeFirst()
-            guard let meeting = MeetingSchedule.stillDue(next.meeting, in: scheduled, now: now) else { continue }
-            present(meeting, template: next.template)
-            return
-        }
+        closePanels()
+        guard let next = queue.advance(scheduled: scheduledMeetings(), now: Date()) else { return }
+        present(next.meeting, template: next.template)
     }
 
     func dismissAll() {
-        queue = []
-        closeVisible()
+        queue.clear()
+        closePanels()
     }
 
     private func present(_ meeting: Meeting, template: ReminderTemplate) {
-        visibleMeeting = meeting
         panels = NSScreen.screens.map { screen in
             let panel = ReminderPanel(
                 contentRect: screen.frame,
@@ -60,6 +48,10 @@ final class ReminderController {
             panel.orderFrontRegardless()
             return panel
         }
+        guard !panels.isEmpty else {
+            queue.clear()
+            return
+        }
         let keyScreen = NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) }
         let keyPanel = panels.first { $0.screen == keyScreen } ?? panels.first
         keyPanel?.makeKey()
@@ -67,10 +59,9 @@ final class ReminderController {
         animate(panels, to: 1, duration: Self.revealDuration)
     }
 
-    private func closeVisible() {
+    private func closePanels() {
         let closing = panels
         panels = []
-        visibleMeeting = nil
         animate(closing, to: 0, duration: Self.hideDuration) {
             closing.forEach { $0.orderOut(nil) }
         }

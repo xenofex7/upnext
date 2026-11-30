@@ -176,6 +176,41 @@
         }
       }
     },
+    "Deleting a custom template asks for confirmation first" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La suppression d'un modèle personnalisé demande d'abord une confirmation"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor dem Löschen einer eigenen Vorlage wird nachgefragt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar una plantilla personalizada pide confirmación primero"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar um modelo personalizado pede primeiro uma confirmação"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'eliminazione di un modello personalizzato richiede prima una conferma"
+          }
+        }
+      }
+    },
     "Full-screen reminder fades and zooms in smoothly and fades out when closed" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {
@@ -456,6 +491,41 @@
         }
       }
     },
+    "Meetings that start at the same time each get their own reminder, one after the other" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les réunions qui commencent en même temps ont chacune leur rappel, l'un après l'autre"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meetings, die gleichzeitig beginnen, erhalten je eine eigene Erinnerung, eine nach der anderen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las reuniones que empiezan a la misma hora tienen cada una su propio recordatorio, uno tras otro"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As reuniões que começam à mesma hora têm cada uma o seu próprio lembrete, um após o outro"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le riunioni che iniziano alla stessa ora hanno ciascuna il proprio promemoria, uno dopo l'altro"
+          }
+        }
+      }
+    },
     "Menu bar app showing the next meeting with a countdown and today's meeting list from your macOS calendars" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {
@@ -487,6 +557,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "App nella barra dei menu che mostra la prossima riunione con un conto alla rovescia e l'elenco delle riunioni di oggi dai calendari di macOS"
+          }
+        }
+      }
+    },
+    "Menu bar moves on to the next meeting once the current one has been running for 10 minutes" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barre des menus passe à la réunion suivante dès que la réunion en cours dure depuis 10 minutes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Menüleiste wechselt zum nächsten Meeting, sobald das aktuelle seit 10 Minuten läuft"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barra de menús pasa a la siguiente reunión cuando la actual lleva 10 minutos en curso"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A barra de menus passa para a reunião seguinte quando a atual já decorre há 10 minutos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barra dei menu passa alla riunione successiva quando quella in corso dura da 10 minuti"
           }
         }
       }
@@ -627,6 +732,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Script di rilascio che registra ogni nuova versione nel registro delle modifiche"
+          }
+        }
+      }
+    },
+    "Reminder ignores keys and clicks for its first second, so typing elsewhere can no longer join a meeting by accident" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le rappel ignore les touches et les clics pendant sa première seconde, afin que la saisie dans une autre app ne rejoigne plus une réunion par erreur"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Erinnerung ignoriert Tasten und Klicks in der ersten Sekunde, damit Tippen in einer anderen App nicht mehr versehentlich einem Meeting beitritt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El recordatorio ignora teclas y clics durante su primer segundo, para que escribir en otra app ya no te una a una reunión por error"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O lembrete ignora teclas e cliques no primeiro segundo, para que escrever noutra app já não entre numa reunião por engano"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il promemoria ignora tasti e clic nel primo secondo, così scrivere in un'altra app non fa più partecipare a una riunione per errore"
           }
         }
       }
