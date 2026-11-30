@@ -4,6 +4,8 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-30
+
 ### Added
 - Welcome screen on first launch and a summary of what's new after each update, in every supported language
 - Language setting in the General tab
@@ -62,7 +64,8 @@ All notable changes to upnext are documented in this file.
 - App icon and menu bar glyph when no meeting is left today
 - Signed and notarized DMG download
 
-[Unreleased]: https://github.com/xenofex7/upnext/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/xenofex7/upnext/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/xenofex7/upnext/releases/tag/v2.1.0
 [2.0.0]: https://github.com/xenofex7/upnext/releases/tag/v2.0.0
 [1.1.0]: https://github.com/xenofex7/upnext/releases/tag/v1.1.0
 [1.0.3]: https://github.com/xenofex7/upnext/releases/tag/v1.0.3
