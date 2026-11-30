@@ -49,7 +49,7 @@ struct ReminderView: View {
 
                     if let link = meeting.link {
                         Button("Join meeting") {
-                            openURL(link)
+                            if !meeting.isSample { openURL(link) }
                             onDismiss()
                         }
                         .buttonStyle(ReminderButtonStyle(textColor: template.textColor, prominent: true, design: template.fontStyle.design))

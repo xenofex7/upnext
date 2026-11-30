@@ -8,13 +8,17 @@ struct Meeting: Identifiable, Equatable {
     let color: Color
     let link: URL?
 
+    var isSample: Bool { id == Self.sampleID }
+
+    private static let sampleID = "sample"
+
     func isOngoing(at now: Date) -> Bool {
         start <= now && now < end
     }
 
     static func sample(now: Date = Date()) -> Meeting {
         Meeting(
-            id: "sample",
+            id: sampleID,
             title: "Weekly sync",
             start: now.addingTimeInterval(60),
             end: now.addingTimeInterval(31 * 60),
