@@ -376,9 +376,9 @@ private struct PermissionsSettingsView: View {
     private func relaunch() {
         let configuration = NSWorkspace.OpenConfiguration()
         configuration.createsNewApplicationInstance = true
-        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { app, error in
+        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { @Sendable app, error in
             guard app != nil, error == nil else { return }
-            DispatchQueue.main.async { NSApplication.shared.terminate(nil) }
+            Task { @MainActor in NSApplication.shared.terminate(nil) }
         }
     }
 }

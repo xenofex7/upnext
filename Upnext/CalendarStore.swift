@@ -54,7 +54,7 @@ final class CalendarStore {
 
     func requestAccess() async {
         let granted = await withCheckedContinuation { continuation in
-            eventStore.requestFullAccessToEvents { granted, _ in
+            eventStore.requestFullAccessToEvents { @Sendable granted, _ in
                 continuation.resume(returning: granted)
             }
         }
