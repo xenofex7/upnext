@@ -806,6 +806,41 @@
         }
       }
     },
+    "Delete \"%@\"?" : {
+      "comment" : "Title of the confirmation shown before deleting a custom template. %@ is the template name.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare \"%@\"?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer \"%@\" ?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Eliminar \"%@\"?"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar \"%@\"?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"%@\" löschen?"
+          }
+        }
+      }
+    },
     "Detected" : {
       "comment" : "General settings, Privacy section: screen sharing is currently detected.",
       "localizations" : {

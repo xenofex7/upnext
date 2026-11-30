@@ -20,7 +20,7 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 
 ### Menu bar
 
-- Next meeting with time left, e.g. `Standup in 12m`, `Workshop in 1h 30m` or `Standup now` while it runs
+- Next meeting with time left, e.g. `Standup in 12m`, `Workshop in 1h 30m` or `Standup now` during the first 10 minutes of a running meeting, then the next one that has not started yet
 - The upnext icon when the day is clear, no Dock icon
 - Today's remaining meetings with calendar color and time, plus a `Join` button (`Join now` once the meeting has started)
 - Join links detected in the event URL, location or notes: Zoom, Google Meet, Microsoft Teams, Webex, Whereby, Jitsi and FaceTime
@@ -31,7 +31,7 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 - Appears on every screen right before a meeting, above full-screen apps and on all Spaces
 - Lead time: when the meeting starts, or 1, 2, 3, 5 or 10 minutes before (default 1 minute)
 - Fades and zooms in, or only fades when "Reduce motion" is on
-- `Return` joins when the meeting has a link, `Esc` dismisses
+- `Return` joins when the meeting has a link, `Esc` dismisses (keys and buttons respond after a one second delay, so typing or clicking elsewhere cannot join or dismiss by accident)
 - Kept out of screen recordings and screen shares where macOS allows it
 - Four built-in templates (Midnight, Daylight, Calendar color, Minimal) and your own: background, text color, font, title size, countdown and accent, with live preview
 
@@ -69,7 +69,7 @@ upnext uses [Sparkle](https://sparkle-project.org) for updates. On its second la
 ## Usage
 
 - Click the menu bar item to see today's meetings and join one.
-- When the full-screen reminder appears, press `Return` to join or `Esc` to dismiss.
+- When the full-screen reminder appears, press `Return` to join or `Esc` to dismiss. Keys and buttons respond after a one second delay, so typing or clicking elsewhere cannot join or dismiss by accident.
 - Open Settings from the menu:
   - **General**: reminder lead time, launch at login, language (applies after a relaunch), notifications at calendar alert times, updates, privacy mode while screen sharing
   - **Calendars**: pick the calendars upnext watches, grouped by account. All are on by default.

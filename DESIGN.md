@@ -37,7 +37,7 @@ Midnight:
 Rules:
 
 - One clear primary action: `Join meeting` when a link exists, otherwise `Dismiss`.
-- `Return` joins, `Esc` dismisses.
+- `Return` joins, `Esc` dismisses. Keys and buttons respond one second after the reminder appears, so typing or clicking elsewhere cannot join or dismiss by accident.
 - Nothing else on screen. No settings, no branding.
 
 ## Notifications

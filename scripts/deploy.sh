@@ -133,11 +133,11 @@ else
   info "Generating changelog entry..."
 
   PREV_TAG=""
-  while IFS='|' read -r tag tagdate; do
-    [[ -z "$tag" || "$tagdate" == "$TODAY" ]] && continue
+  while IFS= read -r tag; do
+    [[ -z "$tag" ]] && continue
     PREV_TAG="$tag"
     break
-  done < <(git tag --merged HEAD --sort=-creatordate --format='%(refname:short)|%(creatordate:short)' 2>/dev/null || true)
+  done < <(git tag --merged HEAD --sort=-creatordate --format='%(refname:short)' 2>/dev/null || true)
 
   if [[ -n "$PREV_TAG" ]]; then
     COMMIT_RANGE="${PREV_TAG}..HEAD"
@@ -173,9 +173,9 @@ Rules:
 - Maximum 5-8 entries total, summarize when needed
 - No duplicates, no trivial changes (e.g. .gitignore, README)
 - No introductory text, only the ### categories with entries
-- Good example: '- Vacation entries can now be edited directly from the employee dialog'
-- Bad example: '- Fix TypeScript types in allocation reducer'
-- Never include personal data: no phone numbers, email addresses or names of real people, not even as examples (write 'Swiss mobile numbers' instead of quoting one)"
+- Good example: '- The reminder now shows a Join button for meetings with a video link'
+- Bad example: '- Fix actor isolation warning in the calendar store'
+- Never include personal data: no phone numbers, email addresses or names of real people, not even as examples (describe them generically instead of quoting one)"
 
     CHANGELOG_BODY=$(echo "$PROMPT" | claude --print 2>/dev/null || echo "")
 
@@ -267,7 +267,7 @@ ${CHANGELOG_BODY}"
     ENTRY_FILE=$(mktemp)
     echo "$CHANGELOG_ENTRY" > "$ENTRY_FILE"
 
-    awk -v entryfile="$ENTRY_FILE" -v today="$TODAY" '
+    awk -v entryfile="$ENTRY_FILE" '
       /^## \[Unreleased\]/ {
         print $0
         print ""
@@ -276,16 +276,13 @@ ${CHANGELOG_BODY}"
         skip = 1
         next
       }
-      /^## \[/ {
-        if ($0 ~ ("- " today "[[:space:]]*$")) { skip = 1; next }
-        skip = 0
-      }
+      /^## \[/ { skip = 0 }
       !skip { print }
     ' CHANGELOG.md > "$TEMP_FILE"
 
     mv "$TEMP_FILE" CHANGELOG.md
     rm -f "$ENTRY_FILE"
-    ok "CHANGELOG.md updated (earlier ${TODAY} entries consolidated)"
+    ok "CHANGELOG.md updated (${SEMVER} added below Unreleased)"
   else
     cat > CHANGELOG.md << EOF
 # Changelog

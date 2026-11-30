@@ -8,6 +8,7 @@ struct ReminderView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isRevealed = false
+    @State private var acceptsInput = false
 
     private var text: Color { template.textColor.color }
 
@@ -45,12 +46,16 @@ struct ReminderView: View {
                     .foregroundStyle(text.opacity(0.6))
 
                 HStack(spacing: 16) {
-                    Button("Dismiss", action: onDismiss)
+                    Button("Dismiss") {
+                        guard acceptsInput else { return }
+                        onDismiss()
+                    }
                         .buttonStyle(ReminderButtonStyle(textColor: template.textColor, prominent: meeting.link == nil, design: template.fontStyle.design))
                         .keyboardShortcut(isInteractive ? .cancelAction : nil)
 
                     if let link = meeting.link {
                         Button("Join meeting") {
+                            guard acceptsInput else { return }
                             if !meeting.isSample { openURL(link) }
                             onDismiss()
                         }
@@ -66,6 +71,12 @@ struct ReminderView: View {
         .onAppear {
             guard isInteractive else { return }
             withAnimation(.easeOut(duration: ReminderController.revealDuration)) { isRevealed = true }
+        }
+        .task {
+            guard isInteractive else { return }
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled else { return }
+            acceptsInput = true
         }
     }
 

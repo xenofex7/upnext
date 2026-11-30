@@ -5,10 +5,11 @@ Native macOS menu bar app that shows the next meeting from local calendars (Even
 ## Stack
 
 - Swift 6, SwiftUI, `MenuBarExtra` (window style), AppKit for the reminder window
-- EventKit, no network access, no third-party dependencies
+- EventKit for calendar data, which never leaves the Mac
+- Sparkle (Swift package, version pinned in `project.yml`) for updates, the only third-party dependency and the only network access
 - XcodeGen: `project.yml` is the source of truth, `*.xcodeproj` is generated and gitignored
 - Swift Testing for unit tests in `UpnextTests/`
-- Minimum macOS 14, app sandbox with calendar entitlement, `LSUIElement` (no Dock icon)
+- Minimum macOS 14, app sandbox with calendar and network client entitlements plus Sparkle's mach-lookup exception, `LSUIElement` (no Dock icon)
 
 ## Commands
 

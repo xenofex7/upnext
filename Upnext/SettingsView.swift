@@ -211,6 +211,7 @@ private struct AppearanceSettingsView: View {
     @Bindable var settings: AppSettings
     let reminder: ReminderController
     @State private var editing: ReminderTemplate?
+    @State private var confirmingDeletion = false
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 16), count: 3)
 
@@ -244,7 +245,7 @@ private struct AppearanceSettingsView: View {
                         }
                     } else {
                         Button("Edit…") { editing = settings.selectedTemplate }
-                        Button("Delete", role: .destructive) { settings.delete(settings.selectedTemplate) }
+                        Button("Delete", role: .destructive) { confirmingDeletion = true }
                     }
                 }
             } footer: {
@@ -260,6 +261,10 @@ private struct AppearanceSettingsView: View {
                 settings.save(saved)
                 settings.templateID = saved.id
             }
+        }
+        .alert("Delete \"\(settings.selectedTemplate.displayName)\"?", isPresented: $confirmingDeletion) {
+            Button("Delete", role: .destructive) { settings.delete(settings.selectedTemplate) }
+            Button("Cancel", role: .cancel) {}
         }
     }
 }
@@ -489,12 +494,12 @@ private struct PermissionsSettingsView: View {
 }
 
 private func relaunchApp() {
-        let configuration = NSWorkspace.OpenConfiguration()
-        configuration.createsNewApplicationInstance = true
-        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { @Sendable app, error in
-            guard app != nil, error == nil else { return }
-            Task { @MainActor in NSApplication.shared.terminate(nil) }
-        }
+    let configuration = NSWorkspace.OpenConfiguration()
+    configuration.createsNewApplicationInstance = true
+    NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { @Sendable app, error in
+        guard app != nil, error == nil else { return }
+        Task { @MainActor in NSApplication.shared.terminate(nil) }
+    }
 }
 
 private struct PermissionRow<Actions: View>: View {

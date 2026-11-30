@@ -46,7 +46,7 @@ tmp/
 *.db
 data/*.db
 
-# Claude Code (State-Files enthalten Kundendaten)
+# Claude Code (state files contain customer data)
 .claude/*
 !.claude/settings.json
 

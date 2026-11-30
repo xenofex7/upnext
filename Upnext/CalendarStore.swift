@@ -32,11 +32,11 @@ final class CalendarStore {
     }
 
     var nextMeeting: Meeting? {
-        todaysMeetings.first { $0.end > now }
+        MeetingSchedule.next(todaysMeetings, now: now)
     }
 
     var upcomingMeetings: [Meeting] {
-        todaysMeetings.filter { $0.end > now }
+        MeetingSchedule.upcoming(todaysMeetings, now: now)
     }
 
     func start() async {
@@ -101,10 +101,11 @@ final class CalendarStore {
             reload()
             return
         }
-        if let meeting = todaysMeetings.first(where: { isImminent($0) && !remindedIDs.contains($0.id) }) {
-            if onMeetingImminent?(meeting) == true {
-                remindedIDs.insert(meeting.id)
-            }
+        let dueReminders = MeetingSchedule.dueReminders(
+            todaysMeetings, now: now, leadMinutes: settings.leadMinutes, remindedIDs: remindedIDs
+        )
+        for meeting in dueReminders where onMeetingImminent?(meeting) == true {
+            remindedIDs.insert(meeting.id)
         }
         if settings.notifyAtCalendarAlerts {
             sendDueCalendarAlerts()
@@ -112,20 +113,10 @@ final class CalendarStore {
     }
 
     private func sendDueCalendarAlerts() {
-        for meeting in todaysMeetings {
-            for offset in meeting.alarmOffsets {
-                let fireDate = meeting.start.addingTimeInterval(-offset)
-                let key = "\(meeting.id)-\(offset)"
-                guard now >= fireDate, now.timeIntervalSince(fireDate) < 60, !alertedKeys.contains(key) else { continue }
-                alertedKeys.insert(key)
-                onCalendarAlert?(meeting, offset)
-            }
+        for alert in MeetingSchedule.dueAlerts(todaysMeetings, now: now, alertedKeys: alertedKeys) {
+            alertedKeys.insert(alert.key)
+            onCalendarAlert?(alert.meeting, alert.offset)
         }
-    }
-
-    private func isImminent(_ meeting: Meeting) -> Bool {
-        let secondsUntilStart = meeting.start.timeIntervalSince(now)
-        return secondsUntilStart <= TimeInterval(settings.leadMinutes * 60) && secondsUntilStart > -60
     }
 
     private func isDeclined(_ event: EKEvent) -> Bool {
