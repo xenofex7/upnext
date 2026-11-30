@@ -34,10 +34,10 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
 
         var label: String {
             switch self {
-            case .darkBlur: "Dark blur"
-            case .lightBlur: "Light blur"
-            case .calendarColor: "Calendar color"
-            case .solid: "Solid color"
+            case .darkBlur: String(localized: "Dark blur")
+            case .lightBlur: String(localized: "Light blur")
+            case .calendarColor: String(localized: "Calendar color")
+            case .solid: String(localized: "Solid color")
             }
         }
     }
@@ -47,7 +47,14 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
 
         var id: Self { self }
 
-        var label: String { rawValue.capitalized }
+        var label: String {
+            switch self {
+            case .rounded: String(localized: "Rounded")
+            case .standard: String(localized: "Standard")
+            case .serif: String(localized: "Serif")
+            case .monospaced: String(localized: "Monospaced")
+            }
+        }
 
         var design: Font.Design {
             switch self {
@@ -70,6 +77,16 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
     var showAccent: Bool
 
     var isBuiltIn: Bool { Self.builtIns.contains { $0.id == id } }
+
+    var displayName: String {
+        switch id {
+        case Self.midnight.id: String(localized: "Midnight")
+        case Self.daylight.id: String(localized: "Daylight")
+        case Self.calendar.id: String(localized: "Calendar color")
+        case Self.minimal.id: String(localized: "Minimal")
+        default: name
+        }
+    }
 
     func duplicated(named name: String) -> ReminderTemplate {
         var copy = self

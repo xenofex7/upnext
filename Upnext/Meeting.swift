@@ -20,7 +20,7 @@ struct Meeting: Identifiable, Equatable {
     static func sample(now: Date = Date()) -> Meeting {
         Meeting(
             id: sampleID,
-            title: "Weekly sync",
+            title: String(localized: "Weekly sync"),
             start: now.addingTimeInterval(60),
             end: now.addingTimeInterval(31 * 60),
             color: .indigo,

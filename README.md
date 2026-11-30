@@ -40,6 +40,7 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 - Permission status at a glance, with a one-click relaunch
 - Launch at login
 - Built-in updates: upnext checks for new versions, asks and installs them
+- Available in English, German, French, Italian, Spanish and Portuguese, following the macOS language
 - Local only: no accounts, no server, no tracking
 
 ## Requirements
@@ -91,6 +92,8 @@ xcodebuild -project Upnext.xcodeproj -scheme Upnext -destination 'platform=macOS
 ```
 
 ### Releases
+
+Start a release with `scripts/deploy.sh patch` (or `minor`, `major`, `vX.Y.Z`). The script runs the tests, bumps `MARKETING_VERSION` in `project.yml`, writes the new entry in [`CHANGELOG.md`](CHANGELOG.md), commits, tags and pushes, then watches the release workflow. GitHub Actions publishes the signed DMG and `appcast.xml`, with the changelog entry as release notes and in the Sparkle update dialog.
 
 Pushing a tag `vX.Y.Z` runs the [release workflow](.github/workflows/release.yml): it builds the app with the tag as version, signs it with the Developer ID certificate, notarizes the DMG, signs it for [Sparkle](https://sparkle-project.org) updates and publishes the DMG plus `appcast.xml` as a GitHub release. The signing certificate, the App Store Connect API key and the Sparkle private key live in the repository secrets.
 

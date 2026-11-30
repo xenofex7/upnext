@@ -135,7 +135,7 @@ final class CalendarStore {
     private static func meeting(from event: EKEvent) -> Meeting {
         Meeting(
             id: "\(event.calendarItemIdentifier)-\(event.startDate.timeIntervalSince1970)",
-            title: event.title ?? "Untitled",
+            title: event.title ?? String(localized: "Untitled"),
             start: event.startDate,
             end: event.endDate,
             color: Color(cgColor: event.calendar.cgColor),

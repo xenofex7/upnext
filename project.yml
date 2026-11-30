@@ -1,6 +1,7 @@
 name: Upnext
 options:
   bundleIdPrefix: io.github.xenofex7
+  developmentLanguage: en
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
@@ -54,6 +55,8 @@ targets:
         CODE_SIGN_IDENTITY: "-"
         GENERATE_INFOPLIST_FILE: false
         SPARKLE_PUBLIC_KEY: Y5WQ2Gq1XLc05RYhlPwot6Ho1SZ9YRgtChQ5WKpkidU=
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
   UpnextTests:
     type: bundle.unit-test
     platform: macOS

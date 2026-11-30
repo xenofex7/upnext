@@ -80,8 +80,8 @@ struct ReminderView: View {
 
     private func countdown(now: Date) -> String {
         let seconds = Int(meeting.start.timeIntervalSince(now).rounded())
-        if seconds <= 0 { return "Starting now" }
-        return "Starts in \(seconds / 60):\(String(format: "%02d", seconds % 60))"
+        if seconds <= 0 { return String(localized: "Starting now") }
+        return String(localized: "Starts in \(seconds / 60):\(String(format: "%02d", seconds % 60))")
     }
 }
 

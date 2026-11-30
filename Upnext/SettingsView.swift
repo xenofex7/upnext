@@ -40,11 +40,15 @@ private struct GeneralSettingsView: View {
         [.enabled, .requiresApproval].contains(SMAppService.mainApp.status)
     }
 
+    private func leadTimeLabel(_ minutes: Int) -> LocalizedStringKey {
+        minutes == 0 ? "When the meeting starts" : "\(minutes) min before"
+    }
+
     var body: some View {
         Form {
             Picker("Show reminder", selection: $settings.leadMinutes) {
                 ForEach(AppSettings.leadTimeOptions, id: \.self) { minutes in
-                    Text(minutes == 0 ? "When the meeting starts" : "\(minutes) min before").tag(minutes)
+                    Text(leadTimeLabel(minutes)).tag(minutes)
                 }
             }
             Toggle("Launch at login", isOn: Binding(
@@ -179,7 +183,7 @@ private struct AppearanceSettingsView: View {
                         }
                         .buttonStyle(.plain)
                     }
-                    Button { editing = settings.selectedTemplate.duplicated(named: "My template") } label: {
+                    Button { editing = settings.selectedTemplate.duplicated(named: String(localized: "My template")) } label: {
                         NewTemplateCard()
                     }
                     .buttonStyle(.plain)
@@ -195,7 +199,7 @@ private struct AppearanceSettingsView: View {
                     Spacer()
                     if settings.selectedTemplate.isBuiltIn {
                         Button("Duplicate…") {
-                            editing = settings.selectedTemplate.duplicated(named: "\(settings.selectedTemplate.name) copy")
+                            editing = settings.selectedTemplate.duplicated(named: String(localized: "\(settings.selectedTemplate.displayName) copy"))
                         }
                     } else {
                         Button("Edit…") { editing = settings.selectedTemplate }
@@ -230,7 +234,7 @@ private struct TemplateCard: View {
                     RoundedRectangle(cornerRadius: 8)
                         .strokeBorder(isSelected ? Color.accentColor : Color.primary.opacity(0.12), lineWidth: isSelected ? 3 : 1)
                 )
-            Text(template.name)
+            Text(template.displayName)
                 .font(.callout)
                 .fontWeight(isSelected ? .semibold : .regular)
                 .foregroundStyle(isSelected ? .primary : .secondary)
@@ -386,7 +390,7 @@ private struct PermissionsSettingsView: View {
         .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in refresh() }
     }
 
-    private var calendarDetail: String {
+    private var calendarDetail: LocalizedStringKey {
         switch calendarStatus {
         case .fullAccess: "upnext can read all your calendars."
         case .notDetermined: "upnext has not asked for access yet."
@@ -395,7 +399,7 @@ private struct PermissionsSettingsView: View {
         }
     }
 
-    private var loginDetail: String {
+    private var loginDetail: LocalizedStringKey {
         switch loginStatus {
         case .enabled: "upnext starts when you log in."
         case .requiresApproval: "Waiting for approval in System Settings > General > Login Items."
@@ -423,8 +427,8 @@ private struct PermissionsSettingsView: View {
 }
 
 private struct PermissionRow<Actions: View>: View {
-    let title: String
-    let detail: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
     let isGranted: Bool
     @ViewBuilder let actions: () -> Actions
 
@@ -451,7 +455,7 @@ private struct AboutView: View {
     private var version: String {
         let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "-"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "-"
-        return "Version \(short) (\(build))"
+        return String(localized: "Version \(short) (\(build))")
     }
 
     var body: some View {
