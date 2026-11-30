@@ -4,6 +4,9 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Full-screen reminder fades and zooms in smoothly and fades out when closed
+
 ## [2.0.0] - 2026-11-30
 
 ### Added

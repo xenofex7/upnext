@@ -6,6 +6,8 @@ struct ReminderView: View {
     var isInteractive = true
     let onDismiss: () -> Void
     @Environment(\.openURL) private var openURL
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isRevealed = false
 
     private var text: Color { template.textColor.color }
 
@@ -58,8 +60,13 @@ struct ReminderView: View {
                 }
                 .padding(.top, 12)
             }
+            .scaleEffect(isInteractive && !isRevealed && !reduceMotion ? 0.92 : 1)
         }
         .ignoresSafeArea()
+        .onAppear {
+            guard isInteractive else { return }
+            withAnimation(.easeOut(duration: ReminderController.revealDuration)) { isRevealed = true }
+        }
     }
 
     @ViewBuilder

@@ -3,6 +3,8 @@ import SwiftUI
 
 @MainActor
 final class ReminderController {
+    static let revealDuration = 0.3
+    private static let hideDuration = 0.2
     private var panels: [NSPanel] = []
 
     func show(_ meeting: Meeting, template: ReminderTemplate) {
@@ -24,6 +26,7 @@ final class ReminderController {
                 rootView: ReminderView(meeting: meeting, template: template) { [weak self] in self?.dismiss() }
             )
             panel.setFrame(screen.frame, display: true)
+            panel.alphaValue = 0
             panel.orderFrontRegardless()
             return panel
         }
@@ -31,11 +34,26 @@ final class ReminderController {
         let keyPanel = panels.first { $0.screen == keyScreen } ?? panels.first
         keyPanel?.makeKey()
         NSApplication.shared.activate()
+        animate(panels, to: 1, duration: Self.revealDuration)
     }
 
     func dismiss() {
-        panels.forEach { $0.orderOut(nil) }
+        let closing = panels
         panels = []
+        animate(closing, to: 0, duration: Self.hideDuration) {
+            closing.forEach { $0.orderOut(nil) }
+        }
+    }
+
+    private func animate(_ panels: [NSPanel], to alpha: CGFloat, duration: TimeInterval, completion: (@MainActor () -> Void)? = nil) {
+        guard !panels.isEmpty else { return }
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = duration
+            context.timingFunction = CAMediaTimingFunction(name: alpha > 0 ? .easeOut : .easeIn)
+            panels.forEach { $0.animator().alphaValue = alpha }
+        } completionHandler: {
+            MainActor.assumeIsolated { completion?() }
+        }
     }
 }
 
