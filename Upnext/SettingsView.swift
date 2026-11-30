@@ -6,10 +6,11 @@ struct SettingsView: View {
     let settings: AppSettings
     let store: CalendarStore
     let reminder: ReminderController
+    let screenShare: ScreenShareMonitor
 
     var body: some View {
         TabView {
-            GeneralSettingsView(settings: settings)
+            GeneralSettingsView(settings: settings, screenShare: screenShare)
                 .tabItem { Label("General", systemImage: "gearshape") }
             CalendarSettingsView(settings: settings, store: store)
                 .tabItem { Label("Calendars", systemImage: "calendar") }
@@ -27,6 +28,7 @@ struct SettingsView: View {
 
 private struct GeneralSettingsView: View {
     @Bindable var settings: AppSettings
+    let screenShare: ScreenShareMonitor
     @State private var launchAtLogin = Self.isLaunchAtLoginOn
 
     private static var isLaunchAtLoginOn: Bool {
@@ -50,6 +52,24 @@ private struct GeneralSettingsView: View {
             if SMAppService.mainApp.status == .requiresApproval {
                 Text("Waiting for approval in System Settings > General > Login Items.")
                     .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                Toggle("Hide meetings while screen sharing", isOn: $settings.hideWhileScreenSharing)
+                LabeledContent("Screen sharing right now") {
+                    Label(
+                        screenShare.isSharing ? "Detected" : "Not detected",
+                        systemImage: screenShare.isSharing ? "record.circle" : "circle"
+                    )
+                    .foregroundStyle(screenShare.isSharing ? .orange : .secondary)
+                }
+            } header: {
+                Text("Privacy")
+            } footer: {
+                Text(ScreenShareMonitor.isCaptureDetectionAvailable
+                     ? "While your screen is shared, recorded or mirrored, the menu bar shows only \"Up next\" and full-screen reminders are skipped."
+                     : "Screen capture detection is not available on this macOS version. Only screen mirroring and macOS Screen Sharing are detected.")
                     .foregroundStyle(.secondary)
             }
         }

@@ -11,6 +11,7 @@ final class AppSettings {
         static let excludedCalendarIDs = "excludedCalendarIDs"
         static let templateID = "templateID"
         static let customTemplates = "customTemplates"
+        static let hideWhileScreenSharing = "hideWhileScreenSharing"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -31,8 +32,13 @@ final class AppSettings {
         didSet { defaults.set(try? JSONEncoder().encode(customTemplates), forKey: Key.customTemplates) }
     }
 
+    var hideWhileScreenSharing: Bool {
+        didSet { defaults.set(hideWhileScreenSharing, forKey: Key.hideWhileScreenSharing) }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        hideWhileScreenSharing = defaults.bool(forKey: Key.hideWhileScreenSharing)
         leadMinutes = defaults.object(forKey: Key.leadMinutes) as? Int ?? 1
         excludedCalendarIDs = Set(defaults.stringArray(forKey: Key.excludedCalendarIDs) ?? [])
         templateID = defaults.string(forKey: Key.templateID).flatMap(UUID.init) ?? ReminderTemplate.midnight.id

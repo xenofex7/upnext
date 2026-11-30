@@ -19,6 +19,7 @@ final class ReminderController {
             panel.isOpaque = false
             panel.backgroundColor = .clear
             panel.hidesOnDeactivate = false
+            panel.sharingType = .none
             panel.contentView = NSHostingView(
                 rootView: ReminderView(meeting: meeting, template: template) { [weak self] in self?.dismiss() }
             )

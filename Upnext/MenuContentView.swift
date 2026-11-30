@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MenuContentView: View {
     let store: CalendarStore
+    let screenShare: ScreenShareMonitor
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -12,13 +13,26 @@ struct MenuContentView: View {
             case .unknown:
                 ProgressView().frame(maxWidth: .infinity)
             case .granted:
-                meetingList
+                if screenShare.hidesMeetings {
+                    hiddenWhileSharing
+                } else {
+                    meetingList
+                }
             }
             Divider()
             footer
         }
         .padding(14)
         .frame(width: 300)
+    }
+
+    private var hiddenWhileSharing: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label("Hidden while screen sharing", systemImage: "eye.slash")
+                .font(.headline)
+            Text("Meeting details and full-screen reminders are paused until sharing ends.")
+                .foregroundStyle(.secondary)
+        }
     }
 
     private var meetingList: some View {

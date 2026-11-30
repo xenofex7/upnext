@@ -16,6 +16,13 @@ struct AppSettingsTests {
         #expect(settings.leadMinutes == 1)
         #expect(settings.excludedCalendarIDs.isEmpty)
         #expect(settings.selectedTemplate == .midnight)
+        #expect(!settings.hideWhileScreenSharing)
+    }
+
+    @Test func persistsScreenSharingPrivacy() {
+        let defaults = makeDefaults()
+        AppSettings(defaults: defaults).hideWhileScreenSharing = true
+        #expect(AppSettings(defaults: defaults).hideWhileScreenSharing)
     }
 
     @Test func persistsChanges() {

@@ -6,14 +6,19 @@ struct UpnextApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            MenuContentView(store: appDelegate.store)
+            MenuContentView(store: appDelegate.store, screenShare: appDelegate.screenShare)
         } label: {
-            MenuBarLabel(store: appDelegate.store)
+            MenuBarLabel(store: appDelegate.store, screenShare: appDelegate.screenShare)
         }
         .menuBarExtraStyle(.window)
 
         Settings {
-            SettingsView(settings: appDelegate.settings, store: appDelegate.store, reminder: appDelegate.reminder)
+            SettingsView(
+                settings: appDelegate.settings,
+                store: appDelegate.store,
+                reminder: appDelegate.reminder,
+                screenShare: appDelegate.screenShare
+            )
         }
     }
 }
@@ -23,11 +28,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let settings = AppSettings()
     let reminder = ReminderController()
     lazy var store = CalendarStore(settings: settings)
+    lazy var screenShare = ScreenShareMonitor(settings: settings)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        store.onMeetingImminent = { [settings, reminder] meeting in
+        store.onMeetingImminent = { [settings, reminder, screenShare] meeting in
+            screenShare.refresh()
+            guard !screenShare.hidesMeetings else { return false }
             reminder.show(meeting, template: settings.selectedTemplate)
+            return true
         }
+        screenShare.onHideMeetings = { [reminder] in reminder.dismiss() }
+        screenShare.start()
         Task { await store.start() }
     }
 }

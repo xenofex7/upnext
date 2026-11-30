@@ -17,7 +17,7 @@ final class CalendarStore {
     private(set) var calendars: [CalendarInfo] = []
     private(set) var todaysMeetings: [Meeting] = []
     private(set) var now = Date()
-    @ObservationIgnored var onMeetingImminent: ((Meeting) -> Void)?
+    @ObservationIgnored var onMeetingImminent: ((Meeting) -> Bool)?
 
     @ObservationIgnored private let settings: AppSettings
     @ObservationIgnored private let eventStore = EKEventStore()
@@ -100,8 +100,9 @@ final class CalendarStore {
             return
         }
         if let meeting = todaysMeetings.first(where: { isImminent($0) && !remindedIDs.contains($0.id) }) {
-            remindedIDs.insert(meeting.id)
-            onMeetingImminent?(meeting)
+            if onMeetingImminent?(meeting) == true {
+                remindedIDs.insert(meeting.id)
+            }
         }
     }
 
