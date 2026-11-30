@@ -7,7 +7,9 @@ final class ReminderController {
     private static let hideDuration = 0.2
     private var panels: [NSPanel] = []
     private var queue = ReminderQueue()
+    private var snoozes: [String: Task<Void, Never>] = [:]
     var scheduledMeetings: () -> [Meeting] = { [] }
+    var maySurface: () -> Bool = { true }
 
     func show(_ meeting: Meeting, template: ReminderTemplate) {
         guard queue.offer(.init(meeting: meeting, template: template), now: Date()) else { return }
@@ -22,8 +24,22 @@ final class ReminderController {
     }
 
     func dismissAll() {
+        snoozes.values.forEach { $0.cancel() }
+        snoozes = [:]
         queue.clear()
         closePanels()
+    }
+
+    func snooze(_ meeting: Meeting, template: ReminderTemplate, for delay: Duration) {
+        dismiss()
+        snoozes[meeting.id]?.cancel()
+        snoozes[meeting.id] = Task { [weak self] in
+            try? await Task.sleep(for: delay)
+            guard !Task.isCancelled, let self else { return }
+            snoozes[meeting.id] = nil
+            guard maySurface(), let current = MeetingSchedule.stillDue(meeting, in: scheduledMeetings(), now: Date()) else { return }
+            show(current, template: template)
+        }
     }
 
     private func present(_ meeting: Meeting, template: ReminderTemplate) {
@@ -41,7 +57,12 @@ final class ReminderController {
             panel.hidesOnDeactivate = false
             panel.sharingType = .none
             panel.contentView = NSHostingView(
-                rootView: ReminderView(meeting: meeting, template: template) { [weak self] in self?.dismiss() }
+                rootView: ReminderView(
+                    meeting: meeting,
+                    template: template,
+                    onSnooze: { [weak self] minutes in self?.snooze(meeting, template: template, for: .seconds(minutes * 60)) },
+                    onDismiss: { [weak self] in self?.dismiss() }
+                )
             )
             panel.setFrame(screen.frame, display: true)
             panel.alphaValue = 0

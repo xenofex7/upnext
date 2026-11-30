@@ -32,6 +32,7 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 - Lead time: when the meeting starts, or 1, 2, 3, 5 or 10 minutes before (default 1 minute)
 - Fades and zooms in, or only fades when "Reduce motion" is on
 - `Return` joins when the meeting has a link, `Esc` dismisses (keys and buttons respond after a one second delay, so typing or clicking elsewhere cannot join or dismiss by accident)
+- Snooze: have the reminder come back in 1, 3 or 5 minutes
 - Kept out of screen recordings and screen shares where macOS allows it
 - Four built-in templates (Midnight, Daylight, Calendar color, Minimal) and your own: background, text color, font, title size, countdown and accent, with live preview
 

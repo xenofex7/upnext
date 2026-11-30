@@ -4,6 +4,7 @@ import Testing
 @testable import Upnext
 
 @MainActor
+@Suite(.serialized)
 struct ReminderViewTests {
     private func keyDown(_ keyCode: UInt16, _ characters: String, in window: NSWindow) -> NSEvent? {
         NSEvent.keyEvent(
@@ -30,5 +31,73 @@ struct ReminderViewTests {
         try await Task.sleep(for: .milliseconds(1200))
         _ = window.performKeyEquivalent(with: event)
         #expect(dismissals == 1)
+    }
+
+    private func reminderPanels() -> Set<ObjectIdentifier> {
+        Set(NSApp.windows.filter { $0.level == .screenSaver }.map(ObjectIdentifier.init))
+    }
+
+    @Test func snoozedReminderComesBack() async throws {
+        let controller = ReminderController()
+        let before = reminderPanels()
+        controller.show(.sample(), template: .midnight)
+        let first = reminderPanels().subtracting(before)
+        #expect(!first.isEmpty)
+
+        controller.snooze(.sample(), template: .midnight, for: .milliseconds(100))
+        #expect(reminderPanels().subtracting(before) == first)
+        try await Task.sleep(for: .milliseconds(500))
+        let second = reminderPanels().subtracting(before).subtracting(first)
+        #expect(!second.isEmpty)
+        controller.dismissAll()
+    }
+
+    @Test func snoozeIsDroppedWhenEverythingIsDismissed() async throws {
+        let controller = ReminderController()
+        let before = reminderPanels()
+        controller.show(.sample(), template: .midnight)
+        let first = reminderPanels().subtracting(before)
+        controller.snooze(.sample(), template: .midnight, for: .milliseconds(100))
+        controller.dismissAll()
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(reminderPanels().subtracting(before).subtracting(first).isEmpty)
+    }
+
+    @Test func snoozedReminderIsDroppedWhenMeetingWasRemoved() async throws {
+        let controller = ReminderController()
+        let start = Date().addingTimeInterval(60)
+        let meeting = Meeting(id: "removed", title: "Removed", start: start, end: start.addingTimeInterval(1800), color: .blue, link: nil)
+        let before = reminderPanels()
+        controller.show(meeting, template: .midnight)
+        let first = reminderPanels().subtracting(before)
+        controller.snooze(meeting, template: .midnight, for: .milliseconds(100))
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(reminderPanels().subtracting(before).subtracting(first).isEmpty)
+        controller.dismissAll()
+    }
+
+    @Test func snoozingAgainReplacesTheEarlierSnooze() async throws {
+        let controller = ReminderController()
+        let before = reminderPanels()
+        controller.show(.sample(), template: .midnight)
+        let first = reminderPanels().subtracting(before)
+        controller.snooze(.sample(), template: .midnight, for: .milliseconds(300))
+        controller.snooze(.sample(), template: .midnight, for: .milliseconds(100))
+        try await Task.sleep(for: .milliseconds(700))
+        let returned = reminderPanels().subtracting(before).subtracting(first)
+        #expect(returned.count == first.count)
+        controller.dismissAll()
+    }
+
+    @Test func snoozedReminderStaysAwayWhileMeetingsAreHidden() async throws {
+        let controller = ReminderController()
+        controller.maySurface = { false }
+        let before = reminderPanels()
+        controller.show(.sample(), template: .midnight)
+        let first = reminderPanels().subtracting(before)
+        controller.snooze(.sample(), template: .midnight, for: .milliseconds(100))
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(reminderPanels().subtracting(before).subtracting(first).isEmpty)
+        controller.dismissAll()
     }
 }

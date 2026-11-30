@@ -946,6 +946,41 @@
         }
       }
     },
+    "Snooze on the full-screen reminder: have it come back in 1, 3 or 5 minutes" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report du rappel en plein écran : il revient après 1, 3 ou 5 minutes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlummern in der Vollbild-Erinnerung: Sie erscheint nach 1, 3 oder 5 Minuten erneut"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posponer en el recordatorio a pantalla completa: vuelve a aparecer en 1, 3 o 5 minutos"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adiar no lembrete em tela cheia: ele volta em 1, 3 ou 5 minutos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posticipo nel promemoria a schermo intero: riappare dopo 1, 3 o 5 minuti"
+          }
+        }
+      }
+    },
     "Welcome screen on first launch and a summary of what's new after each update, in every supported language" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {

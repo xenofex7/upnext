@@ -4,6 +4,9 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Snooze on the full-screen reminder: have it come back in 1, 3 or 5 minutes
+
 ### Changed
 - Menu bar moves on to the next meeting once the current one has been running for 10 minutes
 - Meetings that start at the same time each get their own reminder, one after the other

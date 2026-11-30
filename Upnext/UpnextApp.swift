@@ -49,6 +49,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             notifier.post(meeting, secondsBeforeStart: offset)
         }
         reminder.scheduledMeetings = { [store] in store.todaysMeetings }
+        reminder.maySurface = { [screenShare] in
+            screenShare.refresh()
+            return !screenShare.hidesMeetings
+        }
         screenShare.onHideMeetings = { [reminder] in reminder.dismissAll() }
         screenShare.start()
         Task {

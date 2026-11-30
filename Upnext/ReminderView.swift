@@ -4,11 +4,14 @@ struct ReminderView: View {
     let meeting: Meeting
     let template: ReminderTemplate
     var isInteractive = true
+    var onSnooze: (Int) -> Void = { _ in }
     let onDismiss: () -> Void
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isRevealed = false
     @State private var acceptsInput = false
+
+    static let snoozeMinutes = [1, 3, 5]
 
     private var text: Color { template.textColor.color }
 
@@ -64,6 +67,21 @@ struct ReminderView: View {
                     }
                 }
                 .padding(.top, 12)
+
+                HStack(spacing: 10) {
+                    Text("Remind again in")
+                        .foregroundStyle(text.opacity(0.6))
+                        .accessibilityHidden(true)
+                    ForEach(Self.snoozeMinutes, id: \.self) { minutes in
+                        Button("\(minutes) min") {
+                            guard acceptsInput else { return }
+                            onSnooze(minutes)
+                        }
+                        .buttonStyle(SnoozeButtonStyle(textColor: template.textColor))
+                        .accessibilityLabel(Text("Remind again in \(minutes) min"))
+                    }
+                }
+                .font(.system(size: 15, weight: .medium, design: template.fontStyle.design))
             }
             .scaleEffect(isInteractive && !isRevealed && !reduceMotion ? 0.92 : 1)
         }
@@ -118,5 +136,17 @@ private struct ReminderButtonStyle: ButtonStyle {
                 Capsule().fill(prominent ? textColor.color : textColor.color.opacity(0.15))
             )
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
+    }
+}
+
+private struct SnoozeButtonStyle: ButtonStyle {
+    let textColor: RGBColor
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(textColor.color.opacity(0.8))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 7)
+            .background(Capsule().fill(textColor.color.opacity(configuration.isPressed ? 0.2 : 0.1)))
     }
 }

@@ -36,6 +36,41 @@
         }
       }
     },
+    "%lld min" : {
+      "comment" : "Snooze option on the full-screen reminder. %lld is the number of minutes.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Min."
+          }
+        }
+      }
+    },
     "%lld min before" : {
       "comment" : "Lead time option in the Show reminder picker (General settings). %lld is the number of minutes.",
       "localizations" : {
@@ -2346,6 +2381,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reabra o upnext para aplicar o idioma."
+          }
+        }
+      }
+    },
+    "Remind again in" : {
+      "comment" : "Label in front of the snooze options on the full-screen reminder, followed by buttons such as 1 min, 3 min, 5 min.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricorda di nuovo tra"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappeler dans"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordar de nuevo en"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembrar novamente em"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut erinnern in"
+          }
+        }
+      }
+    },
+    "Remind again in %lld min" : {
+      "comment" : "Accessibility label of a snooze option on the full-screen reminder. %lld is the number of minutes.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricorda di nuovo tra %lld min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappeler dans %lld min"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordar de nuevo en %lld min"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembrar novamente em %lld min"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut erinnern in %lld Min."
           }
         }
       }

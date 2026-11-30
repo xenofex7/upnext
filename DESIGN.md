@@ -33,11 +33,13 @@ Midnight:
 | Time range | SF Rounded 20 pt, white 60% |
 | Primary button | White capsule, black text, SF Rounded 20 pt semibold |
 | Secondary button | White 15% capsule, white text |
+| Snooze row | `Remind again in` at white 60% plus `1 min`, `3 min`, `5 min` as white 10% capsules, SF Rounded 15 pt medium |
 
 Rules:
 
 - One clear primary action: `Join meeting` when a link exists, otherwise `Dismiss`.
 - `Return` joins, `Esc` dismisses. Keys and buttons respond one second after the reminder appears, so typing or clicking elsewhere cannot join or dismiss by accident.
+- Snooze stays clearly below the two buttons: small, low contrast, no keyboard shortcut. It closes the reminder and shows it again after the chosen time, unless the meeting has ended or was removed, or screen sharing started.
 - Nothing else on screen. No settings, no branding.
 
 ## Notifications
