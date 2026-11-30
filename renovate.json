@@ -1,3 +1,3 @@
 {
-  "extends": ["github>xenofex7/renovate-config:automerge"]
+  "extends": ["github>xenofex7/renovate-config:automerge", "customManagers:githubActionsVersions"]
 }
