@@ -43,7 +43,7 @@ Midnight:
 | Time range | SF Rounded 20 pt, white 60% |
 | Primary button | White capsule, black text, SF Rounded 20 pt semibold |
 | Secondary button | White 15% capsule, white text |
-| Snooze row | `Remind again in` at white 60% plus `1 min`, `3 min`, `5 min` and `At start` as white 10% capsules, SF Rounded 15 pt medium |
+| Snooze row | `Remind again` at white 60% plus `1 min`, `3 min`, `5 min` and `At start` as white 10% capsules, SF Rounded 15 pt medium |
 
 Rules:
 

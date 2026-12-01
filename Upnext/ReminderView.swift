@@ -102,7 +102,7 @@ struct ReminderView: View {
 
     private func snoozeRow(now: Date) -> some View {
         HStack(spacing: 10) {
-            Text("Remind again in")
+            Text("Remind again")
                 .foregroundStyle(text.opacity(0.6))
                 .accessibilityHidden(true)
             ForEach(Self.snoozeOptions(meetingStart: meeting.start, now: now), id: \.self) { option in

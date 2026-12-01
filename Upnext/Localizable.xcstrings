@@ -387,7 +387,7 @@
       }
     },
     "At start" : {
-      "comment" : "Snooze option on the full-screen reminder: show the reminder again when the meeting starts. Follows the label Remind again in.",
+      "comment" : "Snooze option on the full-screen reminder: show the reminder again when the meeting starts. Follows the label Remind again.",
       "localizations" : {
         "it" : {
           "stringUnit" : {
@@ -3085,37 +3085,37 @@
         }
       }
     },
-    "Remind again in" : {
-      "comment" : "Label in front of the snooze options on the full-screen reminder, followed by buttons such as 1 min, 3 min, 5 min.",
+    "Remind again" : {
+      "comment" : "Label in front of the snooze options on the full-screen reminder, followed by buttons such as 1 min, 3 min, 5 min, At start.",
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ricorda di nuovo tra"
+            "value" : "Ricorda di nuovo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rappeler dans"
+            "value" : "Rappeler"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recordar de nuevo en"
+            "value" : "Recordar de nuevo"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lembrar novamente em"
+            "value" : "Lembrar novamente"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erneut erinnern in"
+            "value" : "Erneut erinnern"
           }
         }
       }
