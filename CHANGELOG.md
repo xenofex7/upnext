@@ -10,9 +10,6 @@ All notable changes to upnext are documented in this file.
 - You can now snooze a reminder until the meeting starts
 - Reminders can now be set to appear just seconds before a meeting, not only minutes
 
-### Changed
-- The snooze option is now called "Remind again", which reads more naturally alongside the new "At start" choice
-
 ## [2.3.0] - 2026-11-30
 
 ### Added

@@ -841,6 +841,41 @@
         }
       }
     },
+    "Reminders can now be set to appear just seconds before a meeting, not only minutes" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les rappels peuvent maintenant s'afficher quelques secondes avant une réunion, pas seulement quelques minutes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungen lassen sich jetzt auch wenige Sekunden statt nur Minuten vor einem Meeting einblenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los recordatorios ahora pueden aparecer solo segundos antes de una reunión, no solo minutos"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os lembretes agora podem aparecer apenas segundos antes de uma reunião, não só minutos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I promemoria ora possono apparire pochi secondi prima di una riunione, non solo minuti"
+          }
+        }
+      }
+    },
     "Removed the duplicate update button from the About tab" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {
@@ -1047,6 +1082,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schermata di benvenuto al primo avvio e riepilogo delle novità dopo ogni aggiornamento, in tutte le lingue supportate"
+          }
+        }
+      }
+    },
+    "You can now snooze a reminder until the meeting starts" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez maintenant reporter un rappel jusqu'au début de la réunion"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst eine Erinnerung jetzt bis zum Beginn des Meetings zurückstellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora puedes posponer un recordatorio hasta que empiece la reunión"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agora você pode adiar um lembrete até o início da reunião"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ora puoi posticipare un promemoria fino all'inizio della riunione"
           }
         }
       }
