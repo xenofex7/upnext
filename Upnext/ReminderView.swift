@@ -4,14 +4,26 @@ struct ReminderView: View {
     let meeting: Meeting
     let template: ReminderTemplate
     var isInteractive = true
-    var onSnooze: (Int) -> Void = { _ in }
+    var onSnooze: (Duration) -> Void = { _ in }
     let onDismiss: () -> Void
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isRevealed = false
     @State private var acceptsInput = false
 
+    enum SnoozeOption: Hashable {
+        case minutes(Int)
+        case atStart
+    }
+
     static let snoozeMinutes = [1, 3, 5]
+    static let minimumSecondsForAtStart: TimeInterval = 15
+
+    static func snoozeOptions(meetingStart: Date, now: Date) -> [SnoozeOption] {
+        let secondsUntilStart = meetingStart.timeIntervalSince(now)
+        guard secondsUntilStart > minimumSecondsForAtStart else { return snoozeMinutes.map { .minutes($0) } }
+        return snoozeMinutes.filter { TimeInterval($0 * 60) < secondsUntilStart }.map { .minutes($0) } + [.atStart]
+    }
 
     private var text: Color { template.textColor.color }
 
@@ -68,18 +80,8 @@ struct ReminderView: View {
                 }
                 .padding(.top, 12)
 
-                HStack(spacing: 10) {
-                    Text("Remind again in")
-                        .foregroundStyle(text.opacity(0.6))
-                        .accessibilityHidden(true)
-                    ForEach(Self.snoozeMinutes, id: \.self) { minutes in
-                        Button("\(minutes) min") {
-                            guard acceptsInput else { return }
-                            onSnooze(minutes)
-                        }
-                        .buttonStyle(SnoozeButtonStyle(textColor: template.textColor))
-                        .accessibilityLabel(Text("Remind again in \(minutes) min"))
-                    }
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    snoozeRow(now: context.date)
                 }
                 .font(.system(size: 15, weight: .medium, design: template.fontStyle.design))
             }
@@ -95,6 +97,32 @@ struct ReminderView: View {
             try? await Task.sleep(for: .seconds(1))
             guard !Task.isCancelled else { return }
             acceptsInput = true
+        }
+    }
+
+    private func snoozeRow(now: Date) -> some View {
+        HStack(spacing: 10) {
+            Text("Remind again in")
+                .foregroundStyle(text.opacity(0.6))
+                .accessibilityHidden(true)
+            ForEach(Self.snoozeOptions(meetingStart: meeting.start, now: now), id: \.self) { option in
+                switch option {
+                case .minutes(let minutes):
+                    Button("\(minutes) min") {
+                        guard acceptsInput else { return }
+                        onSnooze(.seconds(minutes * 60))
+                    }
+                    .buttonStyle(SnoozeButtonStyle(textColor: template.textColor))
+                    .accessibilityLabel(Text("Remind again in \(minutes) min"))
+                case .atStart:
+                    Button("At start") {
+                        guard acceptsInput else { return }
+                        onSnooze(.seconds(max(0, meeting.start.timeIntervalSinceNow)))
+                    }
+                    .buttonStyle(SnoozeButtonStyle(textColor: template.textColor))
+                    .accessibilityLabel(Text("Remind again when the meeting starts"))
+                }
+            }
         }
     }
 

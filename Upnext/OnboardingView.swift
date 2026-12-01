@@ -205,9 +205,9 @@ private struct ReminderStep: View {
                     text: "Right before a meeting, a reminder covers every screen. Return joins, Esc dismisses, or snooze it for a few minutes."
                 )
                 Form {
-                    Picker("Show reminder", selection: $settings.leadMinutes) {
-                        ForEach(AppSettings.leadTimeOptions, id: \.self) { minutes in
-                            Text(leadTimeLabel(minutes)).tag(minutes)
+                    Picker("Show reminder", selection: $settings.leadSeconds) {
+                        ForEach(AppSettings.leadTimeOptions, id: \.self) { seconds in
+                            Text(leadTimeLabel(seconds)).tag(seconds)
                         }
                     }
                     Section {

@@ -88,17 +88,34 @@ struct MeetingScheduleTests {
     }
 
     @Test func imminentWindowWithoutLeadTime() {
-        #expect(!MeetingSchedule.isImminent(meeting("m", startsIn: 1, endsIn: 3600), now: now, leadMinutes: 0))
-        #expect(MeetingSchedule.isImminent(meeting("m", startsIn: 0, endsIn: 3600), now: now, leadMinutes: 0))
-        #expect(MeetingSchedule.isImminent(meeting("m", startsIn: -59, endsIn: 3600), now: now, leadMinutes: 0))
-        #expect(!MeetingSchedule.isImminent(meeting("m", startsIn: -60, endsIn: 3600), now: now, leadMinutes: 0))
+        #expect(!MeetingSchedule.isImminent(meeting("m", startsIn: 1, endsIn: 3600), now: now, leadSeconds: 0))
+        #expect(MeetingSchedule.isImminent(meeting("m", startsIn: 0, endsIn: 3600), now: now, leadSeconds: 0))
+        #expect(MeetingSchedule.isImminent(meeting("m", startsIn: -59, endsIn: 3600), now: now, leadSeconds: 0))
+        #expect(!MeetingSchedule.isImminent(meeting("m", startsIn: -60, endsIn: 3600), now: now, leadSeconds: 0))
     }
 
     @Test func imminentWindowWithFiveMinutesLeadTime() {
-        #expect(!MeetingSchedule.isImminent(meeting("m", startsIn: 301, endsIn: 3600), now: now, leadMinutes: 5))
-        #expect(MeetingSchedule.isImminent(meeting("m", startsIn: 300, endsIn: 3600), now: now, leadMinutes: 5))
-        #expect(MeetingSchedule.isImminent(meeting("m", startsIn: -59, endsIn: 3600), now: now, leadMinutes: 5))
-        #expect(!MeetingSchedule.isImminent(meeting("m", startsIn: -60, endsIn: 3600), now: now, leadMinutes: 5))
+        #expect(!MeetingSchedule.isImminent(meeting("m", startsIn: 301, endsIn: 3600), now: now, leadSeconds: 300))
+        #expect(MeetingSchedule.isImminent(meeting("m", startsIn: 300, endsIn: 3600), now: now, leadSeconds: 300))
+        #expect(MeetingSchedule.isImminent(meeting("m", startsIn: -59, endsIn: 3600), now: now, leadSeconds: 300))
+        #expect(!MeetingSchedule.isImminent(meeting("m", startsIn: -60, endsIn: 3600), now: now, leadSeconds: 300))
+    }
+
+    @Test func imminentWindowWithSecondsLeadTime() {
+        #expect(!MeetingSchedule.isImminent(meeting("m", startsIn: 16, endsIn: 3600), now: now, leadSeconds: 15))
+        #expect(MeetingSchedule.isImminent(meeting("m", startsIn: 15, endsIn: 3600), now: now, leadSeconds: 15))
+    }
+
+    @Test func nextReminderDateIsTheEarliestUpcomingLeadTime() {
+        let meetings = [
+            meeting("reminded", startsIn: 20, endsIn: 3600),
+            meeting("due", startsIn: 10, endsIn: 3600),
+            meeting("later", startsIn: 600, endsIn: 3600),
+            meeting("soon", startsIn: 120, endsIn: 3600),
+        ]
+        let date = MeetingSchedule.nextReminderDate(meetings, now: now, leadSeconds: 15, remindedIDs: ["reminded"])
+        #expect(date == now.addingTimeInterval(105))
+        #expect(MeetingSchedule.nextReminderDate([], now: now, leadSeconds: 15, remindedIDs: []) == nil)
     }
 
     @Test func remindsAllMeetingsStartingAtTheSameTime() {
@@ -107,7 +124,7 @@ struct MeetingScheduleTests {
             meeting("b", startsIn: 60, endsIn: 1800),
             meeting("later", startsIn: 3600, endsIn: 7200),
         ]
-        let due = MeetingSchedule.dueReminders(meetings, now: now, leadMinutes: 1, remindedIDs: [])
+        let due = MeetingSchedule.dueReminders(meetings, now: now, leadSeconds: 60, remindedIDs: [])
         #expect(due.map(\.id) == ["a", "b"])
     }
 
@@ -116,7 +133,7 @@ struct MeetingScheduleTests {
             meeting("second", startsIn: 240, endsIn: 3600),
             meeting("first", startsIn: 120, endsIn: 3600),
         ]
-        let due = MeetingSchedule.dueReminders(meetings, now: now, leadMinutes: 5, remindedIDs: [])
+        let due = MeetingSchedule.dueReminders(meetings, now: now, leadSeconds: 300, remindedIDs: [])
         #expect(due.map(\.id) == ["first", "second"])
     }
 
@@ -125,8 +142,8 @@ struct MeetingScheduleTests {
             meeting("a", startsIn: 60, endsIn: 3600),
             meeting("b", startsIn: 60, endsIn: 1800),
         ]
-        #expect(MeetingSchedule.dueReminders(meetings, now: now, leadMinutes: 1, remindedIDs: ["a"]).map(\.id) == ["b"])
-        #expect(MeetingSchedule.dueReminders(meetings, now: now, leadMinutes: 1, remindedIDs: ["a", "b"]).isEmpty)
+        #expect(MeetingSchedule.dueReminders(meetings, now: now, leadSeconds: 60, remindedIDs: ["a"]).map(\.id) == ["b"])
+        #expect(MeetingSchedule.dueReminders(meetings, now: now, leadSeconds: 60, remindedIDs: ["a", "b"]).isEmpty)
     }
 
     @Test func queuedReminderIsDroppedWhenNoLongerScheduled() {

@@ -4,10 +4,11 @@ import Observation
 @MainActor
 @Observable
 final class AppSettings {
-    static let leadTimeOptions = [0, 1, 2, 3, 5, 10]
+    static let leadTimeOptions = [0, 15, 30, 60, 120, 180, 300, 600]
 
     private enum Key {
-        static let leadMinutes = "leadMinutes"
+        static let leadSeconds = "leadSeconds"
+        static let legacyLeadMinutes = "leadMinutes"
         static let excludedCalendarIDs = "excludedCalendarIDs"
         static let templateID = "templateID"
         static let customTemplates = "customTemplates"
@@ -20,8 +21,8 @@ final class AppSettings {
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored let hadLaunchedBefore: Bool
 
-    var leadMinutes: Int {
-        didSet { defaults.set(leadMinutes, forKey: Key.leadMinutes) }
+    var leadSeconds: Int {
+        didSet { defaults.set(leadSeconds, forKey: Key.leadSeconds) }
     }
 
     var excludedCalendarIDs: Set<String> {
@@ -54,7 +55,9 @@ final class AppSettings {
         hideWhileScreenSharing = defaults.bool(forKey: Key.hideWhileScreenSharing)
         notifyAtCalendarAlerts = defaults.bool(forKey: Key.notifyAtCalendarAlerts)
         lastSeenVersion = defaults.string(forKey: Key.lastSeenVersion)
-        leadMinutes = defaults.object(forKey: Key.leadMinutes) as? Int ?? 1
+        leadSeconds = defaults.object(forKey: Key.leadSeconds) as? Int
+            ?? (defaults.object(forKey: Key.legacyLeadMinutes) as? Int).map { $0 * 60 }
+            ?? 60
         excludedCalendarIDs = Set(defaults.stringArray(forKey: Key.excludedCalendarIDs) ?? [])
         templateID = defaults.string(forKey: Key.templateID).flatMap(UUID.init) ?? ReminderTemplate.midnight.id
         customTemplates = defaults.data(forKey: Key.customTemplates)

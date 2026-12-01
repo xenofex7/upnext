@@ -29,15 +29,23 @@ enum MeetingSchedule {
         return firstNotStarted ?? mostRecentlyStarted
     }
 
-    static func isImminent(_ meeting: Meeting, now: Date, leadMinutes: Int) -> Bool {
+    static func isImminent(_ meeting: Meeting, now: Date, leadSeconds: Int) -> Bool {
         let secondsUntilStart = meeting.start.timeIntervalSince(now)
-        return secondsUntilStart <= TimeInterval(leadMinutes * 60) && secondsUntilStart > -lateReminderTolerance
+        return secondsUntilStart <= TimeInterval(leadSeconds) && secondsUntilStart > -lateReminderTolerance
     }
 
-    static func dueReminders(_ meetings: [Meeting], now: Date, leadMinutes: Int, remindedIDs: Set<String>) -> [Meeting] {
+    static func dueReminders(_ meetings: [Meeting], now: Date, leadSeconds: Int, remindedIDs: Set<String>) -> [Meeting] {
         meetings
-            .filter { isImminent($0, now: now, leadMinutes: leadMinutes) && !remindedIDs.contains($0.id) }
+            .filter { isImminent($0, now: now, leadSeconds: leadSeconds) && !remindedIDs.contains($0.id) }
             .sorted { $0.start < $1.start }
+    }
+
+    static func nextReminderDate(_ meetings: [Meeting], now: Date, leadSeconds: Int, remindedIDs: Set<String>) -> Date? {
+        meetings
+            .filter { !remindedIDs.contains($0.id) }
+            .map { $0.start.addingTimeInterval(-TimeInterval(leadSeconds)) }
+            .filter { $0 > now }
+            .min()
     }
 
     static func stillDue(_ queued: Meeting, in scheduled: [Meeting], now: Date) -> Meeting? {

@@ -54,9 +54,9 @@ private struct GeneralSettingsView: View {
 
     var body: some View {
         Form {
-            Picker("Show reminder", selection: $settings.leadMinutes) {
-                ForEach(AppSettings.leadTimeOptions, id: \.self) { minutes in
-                    Text(leadTimeLabel(minutes)).tag(minutes)
+            Picker("Show reminder", selection: $settings.leadSeconds) {
+                ForEach(AppSettings.leadTimeOptions, id: \.self) { seconds in
+                    Text(leadTimeLabel(seconds)).tag(seconds)
                 }
             }
             Toggle("Launch at login", isOn: Binding(
@@ -545,8 +545,12 @@ private struct AboutView: View {
     }
 }
 
-func leadTimeLabel(_ minutes: Int) -> LocalizedStringKey {
-    minutes == 0 ? "When the meeting starts" : "\(minutes) min before"
+func leadTimeLabel(_ seconds: Int) -> LocalizedStringKey {
+    switch seconds {
+    case 0: "When the meeting starts"
+    case ..<60: "\(seconds) s before"
+    default: "\(seconds / 60) min before"
+    }
 }
 
 enum LaunchAtLogin {

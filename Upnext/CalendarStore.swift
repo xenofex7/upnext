@@ -26,6 +26,7 @@ final class CalendarStore {
     @ObservationIgnored private var alertedKeys: Set<String> = []
     @ObservationIgnored private var loadedDay: Date?
     @ObservationIgnored private var timer: Timer?
+    @ObservationIgnored private var reminderTimer: Timer?
     @ObservationIgnored private var isStarted = false
 
     init(settings: AppSettings) {
@@ -104,14 +105,28 @@ final class CalendarStore {
             return
         }
         let dueReminders = MeetingSchedule.dueReminders(
-            todaysMeetings, now: now, leadMinutes: settings.leadMinutes, remindedIDs: remindedIDs
+            todaysMeetings, now: now, leadSeconds: settings.leadSeconds, remindedIDs: remindedIDs
         )
         for meeting in dueReminders where onMeetingImminent?(meeting) == true {
             remindedIDs.insert(meeting.id)
         }
+        scheduleNextReminder()
         if settings.notifyAtCalendarAlerts {
             sendDueCalendarAlerts()
         }
+    }
+
+    private func scheduleNextReminder() {
+        reminderTimer?.invalidate()
+        reminderTimer = nil
+        guard let fireDate = MeetingSchedule.nextReminderDate(
+            todaysMeetings, now: now, leadSeconds: settings.leadSeconds, remindedIDs: remindedIDs
+        ) else { return }
+        let timer = Timer(fire: fireDate, interval: 0, repeats: false) { [weak self] _ in
+            Task { @MainActor in self?.tick() }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        reminderTimer = timer
     }
 
     private func sendDueCalendarAlerts() {

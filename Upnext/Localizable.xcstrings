@@ -106,6 +106,41 @@
         }
       }
     },
+    "%lld s before" : {
+      "comment" : "Lead time option in the Show reminder picker (General settings). %lld is the number of seconds.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s prima"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s avant"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s antes"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s antes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Sek. vorher"
+          }
+        }
+      }
+    },
     "A few more options" : {
       "comment" : "Onboarding window: step title.",
       "localizations" : {
@@ -347,6 +382,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erscheint auf jedem Bildschirm kurz bevor ein Meeting beginnt."
+          }
+        }
+      }
+    },
+    "At start" : {
+      "comment" : "Snooze option on the full-screen reminder: show the reminder again when the meeting starts. Follows the label Remind again in.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All'inizio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au début"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al empezar"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No início"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei Beginn"
           }
         }
       }
@@ -3081,6 +3151,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erneut erinnern in %lld Min."
+          }
+        }
+      }
+    },
+    "Remind again when the meeting starts" : {
+      "comment" : "Accessibility label of the At start snooze option on the full-screen reminder.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricorda di nuovo all'inizio della riunione"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappeler au début de la réunion"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordar de nuevo al empezar la reunión"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lembrar novamente quando a reunião começar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut erinnern, wenn das Meeting beginnt"
           }
         }
       }

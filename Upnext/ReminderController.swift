@@ -60,7 +60,7 @@ final class ReminderController {
                 rootView: ReminderView(
                     meeting: meeting,
                     template: template,
-                    onSnooze: { [weak self] minutes in self?.snooze(meeting, template: template, for: .seconds(minutes * 60)) },
+                    onSnooze: { [weak self] delay in self?.snooze(meeting, template: template, for: delay) },
                     onDismiss: { [weak self] in self?.dismiss() }
                 )
             )

@@ -13,7 +13,7 @@ struct AppSettingsTests {
 
     @Test func usesDefaultsOnFirstLaunch() {
         let settings = AppSettings(defaults: makeDefaults())
-        #expect(settings.leadMinutes == 1)
+        #expect(settings.leadSeconds == 60)
         #expect(settings.excludedCalendarIDs.isEmpty)
         #expect(settings.selectedTemplate == .midnight)
         #expect(!settings.hideWhileScreenSharing)
@@ -39,6 +39,14 @@ struct AppSettingsTests {
         #expect(!AppSettings(defaults: updated).isFirstLaunch)
     }
 
+    @Test func migratesLeadTimeFromMinutes() {
+        let defaults = makeDefaults()
+        defaults.set(5, forKey: "leadMinutes")
+        #expect(AppSettings(defaults: defaults).leadSeconds == 300)
+        defaults.set(0, forKey: "leadMinutes")
+        #expect(AppSettings(defaults: defaults).leadSeconds == 0)
+    }
+
     @Test func persistsScreenSharingPrivacy() {
         let defaults = makeDefaults()
         AppSettings(defaults: defaults).hideWhileScreenSharing = true
@@ -49,13 +57,13 @@ struct AppSettingsTests {
         let defaults = makeDefaults()
         let settings = AppSettings(defaults: defaults)
         let custom = ReminderTemplate.daylight.duplicated(named: "Mine")
-        settings.leadMinutes = 5
+        settings.leadSeconds = 15
         settings.excludedCalendarIDs = ["work"]
         settings.save(custom)
         settings.templateID = custom.id
 
         let reloaded = AppSettings(defaults: defaults)
-        #expect(reloaded.leadMinutes == 5)
+        #expect(reloaded.leadSeconds == 15)
         #expect(reloaded.excludedCalendarIDs == ["work"])
         #expect(reloaded.selectedTemplate == custom)
     }

@@ -33,6 +33,19 @@ struct ReminderViewTests {
         #expect(dismissals == 1)
     }
 
+    @Test func snoozeOffersAtStartAndOnlyMinutesBeforeTheStart() {
+        let now = Date()
+        func options(startsIn seconds: TimeInterval) -> [ReminderView.SnoozeOption] {
+            ReminderView.snoozeOptions(meetingStart: now.addingTimeInterval(seconds), now: now)
+        }
+        #expect(options(startsIn: 600) == [.minutes(1), .minutes(3), .minutes(5), .atStart])
+        #expect(options(startsIn: 240) == [.minutes(1), .minutes(3), .atStart])
+        #expect(options(startsIn: 180) == [.minutes(1), .atStart])
+        #expect(options(startsIn: 30) == [.atStart])
+        #expect(options(startsIn: 15) == [.minutes(1), .minutes(3), .minutes(5)])
+        #expect(options(startsIn: -120) == [.minutes(1), .minutes(3), .minutes(5)])
+    }
+
     private func reminderPanels() -> Set<ObjectIdentifier> {
         Set(NSApp.windows.filter { $0.level == .screenSaver }.map(ObjectIdentifier.init))
     }
