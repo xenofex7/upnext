@@ -2875,6 +2875,41 @@
         }
       }
     },
+    "Opens the event in Calendar" : {
+      "comment" : "Accessibility hint for a meeting row in the menu bar list.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet den Termin im Kalender"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre l'événement dans Calendrier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre l'evento in Calendario"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el evento en Calendario"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre o evento no Calendário"
+          }
+        }
+      }
+    },
     "Permissions" : {
       "comment" : "Settings tab title for permission status.",
       "localizations" : {

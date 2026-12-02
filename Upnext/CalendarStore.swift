@@ -150,7 +150,8 @@ final class CalendarStore {
             link: MeetingLink.find(in: [event.url?.absoluteString, event.location, event.notes]),
             alarmOffsets: (event.alarms ?? []).map { alarm in
                 alarm.absoluteDate.map { event.startDate.timeIntervalSince($0) } ?? -alarm.relativeOffset
-            }
+            },
+            eventIdentifier: event.eventIdentifier
         )
     }
 }

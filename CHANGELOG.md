@@ -4,6 +4,9 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Click a meeting in the menu to open it in Calendar
+
 ### Changed
 - While your screen is shared, the menu bar now shows the app name upnext instead of "Up next"
 

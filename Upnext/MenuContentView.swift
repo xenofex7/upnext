@@ -78,25 +78,44 @@ private struct MeetingRow: View {
     let meeting: Meeting
     let now: Date
     @Environment(\.openURL) private var openURL
+    @State private var isHovered = false
 
     var body: some View {
         HStack(spacing: 8) {
-            RoundedRectangle(cornerRadius: 2)
-                .fill(meeting.color)
-                .frame(width: 4, height: 28)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(meeting.title).lineLimit(1)
-                Text(meeting.start.formatted(date: .omitted, time: .shortened)
-                     + " - " + meeting.end.formatted(date: .omitted, time: .shortened))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            Button {
+                if let url = meeting.calendarURL { openURL(url) }
+            } label: {
+                HStack(spacing: 8) {
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(meeting.color)
+                        .frame(width: 4, height: 28)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(meeting.title).lineLimit(1)
+                        Text(meeting.start.formatted(date: .omitted, time: .shortened)
+                             + " - " + meeting.end.formatted(date: .omitted, time: .shortened))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
             }
-            Spacer()
+            .buttonStyle(.plain)
+            .disabled(meeting.calendarURL == nil)
+            .accessibilityHint(Text("Opens the event in Calendar"))
             if let link = meeting.link {
                 Button(meeting.isOngoing(at: now) ? "Join now" : "Join") { openURL(link) }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.small)
             }
         }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 3)
+        .background(
+            RoundedRectangle(cornerRadius: 6)
+                .fill(Color.primary.opacity(isHovered && meeting.calendarURL != nil ? 0.08 : 0))
+        )
+        .padding(.horizontal, -6)
+        .onHover { isHovered = $0 }
     }
 }

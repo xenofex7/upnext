@@ -141,6 +141,41 @@
         }
       }
     },
+    "Click a meeting in the menu to open it in Calendar" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klick auf einen Termin im Menü öffnet ihn im Kalender"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur une réunion dans le menu pour l'ouvrir dans Calendrier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic su una riunione nel menu per aprirla in Calendario"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en una reunión del menú para abrirla en Calendario"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em uma reunião no menu para abri-la no Calendário"
+          }
+        }
+      }
+    },
     "Crash on launch after granting calendar access" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {

@@ -8,10 +8,18 @@ struct Meeting: Identifiable, Equatable {
     let color: Color
     let link: URL?
     var alarmOffsets: [TimeInterval] = []
+    var eventIdentifier: String?
 
     var isSample: Bool { id == Self.sampleID }
 
     private static let sampleID = "sample"
+
+    var calendarURL: URL? {
+        guard let eventIdentifier,
+              let encoded = eventIdentifier.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(["/"]))
+        else { return nil }
+        return URL(string: "ical://ekevent/\(encoded)?method=show&options=more")
+    }
 
     func isOngoing(at now: Date) -> Bool {
         start <= now && now < end
