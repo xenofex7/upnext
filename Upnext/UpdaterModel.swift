@@ -1,6 +1,7 @@
 import AppKit
 import Combine
 import Sparkle
+import SwiftUI
 
 @MainActor
 final class UpdaterModel: ObservableObject {
@@ -34,5 +35,20 @@ final class UpdaterModel: ObservableObject {
     func checkForUpdates() {
         NSApplication.shared.activate()
         controller.checkForUpdates(nil)
+    }
+}
+
+struct UpdatesSection: View {
+    @EnvironmentObject private var updater: UpdaterModel
+
+    var body: some View {
+        Section("Updates") {
+            Toggle("Automatically check for updates", isOn: Binding(
+                get: { updater.automaticallyChecksForUpdates },
+                set: { updater.automaticallyChecksForUpdates = $0 }
+            ))
+            Button("Check for Updates…", action: updater.checkForUpdates)
+                .disabled(!updater.canCheckForUpdates)
+        }
     }
 }

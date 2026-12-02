@@ -23,6 +23,14 @@ final class ScreenShareMonitor {
         screenWatcherPresent != nil
     }
 
+    static var limitedDetectionNote: LocalizedStringResource {
+        #if APP_STORE
+        "The App Store version cannot detect screen recordings. Only screen mirroring and macOS Screen Sharing are detected."
+        #else
+        "Screen capture detection is not available on this macOS version. Only screen mirroring and macOS Screen Sharing are detected."
+        #endif
+    }
+
     func start() {
         guard timer == nil else { return }
         refresh()
@@ -45,6 +53,9 @@ final class ScreenShareMonitor {
     private typealias ScreenWatcherFunction = @convention(c) () -> Bool
 
     private static let screenWatcherPresent: ScreenWatcherFunction? = {
+        #if APP_STORE
+        return nil
+        #else
         let handle = UnsafeMutableRawPointer(bitPattern: -2)
         for name in ["SLSIsScreenWatcherPresent", "CGSIsScreenWatcherPresent"] {
             if let symbol = dlsym(handle, name) {
@@ -52,6 +63,7 @@ final class ScreenShareMonitor {
             }
         }
         return nil
+        #endif
     }()
 
     private static var isScreenCaptured: Bool {

@@ -19,10 +19,12 @@ struct UpnextApp: App {
                 store: appDelegate.store,
                 reminder: appDelegate.reminder,
                 screenShare: appDelegate.screenShare,
-                updater: appDelegate.updater,
                 notifier: appDelegate.notifier,
                 onboarding: appDelegate.onboarding
             )
+            #if !APP_STORE
+            .environmentObject(appDelegate.updater)
+            #endif
         }
     }
 }
@@ -31,7 +33,9 @@ struct UpnextApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let settings = AppSettings()
     let reminder = ReminderController()
+    #if !APP_STORE
     let updater = UpdaterModel()
+    #endif
     let notifier = MeetingNotifier()
     lazy var whatsNew = WhatsNewController(settings: settings)
     lazy var store = CalendarStore(settings: settings)
@@ -57,8 +61,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         screenShare.onHideMeetings = { [reminder] in reminder.dismissAll() }
         screenShare.start()
-        onboarding.onFinish = { [store, updater] in
-            updater.start()
+        onboarding.onFinish = { [weak self, store] in
+            self?.startUpdater()
             Task { await store.start() }
         }
         if settings.isFirstLaunch {
@@ -67,11 +71,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             onboarding.show()
         } else {
-            updater.start()
+            startUpdater()
             Task {
                 await store.start()
                 whatsNew.showIfNeeded()
             }
         }
+    }
+
+    private func startUpdater() {
+        #if !APP_STORE
+        updater.start()
+        #endif
     }
 }

@@ -4030,6 +4030,41 @@
         }
       }
     },
+    "The App Store version cannot detect screen recordings. Only screen mirroring and macOS Screen Sharing are detected." : {
+      "comment" : "Privacy footer in the App Store version, where screen recording detection is unavailable.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App-Store-Version kann Bildschirmaufnahmen nicht erkennen. Nur Bildschirmsynchronisierung und die macOS-Bildschirmfreigabe werden erkannt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La version App Store ne peut pas détecter les enregistrements d'écran. Seuls la recopie vidéo et le partage d'écran macOS sont détectés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La versione App Store non può rilevare le registrazioni dello schermo. Vengono rilevati solo la duplicazione dello schermo e Condivisione schermo di macOS."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La versión de App Store no puede detectar grabaciones de pantalla. Solo se detectan la duplicación de pantalla y Compartir Pantalla de macOS."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A versão da App Store não consegue detectar gravações de tela. Apenas o espelhamento de tela e o Compartilhamento de Tela do macOS são detectados."
+          }
+        }
+      }
+    },
     "Title and time left, plus today's meetings with one click." : {
       "comment" : "Onboarding window: feature text on the welcome step.",
       "localizations" : {

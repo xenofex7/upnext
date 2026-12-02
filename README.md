@@ -106,6 +106,14 @@ Start a release with `scripts/deploy.sh patch` (or `minor`, `major`, `vX.Y.Z`). 
 
 The tag starts the [release workflow](.github/workflows/release.yml): it builds the app, signs it with the Developer ID certificate, notarizes the DMG, signs it for Sparkle and publishes the DMG plus `appcast.xml` as a GitHub release. The release notes appear on GitHub and in the update dialog. The signing certificate, the App Store Connect API key and the Sparkle private key live in the repository secrets.
 
+### Mac App Store build
+
+The `UpnextAppStore` target builds the same app for the Mac App Store, with the same bundle ID. It compiles with the `APP_STORE` flag, which leaves out Sparkle and the "Updates" settings, and skips the private screen capture function. Privacy mode there detects only screen mirroring and macOS Screen Sharing. The App Store entitlements live in `AppStore/Upnext.entitlements` and have no network access. Archive it with an Apple Distribution certificate and upload it through Xcode's Organizer:
+
+```bash
+xcodebuild -project Upnext.xcodeproj -scheme UpnextAppStore -configuration Release -destination 'generic/platform=macOS' -archivePath build/UpnextAppStore.xcarchive archive DEVELOPMENT_TEAM=<team-id> CODE_SIGN_IDENTITY="Apple Distribution"
+```
+
 Commit style: start with an imperative verb such as Add, Fix, Update, Remove, Refactor or Polish, first line max 72 characters. Release commits are written by `scripts/deploy.sh`.
 
 ## Troubleshooting

@@ -8,13 +8,12 @@ struct SettingsView: View {
     let store: CalendarStore
     let reminder: ReminderController
     let screenShare: ScreenShareMonitor
-    let updater: UpdaterModel
     let notifier: MeetingNotifier
     let onboarding: OnboardingController
 
     var body: some View {
         TabView {
-            GeneralSettingsView(settings: settings, screenShare: screenShare, updater: updater, notifier: notifier)
+            GeneralSettingsView(settings: settings, screenShare: screenShare, notifier: notifier)
                 .tabItem { Label("General", systemImage: "gearshape") }
             CalendarSettingsView(settings: settings, store: store)
                 .tabItem { Label("Calendars", systemImage: "calendar") }
@@ -34,7 +33,6 @@ struct SettingsView: View {
 private struct GeneralSettingsView: View {
     @Bindable var settings: AppSettings
     let screenShare: ScreenShareMonitor
-    @ObservedObject var updater: UpdaterModel
     let notifier: MeetingNotifier
     @State private var launchAtLogin = LaunchAtLogin.isOn
     @State private var notificationsDenied = false
@@ -122,14 +120,9 @@ private struct GeneralSettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
-            Section("Updates") {
-                Toggle("Automatically check for updates", isOn: Binding(
-                    get: { updater.automaticallyChecksForUpdates },
-                    set: { updater.automaticallyChecksForUpdates = $0 }
-                ))
-                Button("Check for Updates…", action: updater.checkForUpdates)
-                    .disabled(!updater.canCheckForUpdates)
-            }
+            #if !APP_STORE
+            UpdatesSection()
+            #endif
 
             Section {
                 Toggle("Hide meetings while screen sharing", isOn: $settings.hideWhileScreenSharing)
@@ -145,7 +138,7 @@ private struct GeneralSettingsView: View {
             } footer: {
                 Text(ScreenShareMonitor.isCaptureDetectionAvailable
                      ? "While your screen is shared, recorded or mirrored, the menu bar shows only \"Up next\" and full-screen reminders are skipped."
-                     : "Screen capture detection is not available on this macOS version. Only screen mirroring and macOS Screen Sharing are detected.")
+                     : ScreenShareMonitor.limitedDetectionNote)
                     .foregroundStyle(.secondary)
             }
         }

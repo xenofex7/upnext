@@ -14,11 +14,34 @@ settings:
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "2.3.1"
     CURRENT_PROJECT_VERSION: "1"
-targets:
-  Upnext:
+targetTemplates:
+  App:
     type: application
     platform: macOS
     productName: upnext
+    info:
+      properties:
+        CFBundleDisplayName: upnext
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        NSCalendarsFullAccessUsageDescription: upnext reads your calendars to show your next meeting in the menu bar.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.xenofex7.upnext
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_MODULE_NAME: Upnext
+        PRODUCT_NAME: upnext
+        ENABLE_HARDENED_RUNTIME: true
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        GENERATE_INFOPLIST_FILE: false
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+targets:
+  Upnext:
+    templates: [App]
     sources:
       - Upnext
       - path: CHANGELOG.md
@@ -28,12 +51,6 @@ targets:
     info:
       path: Upnext/Info.plist
       properties:
-        CFBundleDisplayName: upnext
-        CFBundleShortVersionString: $(MARKETING_VERSION)
-        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        LSUIElement: true
-        LSApplicationCategoryType: public.app-category.productivity
-        NSCalendarsFullAccessUsageDescription: upnext reads your calendars to show your next meeting in the menu bar.
         SUFeedURL: https://github.com/xenofex7/upnext/releases/latest/download/appcast.xml
         SUPublicEDKey: $(SPARKLE_PUBLIC_KEY)
         SUEnableInstallerLauncherService: true
@@ -48,17 +65,29 @@ targets:
           - $(PRODUCT_BUNDLE_IDENTIFIER)-spki
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.xenofex7.upnext
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        PRODUCT_MODULE_NAME: Upnext
-        PRODUCT_NAME: upnext
-        ENABLE_HARDENED_RUNTIME: true
-        CODE_SIGN_STYLE: Automatic
-        CODE_SIGN_IDENTITY: "-"
-        GENERATE_INFOPLIST_FILE: false
         SPARKLE_PUBLIC_KEY: Y5WQ2Gq1XLc05RYhlPwot6Ho1SZ9YRgtChQ5WKpkidU=
-        SWIFT_EMIT_LOC_STRINGS: YES
-        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+  UpnextAppStore:
+    templates: [App]
+    sources:
+      - path: Upnext
+        excludes:
+          - UpdaterModel.swift
+          - Info.plist
+          - Upnext.entitlements
+      - path: CHANGELOG.md
+        buildPhase: resources
+    info:
+      path: AppStore/Info.plist
+      properties:
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: AppStore/Upnext.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.personal-information.calendars: true
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) APP_STORE
   UpnextTests:
     type: bundle.unit-test
     platform: macOS
@@ -78,3 +107,7 @@ schemes:
     test:
       targets:
         - UpnextTests
+  UpnextAppStore:
+    build:
+      targets:
+        UpnextAppStore: all

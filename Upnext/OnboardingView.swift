@@ -287,7 +287,7 @@ private struct OptionsStep: View {
                     Text("Hide meetings while screen sharing")
                     Text(ScreenShareMonitor.isCaptureDetectionAvailable
                          ? "While your screen is shared, recorded or mirrored, the menu bar shows only \"Up next\" and full-screen reminders are skipped."
-                         : "Screen capture detection is not available on this macOS version. Only screen mirroring and macOS Screen Sharing are detected.")
+                         : ScreenShareMonitor.limitedDetectionNote)
                 }
             }
             .formStyle(.grouped)
