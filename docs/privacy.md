@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Privacy Policy
+description: upnext reads your calendars only on your Mac. Your calendar data never leaves your device. No accounts, no tracking.
 ---
 
 # Privacy Policy

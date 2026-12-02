@@ -1,0 +1,24 @@
+---
+layout: null
+---
+# upnext
+
+> {{ site.description }}
+
+upnext is a native macOS app (SwiftUI, macOS 14 or later), MIT licensed. It reads the calendars already set up in macOS Calendar via EventKit. Calendar data never leaves the Mac: no accounts, no server, no tracking.
+
+## Features
+
+- Next meeting with time left in the menu bar, e.g. "Standup in 12m"
+- Full-screen reminder on every screen right before a meeting, with Join, Dismiss and Snooze
+- Lead time from the meeting start up to 10 minutes before
+- Join links detected for Zoom, Google Meet, Microsoft Teams, Webex, Whereby, Jitsi and FaceTime
+- Reminder templates with custom colors and fonts
+- Privacy mode: hides meeting details and skips reminders while the screen is shared or recorded
+
+## Links
+
+- [Website]({{ "/" | absolute_url }})
+- [Download (latest release)](https://github.com/xenofex7/upnext/releases/latest)
+- [Source code and README](https://github.com/xenofex7/upnext)
+- [Privacy policy]({{ "/privacy.html" | absolute_url }})
