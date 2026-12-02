@@ -4,6 +4,9 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- While your screen is shared, the menu bar now shows the app name upnext instead of "Up next"
+
 ## [2.3.1] - 2026-12-01
 
 ### Added

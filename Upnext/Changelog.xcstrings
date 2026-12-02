@@ -1086,6 +1086,41 @@
         }
       }
     },
+    "While your screen is shared, the menu bar now shows the app name upnext instead of \"Up next\"" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während einer Bildschirmfreigabe zeigt die Menüleiste jetzt den App-Namen upnext statt \"Als Nächstes\""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant le partage d'écran, la barre des menus affiche désormais le nom de l'app upnext au lieu de \"À suivre\""
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante la condivisione dello schermo, la barra dei menu ora mostra il nome dell'app upnext invece di \"Prossimo\""
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mientras compartes pantalla, la barra de menús ahora muestra el nombre de la app upnext en lugar de \"A continuación\""
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante o compartilhamento de tela, a barra de menus agora mostra o nome do app upnext em vez de \"A seguir\""
+          }
+        }
+      }
+    },
     "You can now snooze a reminder until the meeting starts" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {
