@@ -286,7 +286,7 @@ private struct OptionsStep: View {
                 Toggle(isOn: $settings.hideWhileScreenSharing) {
                     Text("Hide meetings while screen sharing")
                     Text(ScreenShareMonitor.isCaptureDetectionAvailable
-                         ? "While your screen is shared, recorded or mirrored, the menu bar shows only \"Up next\" and full-screen reminders are skipped."
+                         ? "While your screen is shared, recorded or mirrored, the menu bar shows only \"upnext\" and full-screen reminders are skipped."
                          : ScreenShareMonitor.limitedDetectionNote)
                 }
             }

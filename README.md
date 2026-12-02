@@ -39,7 +39,7 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 ### Privacy and notifications
 
 - Choose which calendars upnext watches: iCloud, Google, Exchange, CalDAV and every other account macOS knows
-- Optional privacy mode: while your screen is shared, recorded or mirrored, the menu bar shows only "Up next", the meeting list is hidden and full-screen reminders and notifications are skipped
+- Optional privacy mode: while your screen is shared, recorded or mirrored, the menu bar shows only "upnext", the meeting list is hidden and full-screen reminders and notifications are skipped
 - Optional notifications for today's meetings at the alert times set on each event, for example 15 minutes before, off by default
 
 ### App

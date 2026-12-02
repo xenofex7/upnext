@@ -137,7 +137,7 @@ private struct GeneralSettingsView: View {
                 Text("Privacy")
             } footer: {
                 Text(ScreenShareMonitor.isCaptureDetectionAvailable
-                     ? "While your screen is shared, recorded or mirrored, the menu bar shows only \"Up next\" and full-screen reminders are skipped."
+                     ? "While your screen is shared, recorded or mirrored, the menu bar shows only \"upnext\" and full-screen reminders are skipped."
                      : ScreenShareMonitor.limitedDetectionNote)
                     .foregroundStyle(.secondary)
             }

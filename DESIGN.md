@@ -6,7 +6,7 @@ upnext has two surfaces. Both stay native and quiet until a meeting is close.
 
 - Label: meeting title (max 24 characters) plus relative time, e.g. `Standup in 12m`, `Standup now`.
 - No meeting left today: upnext glyph only (`MenuBarIcon`, template image).
-- Privacy mode active while screen sharing: plain `Up next`, no title, no time. The popover shows "Hidden while screen sharing" instead of the list.
+- Privacy mode active while screen sharing: plain `upnext` (the app name, not translated), no title, no time. The popover shows "Hidden while screen sharing" instead of the list.
 - Popover (300 pt wide, height fits its content, top pinned below the menu bar): "Today" list with calendar color bar, title, time range and a `Join` button when a link is found.
 - System controls and system fonts only. No custom colors in the popover.
 

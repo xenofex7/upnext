@@ -4205,41 +4205,6 @@
         }
       }
     },
-    "Up next" : {
-      "comment" : "Menu bar title shown instead of meeting details while screen sharing.",
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prossimo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "À suivre"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A continuación"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A seguir"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Als Nächstes"
-          }
-        }
-      }
-    },
     "Updates" : {
       "comment" : "General settings section header for update options.",
       "localizations" : {
@@ -4520,37 +4485,37 @@
         }
       }
     },
-    "While your screen is shared, recorded or mirrored, the menu bar shows only \"Up next\" and full-screen reminders are skipped." : {
-      "comment" : "General settings, Privacy section footer. \"Up next\" refers to the menu bar title shown while sharing.",
+    "While your screen is shared, recorded or mirrored, the menu bar shows only \"upnext\" and full-screen reminders are skipped." : {
+      "comment" : "General settings, Privacy section footer. \"upnext\" is the app name shown in the menu bar while sharing; keep it untranslated.",
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando lo schermo è condiviso, registrato o duplicato, la barra dei menu mostra solo \"Prossimo\" e i promemoria a schermo intero vengono saltati."
+            "value" : "Quando lo schermo è condiviso, registrato o duplicato, la barra dei menu mostra solo \"upnext\" e i promemoria a schermo intero vengono saltati."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsque votre écran est partagé, enregistré ou recopié, la barre des menus affiche uniquement \"À suivre\" et les rappels en plein écran sont ignorés."
+            "value" : "Lorsque votre écran est partagé, enregistré ou recopié, la barre des menus affiche uniquement \"upnext\" et les rappels en plein écran sont ignorés."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mientras tu pantalla se comparte, graba o duplica, la barra de menús solo muestra \"A continuación\" y se omiten los recordatorios a pantalla completa."
+            "value" : "Mientras tu pantalla se comparte, graba o duplica, la barra de menús solo muestra \"upnext\" y se omiten los recordatorios a pantalla completa."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enquanto sua tela for compartilhada, gravada ou espelhada, a barra de menus mostra apenas \"A seguir\" e os lembretes em tela cheia são ignorados."
+            "value" : "Enquanto sua tela for compartilhada, gravada ou espelhada, a barra de menus mostra apenas \"upnext\" e os lembretes em tela cheia são ignorados."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Während Dein Bildschirm geteilt, aufgenommen oder synchronisiert wird, zeigt die Menüleiste nur \"Als Nächstes\" und Vollbild-Erinnerungen werden übersprungen."
+            "value" : "Während Dein Bildschirm geteilt, aufgenommen oder synchronisiert wird, zeigt die Menüleiste nur \"upnext\" und Vollbild-Erinnerungen werden übersprungen."
           }
         }
       }

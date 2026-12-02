@@ -6,7 +6,7 @@ struct MenuBarLabel: View {
 
     var body: some View {
         if screenShare.hidesMeetings, store.nextMeeting != nil {
-            Text("Up next")
+            Text(verbatim: "upnext")
         } else if let meeting = store.nextMeeting {
             Text(verbatim: "\(meeting.title.truncated(to: 24)) \(RelativeTime.short(until: meeting, now: store.now))")
         } else {
