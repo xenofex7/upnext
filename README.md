@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/github/commit-activity/y/xenofex7/upnext" alt="commit activity">
 </p>
 
-upnext is a small macOS menu bar app that keeps your next meeting in sight. It reads the calendars already set up on your Mac, shows what is coming up and puts a full-screen reminder in front of you right before a meeting starts. No accounts, no server, no tracking: the only network access is the update check.
+upnext is a small macOS menu bar app that keeps your next meeting in sight. It reads the calendars already set up on your Mac, shows what is coming up and puts a full-screen reminder in front of you right before a meeting starts. No accounts, no server, no tracking: the only network access is the update check in the GitHub version.
 
 ## Features
 
@@ -65,7 +65,7 @@ The app is signed with a Developer ID and notarized by Apple. On first launch a 
 
 ## Updating
 
-upnext uses [Sparkle](https://sparkle-project.org) for updates. On its second launch it asks whether it may check for updates automatically. Once allowed, it checks GitHub in the background and asks before installing a new version. Check manually under Settings > General > "Check for Updates…". After an update, upnext shows what is new. Settings and custom templates are kept.
+The Mac App Store version updates through the App Store. The GitHub version uses [Sparkle](https://sparkle-project.org) for updates. On its second launch it asks whether it may check for updates automatically. Once allowed, it checks GitHub in the background and asks before installing a new version. Check manually under Settings > General > "Check for Updates…". After an update, upnext shows what is new. Settings and custom templates are kept.
 
 ## Usage
 
@@ -108,11 +108,24 @@ The tag starts the [release workflow](.github/workflows/release.yml): it builds 
 
 ### Mac App Store build
 
-The `UpnextAppStore` target builds the same app for the Mac App Store, with the same bundle ID. It compiles with the `APP_STORE` flag, which leaves out Sparkle and the "Updates" settings, and skips the private screen capture function. Privacy mode there detects only screen mirroring and macOS Screen Sharing. The App Store entitlements live in `AppStore/Upnext.entitlements` and have no network access. Archive it with an Apple Distribution certificate and upload it through Xcode's Organizer:
+The `UpnextAppStore` target builds the same app for the Mac App Store, with the same bundle ID and version. It compiles with the `APP_STORE` flag, which leaves out Sparkle and the "Updates" settings, and skips the private screen capture function. Privacy mode there detects only screen mirroring and macOS Screen Sharing. The App Store entitlements live in `AppStore/Upnext.entitlements` (sandbox and calendars, no network access), the Info.plist in `AppStore/Info.plist`.
+
+Archive and upload with automatic signing. Xcode needs to be signed in to the developer account, and the version in App Store Connect has to match `MARKETING_VERSION`:
 
 ```bash
-xcodebuild -project Upnext.xcodeproj -scheme UpnextAppStore -configuration Release -destination 'generic/platform=macOS' -archivePath build/UpnextAppStore.xcarchive archive DEVELOPMENT_TEAM=<team-id> CODE_SIGN_IDENTITY="Apple Distribution"
+xcodebuild -project Upnext.xcodeproj -scheme UpnextAppStore -configuration Release -destination 'generic/platform=macOS' -archivePath build/UpnextAppStore.xcarchive archive -allowProvisioningUpdates DEVELOPMENT_TEAM=<team-id> CODE_SIGN_IDENTITY="Apple Development"
 ```
+
+```bash
+xcodebuild -exportArchive -archivePath build/UpnextAppStore.xcarchive -exportPath build/export-appstore -exportOptionsPlist AppStore/ExportOptions.plist -allowProvisioningUpdates
+```
+
+[AppStore/ExportOptions.plist](AppStore/ExportOptions.plist) uploads the signed package straight to App Store Connect; the team comes from the archive. Raise `CURRENT_PROJECT_VERSION` for every new upload of the same version.
+
+Store material:
+
+- Screenshots (2880 x 1800) in [assets/appstore](assets/appstore)
+- Support page and privacy policy in [docs](docs), published with GitHub Pages at https://xenofex7.github.io/upnext/ and https://xenofex7.github.io/upnext/privacy.html
 
 Commit style: start with an imperative verb such as Add, Fix, Update, Remove, Refactor or Polish, first line max 72 characters. Release commits are written by `scripts/deploy.sh`.
 
@@ -128,7 +141,7 @@ upnext shows today's meetings only. Check that its calendar is switched on under
 
 ### No reminder appeared while I was sharing my screen
 
-With privacy mode on, reminders and notifications are skipped while your screen is shared, recorded or mirrored. "Screen sharing right now" under Settings > General shows what upnext detects. Detection uses a private macOS function that reports any active screen capture, plus screen mirroring and macOS Screen Sharing. It also triggers on screen recorders, and a share started on another device is not detected.
+With privacy mode on, reminders and notifications are skipped while your screen is shared, recorded or mirrored. "Screen sharing right now" under Settings > General shows what upnext detects. Detection uses a private macOS function that reports any active screen capture, plus screen mirroring and macOS Screen Sharing. It also triggers on screen recorders, and a share started on another device is not detected. The Mac App Store version cannot use the private function and detects only screen mirroring and macOS Screen Sharing.
 
 ## License
 
