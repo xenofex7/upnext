@@ -313,6 +313,14 @@ EOF
   echo "$CHANGELOG_ENTRY"
   echo -e "${CYAN}─────────────────────────────────────────${NC}"
   echo ""
+
+  info "Checking changelog translations..."
+  if ! xcodebuild -project Upnext.xcodeproj -scheme Upnext -destination 'platform=macOS' \
+      -only-testing:UpnextTests/ChangelogTests test -quiet; then
+    git checkout -- project.yml CHANGELOG.md
+    error "Changelog entries are missing translations in Upnext/Changelog.xcstrings. Add the entries under Unreleased in CHANGELOG.md with their translations, commit, and deploy again."
+  fi
+  ok "Changelog translations complete"
 fi
 
 info "Committing version bump..."
