@@ -1,10 +1,12 @@
 ---
+layout: page
 title: Privacy Policy
 ---
 
 # Privacy Policy
 
 Last updated: 02.12.2026
+{: .updated}
 
 upnext does not collect, store or share any personal data. There are no accounts, no analytics, no tracking and no advertising.
 

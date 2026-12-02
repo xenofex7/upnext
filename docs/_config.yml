@@ -1,3 +1,5 @@
 title: upnext
-description: Your next meeting in the macOS menu bar, with a full-screen reminder right before it starts.
+tagline: Your next meeting, always in sight
+description: A small macOS menu bar app that shows your next meeting and puts a full-screen reminder in front of you right before it starts.
 baseurl: /upnext
+url: https://xenofex7.github.io
