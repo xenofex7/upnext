@@ -1,6 +1,6 @@
 title: upnext
 tagline: Meeting reminder for your Mac menu bar
-description: Free, open source macOS menu bar app that shows your next meeting and puts a full-screen reminder in front of you right before it starts. Join Zoom, Google Meet, Microsoft Teams and Webex calls with one click.
+description: Free, open source Mac menu bar app that shows your next meeting, reminds you full-screen before it starts and joins Zoom, Meet, Teams or Webex in one click.
 baseurl: /upnext
 url: https://xenofex7.github.io
 lang: en
@@ -8,7 +8,7 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /images/menu-bar.jpg
+      image: /images/og.png
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap

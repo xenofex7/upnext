@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(700px 500px at 85% 20%, rgba(168, 85, 247, 0.35), transparent 70%),
+      radial-gradient(600px 400px at 10% 100%, rgba(99, 102, 241, 0.30), transparent 70%),
+      #0c0a1d;
+    color: #eeedf8;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    padding: 0 0 0 72px;
+    box-sizing: border-box;
+  }
+  .text { flex: 0 0 470px; }
+  .brand { display: flex; align-items: center; gap: 20px; }
+  .brand img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+  .brand span { font-size: 64px; font-weight: 700; letter-spacing: -1.5px; }
+  h1 { font-size: 46px; line-height: 1.12; font-weight: 700; letter-spacing: -1px; margin: 36px 0 18px; }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, #818cf8, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  p { font-size: 24px; line-height: 1.4; color: #a6a3c7; margin: 0 0 30px; }
+  .chips { display: flex; gap: 10px; }
+  .chips span {
+    font-size: 19px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .shot {
+    flex: 1;
+    height: 470px;
+    border-radius: 22px 0 0 22px;
+    background: url("../../docs/images/menu-bar.jpg") -150px 0 / 1400px auto no-repeat;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-right: none;
+  }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="brand"><img src="../../docs/icon.png" alt=""><span>upnext</span></div>
+    <h1>Never miss the <em>next meeting</em> on your Mac</h1>
+    <p>Menu bar countdown, full-screen reminder and one-click join for Zoom, Meet, Teams and Webex.</p>
+    <div class="chips"><span>Free</span><span>Open source</span><span>macOS 14+</span></div>
+  </div>
+  <div class="shot"></div>
+</body>
+</html>
