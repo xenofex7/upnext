@@ -2,7 +2,6 @@
 set -euo pipefail
 
 PROJECT_DESCRIPTION="a macOS menu bar app that shows your next meeting from local calendars"
-CREATE_GITHUB_RELEASE=false
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -31,8 +30,7 @@ Usage:
 Flags:
   -q, --quiet       Do not stream the CI run output. Block until the run
                     finishes; on failure write the failed-step log to a file
-                    and print only its path. Saves tokens when Claude runs
-                    this script.
+                    and print only its path.
       --no-changelog  Skip changelog generation and only bump the version.
   -h, --help        Show this help.
 
@@ -292,20 +290,6 @@ ${CHANGELOG_BODY}"
     mv "$TEMP_FILE" CHANGELOG.md
     rm -f "$ENTRY_FILE"
     ok "CHANGELOG.md updated (${SEMVER} added below Unreleased)"
-  else
-    cat > CHANGELOG.md << EOF
-# Changelog
-
-All notable changes to this project are documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
-and this project adheres to [Semantic Versioning](https://semver.org/).
-
-## [Unreleased]
-
-${CHANGELOG_ENTRY}
-EOF
-    ok "CHANGELOG.md created"
   fi
 
   echo ""
@@ -343,32 +327,6 @@ info "Pushing to origin..."
 git push origin "$BRANCH"
 git push origin "$TAG"
 ok "Pushed commit and tag"
-
-if [[ "${CREATE_GITHUB_RELEASE}" == "true" ]]; then
-  RELEASE_URL="https://github.com/$(git remote get-url origin | sed -E 's#.*github\.com[:/]##; s#\.git$##')/releases/new?tag=${TAG}"
-
-  if ! command -v gh &> /dev/null; then
-    warn "gh CLI not installed - create the release manually on GitHub"
-    warn "Go to: ${RELEASE_URL}"
-  elif ! gh auth status &> /dev/null; then
-    warn "gh CLI not authenticated (run: gh auth login) - create the release manually on GitHub"
-    warn "Go to: ${RELEASE_URL}"
-  else
-    info "Creating GitHub Release..."
-
-    if gh release create "$TAG" \
-      --title "Release ${TAG}: ${SLOGAN}" \
-      --notes "${CHANGELOG_ENTRY:-Release ${TAG}}" \
-      --latest; then
-      ok "GitHub Release created"
-    else
-      warn "gh release create failed - the tag is pushed, create the release manually"
-      warn "Go to: ${RELEASE_URL}"
-    fi
-  fi
-else
-  info "GitHub Release skipped (CREATE_GITHUB_RELEASE=false)"
-fi
 
 CI_CONFIRMED=1
 
