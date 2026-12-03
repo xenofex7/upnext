@@ -20,7 +20,12 @@
   }
   .text { flex: 0 0 470px; }
   .brand { display: flex; align-items: center; gap: 20px; }
-  .brand img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+  .brand img {
+    width: 112px;
+    height: 112px;
+    margin: -11px -11px -11px -11px;
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 28px rgba(168, 85, 247, 0.55));
+  }
   .brand span { font-size: 64px; font-weight: 700; letter-spacing: -1.5px; }
   h1 { font-size: 46px; line-height: 1.12; font-weight: 700; letter-spacing: -1px; margin: 36px 0 18px; }
   h1 em {
