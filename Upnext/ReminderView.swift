@@ -19,9 +19,12 @@ struct ReminderView: View {
     static let snoozeMinutes = [1, 3, 5]
     static let minimumSecondsForAtStart: TimeInterval = 15
 
-    static func snoozeOptions(meetingStart: Date, now: Date) -> [SnoozeOption] {
+    static func snoozeOptions(meetingStart: Date, meetingEnd: Date, now: Date) -> [SnoozeOption] {
         let secondsUntilStart = meetingStart.timeIntervalSince(now)
-        guard secondsUntilStart > minimumSecondsForAtStart else { return snoozeMinutes.map { .minutes($0) } }
+        guard secondsUntilStart > minimumSecondsForAtStart else {
+            let secondsUntilEnd = meetingEnd.timeIntervalSince(now)
+            return snoozeMinutes.filter { TimeInterval($0 * 60) < secondsUntilEnd }.map { .minutes($0) }
+        }
         return snoozeMinutes.filter { TimeInterval($0 * 60) < secondsUntilStart }.map { .minutes($0) } + [.atStart]
     }
 
@@ -100,12 +103,20 @@ struct ReminderView: View {
         }
     }
 
+    @ViewBuilder
     private func snoozeRow(now: Date) -> some View {
+        let options = Self.snoozeOptions(meetingStart: meeting.start, meetingEnd: meeting.end, now: now)
+        if !options.isEmpty {
+            snoozeButtons(options)
+        }
+    }
+
+    private func snoozeButtons(_ options: [SnoozeOption]) -> some View {
         HStack(spacing: 10) {
             Text("Remind again")
                 .foregroundStyle(text.opacity(0.6))
                 .accessibilityHidden(true)
-            ForEach(Self.snoozeOptions(meetingStart: meeting.start, now: now), id: \.self) { option in
+            ForEach(options, id: \.self) { option in
                 switch option {
                 case .minutes(let minutes):
                     Button("\(minutes) min") {

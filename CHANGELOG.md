@@ -4,6 +4,10 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- The reminder no longer offers to remind you again after the meeting has ended
+
 ## [2.4.0] - 2026-12-03
 
 ### Added

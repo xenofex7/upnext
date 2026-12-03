@@ -36,7 +36,7 @@ struct ReminderViewTests {
     @Test func snoozeOffersAtStartAndOnlyMinutesBeforeTheStart() {
         let now = Date()
         func options(startsIn seconds: TimeInterval) -> [ReminderView.SnoozeOption] {
-            ReminderView.snoozeOptions(meetingStart: now.addingTimeInterval(seconds), now: now)
+            ReminderView.snoozeOptions(meetingStart: now.addingTimeInterval(seconds), meetingEnd: now.addingTimeInterval(seconds + 1800), now: now)
         }
         #expect(options(startsIn: 600) == [.minutes(1), .minutes(3), .minutes(5), .atStart])
         #expect(options(startsIn: 240) == [.minutes(1), .minutes(3), .atStart])
@@ -44,6 +44,17 @@ struct ReminderViewTests {
         #expect(options(startsIn: 30) == [.atStart])
         #expect(options(startsIn: 15) == [.minutes(1), .minutes(3), .minutes(5)])
         #expect(options(startsIn: -120) == [.minutes(1), .minutes(3), .minutes(5)])
+    }
+
+    @Test func snoozeOffersOnlyMinutesBeforeTheEnd() {
+        let now = Date()
+        func options(endsIn seconds: TimeInterval) -> [ReminderView.SnoozeOption] {
+            ReminderView.snoozeOptions(meetingStart: now.addingTimeInterval(-600), meetingEnd: now.addingTimeInterval(seconds), now: now)
+        }
+        #expect(options(endsIn: 600) == [.minutes(1), .minutes(3), .minutes(5)])
+        #expect(options(endsIn: 240) == [.minutes(1), .minutes(3)])
+        #expect(options(endsIn: 60) == [])
+        #expect(options(endsIn: -60) == [])
     }
 
     private func reminderPanels() -> Set<ObjectIdentifier> {

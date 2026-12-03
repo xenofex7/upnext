@@ -1086,6 +1086,41 @@
         }
       }
     },
+    "The reminder no longer offers to remind you again after the meeting has ended" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Erinnerung bietet nach dem Ende eines Termins keine erneute Erinnerung mehr an"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le rappel ne propose plus de vous rappeler à nouveau une fois la réunion terminée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il promemoria non propone più di ricordartelo di nuovo dopo la fine della riunione"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El recordatorio ya no ofrece volver a recordártelo cuando la reunión ha terminado"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O lembrete já não oferece voltar a lembrar depois de a reunião terminar"
+          }
+        }
+      }
+    },
     "Welcome screen on first launch and a summary of what's new after each update, in every supported language" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {
