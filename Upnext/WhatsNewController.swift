@@ -5,6 +5,7 @@ import SwiftUI
 final class WhatsNewController {
     private let settings: AppSettings
     private var window: NSWindow?
+    private var closeObserver: NSObjectProtocol?
 
     init(settings: AppSettings) {
         self.settings = settings
@@ -28,19 +29,21 @@ final class WhatsNewController {
         window.titleVisibility = .hidden
         window.isReleasedWhenClosed = false
         window.contentView = NSHostingView(
-            rootView: WhatsNewView(releases: releases) { [weak self] in self?.close() }
+            rootView: WhatsNewView(releases: releases) { [weak self] in self?.window?.close() }
         )
         window.center()
-        NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.settings.lastSeenVersion = current }
+        closeObserver = NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.finish(seen: current) }
         }
         self.window = window
         NSApplication.shared.activate()
         window.makeKeyAndOrderFront(nil)
     }
 
-    private func close() {
-        window?.close()
+    private func finish(seen version: String) {
+        closeObserver.map(NotificationCenter.default.removeObserver)
+        closeObserver = nil
         window = nil
+        settings.lastSeenVersion = version
     }
 }

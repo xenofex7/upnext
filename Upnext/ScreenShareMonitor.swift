@@ -23,7 +23,13 @@ final class ScreenShareMonitor {
         screenWatcherPresent != nil
     }
 
-    static var limitedDetectionNote: LocalizedStringResource {
+    static var hideMeetingsNote: LocalizedStringResource {
+        isCaptureDetectionAvailable
+            ? "While your screen is shared, recorded or mirrored, the menu bar shows only \"upnext\" and full-screen reminders are skipped."
+            : limitedDetectionNote
+    }
+
+    private static var limitedDetectionNote: LocalizedStringResource {
         #if APP_STORE
         "The App Store version cannot detect screen recordings. Only screen mirroring and macOS Screen Sharing are detected."
         #else

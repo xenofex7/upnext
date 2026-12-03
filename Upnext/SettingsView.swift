@@ -34,8 +34,6 @@ private struct GeneralSettingsView: View {
     @Bindable var settings: AppSettings
     let screenShare: ScreenShareMonitor
     let notifier: MeetingNotifier
-    @State private var launchAtLogin = LaunchAtLogin.isOn
-    @State private var notificationsDenied = false
     @State private var language = Self.storedLanguage
     @State private var languageChanged = false
 
@@ -52,18 +50,8 @@ private struct GeneralSettingsView: View {
 
     var body: some View {
         Form {
-            Picker("Show reminder", selection: $settings.leadSeconds) {
-                ForEach(AppSettings.leadTimeOptions, id: \.self) { seconds in
-                    Text(leadTimeLabel(seconds)).tag(seconds)
-                }
-            }
-            Toggle("Launch at login", isOn: Binding(
-                get: { launchAtLogin },
-                set: { enabled in
-                    LaunchAtLogin.set(enabled)
-                    launchAtLogin = LaunchAtLogin.isOn
-                }
-            ))
+            LeadTimePicker(settings: settings)
+            LaunchAtLoginToggle { Text("Launch at login") }
             Picker("Language", selection: Binding(
                 get: { language },
                 set: { code in
@@ -97,21 +85,8 @@ private struct GeneralSettingsView: View {
             }
 
             Section {
-                Toggle("Notify at calendar alert times", isOn: Binding(
-                    get: { settings.notifyAtCalendarAlerts },
-                    set: { enabled in
-                        settings.notifyAtCalendarAlerts = enabled
-                        guard enabled else { return }
-                        Task {
-                            _ = await notifier.requestAuthorization()
-                            notificationsDenied = await notifier.isDenied()
-                        }
-                    }
-                ))
-                if settings.notifyAtCalendarAlerts && notificationsDenied {
-                    Text("Notifications are turned off for upnext in System Settings > Notifications.")
-                        .font(.caption)
-                        .foregroundStyle(.orange)
+                CalendarAlertsToggle(settings: settings, notifier: notifier) {
+                    Text("Notify at calendar alert times")
                 }
             } header: {
                 Text("Notifications")
@@ -136,15 +111,11 @@ private struct GeneralSettingsView: View {
             } header: {
                 Text("Privacy")
             } footer: {
-                Text(ScreenShareMonitor.isCaptureDetectionAvailable
-                     ? "While your screen is shared, recorded or mirrored, the menu bar shows only \"upnext\" and full-screen reminders are skipped."
-                     : ScreenShareMonitor.limitedDetectionNote)
+                Text(ScreenShareMonitor.hideMeetingsNote)
                     .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
-        .onAppear { launchAtLogin = LaunchAtLogin.isOn }
-        .task { notificationsDenied = await notifier.isDenied() }
     }
 }
 
@@ -376,31 +347,13 @@ private struct PermissionsSettingsView: View {
     let store: CalendarStore
     let notifier: MeetingNotifier
     @State private var notificationStatus = UNAuthorizationStatus.notDetermined
-    @State private var calendarStatus = EKEventStore.authorizationStatus(for: .event)
     @State private var loginStatus = SMAppService.mainApp.status
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         Form {
             Section {
-                PermissionRow(
-                    title: "Calendar full access",
-                    detail: calendarStatus.permissionDetail,
-                    isGranted: calendarStatus == .fullAccess
-                ) {
-                    if calendarStatus == .notDetermined {
-                        Button("Request access") {
-                            Task {
-                                await store.start()
-                                refresh()
-                            }
-                        }
-                    } else if calendarStatus != .fullAccess {
-                        Button("Open System Settings") {
-                            open("x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars")
-                        }
-                    }
-                }
+                CalendarPermissionRow(store: store)
                 PermissionRow(
                     title: "Launch at login",
                     detail: loginDetail,
@@ -460,7 +413,6 @@ private struct PermissionsSettingsView: View {
     }
 
     private func refresh() {
-        calendarStatus = EKEventStore.authorizationStatus(for: .event)
         loginStatus = SMAppService.mainApp.status
         Task { notificationStatus = await notifier.authorizationStatus() }
     }
@@ -535,14 +487,6 @@ private struct AboutView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()
-    }
-}
-
-func leadTimeLabel(_ seconds: Int) -> LocalizedStringKey {
-    switch seconds {
-    case 0: "When the meeting starts"
-    case ..<60: "\(seconds) s before"
-    default: "\(seconds / 60) min before"
     }
 }
 

@@ -54,11 +54,7 @@ struct MenuContentView: View {
             Text("Calendar access needed").font(.headline)
             Text("Allow upnext to read your calendars in System Settings.")
                 .foregroundStyle(.secondary)
-            Button("Open System Settings") {
-                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars") {
-                    openURL(url)
-                }
-            }
+            Button("Open System Settings") { openURL(.calendarPrivacySettings) }
         }
     }
 
@@ -91,8 +87,7 @@ private struct MeetingRow: View {
                         .frame(width: 4, height: 28)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(meeting.title).lineLimit(1)
-                        Text(meeting.start.formatted(date: .omitted, time: .shortened)
-                             + " - " + meeting.end.formatted(date: .omitted, time: .shortened))
+                        Text(meeting.timeRange)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }

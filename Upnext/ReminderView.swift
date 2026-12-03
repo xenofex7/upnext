@@ -58,8 +58,7 @@ struct ReminderView: View {
                     .minimumScaleFactor(0.5)
                     .padding(.horizontal, 80)
 
-                Text(meeting.start.formatted(date: .omitted, time: .shortened)
-                     + " - " + meeting.end.formatted(date: .omitted, time: .shortened))
+                Text(meeting.timeRange)
                     .font(.system(size: 20, design: template.fontStyle.design))
                     .foregroundStyle(text.opacity(0.6))
 

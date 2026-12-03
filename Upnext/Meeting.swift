@@ -21,6 +21,10 @@ struct Meeting: Identifiable, Equatable {
         return URL(string: "ical://ekevent/\(encoded)?method=show&options=more")
     }
 
+    var timeRange: String {
+        start.formatted(date: .omitted, time: .shortened) + " - " + end.formatted(date: .omitted, time: .shortened)
+    }
+
     func isOngoing(at now: Date) -> Bool {
         start <= now && now < end
     }

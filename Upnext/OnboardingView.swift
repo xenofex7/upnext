@@ -1,4 +1,3 @@
-import EventKit
 import SwiftUI
 
 enum OnboardingStep: Int, CaseIterable {
@@ -148,8 +147,6 @@ private struct FeatureRow: View {
 
 private struct CalendarAccessStep: View {
     let store: CalendarStore
-    @State private var status = EKEventStore.authorizationStatus(for: .event)
-    @Environment(\.openURL) private var openURL
 
     var body: some View {
         VStack(spacing: 0) {
@@ -160,22 +157,7 @@ private struct CalendarAccessStep: View {
             )
             Form {
                 Section {
-                    PermissionRow(title: "Calendar full access", detail: status.permissionDetail, isGranted: status == .fullAccess) {
-                        if status == .notDetermined {
-                            Button("Request access") {
-                                Task {
-                                    await store.start()
-                                    status = EKEventStore.authorizationStatus(for: .event)
-                                }
-                            }
-                        } else if status != .fullAccess {
-                            Button("Open System Settings") {
-                                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars") {
-                                    openURL(url)
-                                }
-                            }
-                        }
-                    }
+                    CalendarPermissionRow(store: store)
                 } footer: {
                     Text("Calendars from other accounts, such as Exchange or Google, appear once the account is added under System Settings > Internet Accounts. Pick the calendars upnext watches under Settings > Calendars.")
                         .foregroundStyle(.secondary)
@@ -183,9 +165,6 @@ private struct CalendarAccessStep: View {
             }
             .formStyle(.grouped)
             .scrollDisabled(true)
-        }
-        .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in
-            status = EKEventStore.authorizationStatus(for: .event)
         }
     }
 }
@@ -205,11 +184,7 @@ private struct ReminderStep: View {
                     text: "Right before a meeting, a reminder covers every screen. Return joins, Esc dismisses, or snooze it for a few minutes."
                 )
                 Form {
-                    Picker("Show reminder", selection: $settings.leadSeconds) {
-                        ForEach(AppSettings.leadTimeOptions, id: \.self) { seconds in
-                            Text(leadTimeLabel(seconds)).tag(seconds)
-                        }
-                    }
+                    LeadTimePicker(settings: settings)
                     Section {
                         LazyVGrid(columns: columns, spacing: 12) {
                             ForEach(settings.allTemplates) { template in
@@ -243,8 +218,6 @@ private struct ReminderStep: View {
 private struct OptionsStep: View {
     @Bindable var settings: AppSettings
     let notifier: MeetingNotifier
-    @State private var launchAtLogin = LaunchAtLogin.isOn
-    @State private var notificationsDenied = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -254,46 +227,22 @@ private struct OptionsStep: View {
                 text: "All optional. You can change them any time under Settings > General."
             )
             Form {
-                Toggle(isOn: Binding(
-                    get: { launchAtLogin },
-                    set: { enabled in
-                        LaunchAtLogin.set(enabled)
-                        launchAtLogin = LaunchAtLogin.isOn
-                    }
-                )) {
+                LaunchAtLoginToggle {
                     Text("Launch at login")
                     Text("Keeps upnext running, so no meeting slips by.")
                 }
-                Toggle(isOn: Binding(
-                    get: { settings.notifyAtCalendarAlerts },
-                    set: { enabled in
-                        settings.notifyAtCalendarAlerts = enabled
-                        guard enabled else { return }
-                        Task {
-                            _ = await notifier.requestAuthorization()
-                            notificationsDenied = await notifier.isDenied()
-                        }
-                    }
-                )) {
+                CalendarAlertsToggle(settings: settings, notifier: notifier) {
                     Text("Notify at calendar alert times")
                     Text("Sends a notification at the alert times set on each event, for example 15 minutes before.")
                 }
-                if settings.notifyAtCalendarAlerts && notificationsDenied {
-                    Text("Notifications are turned off for upnext in System Settings > Notifications.")
-                        .font(.caption)
-                        .foregroundStyle(.orange)
-                }
                 Toggle(isOn: $settings.hideWhileScreenSharing) {
                     Text("Hide meetings while screen sharing")
-                    Text(ScreenShareMonitor.isCaptureDetectionAvailable
-                         ? "While your screen is shared, recorded or mirrored, the menu bar shows only \"upnext\" and full-screen reminders are skipped."
-                         : ScreenShareMonitor.limitedDetectionNote)
+                    Text(ScreenShareMonitor.hideMeetingsNote)
                 }
             }
             .formStyle(.grouped)
             .scrollDisabled(true)
         }
-        .task { notificationsDenied = await notifier.isDenied() }
     }
 }
 

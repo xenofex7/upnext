@@ -36,8 +36,7 @@ final class MeetingNotifier {
     }
 
     static func body(for meeting: Meeting, secondsBeforeStart: TimeInterval) -> String {
-        let time = meeting.start.formatted(date: .omitted, time: .shortened)
-            + " - " + meeting.end.formatted(date: .omitted, time: .shortened)
+        let time = meeting.timeRange
         let minutes = Int((secondsBeforeStart / 60).rounded())
         return minutes <= 0 ? String(localized: "Starting now, \(time)") : String(localized: "Starts in \(minutes) min, \(time)")
     }
