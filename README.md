@@ -102,7 +102,7 @@ Texts live in String Catalogs: `Upnext/Localizable.xcstrings` for the app, `Upne
 
 ### Releases
 
-Start a release with `scripts/deploy.sh patch` (or `minor`, `major`, `vX.Y.Z`). The script runs the tests, bumps `MARKETING_VERSION` in `project.yml`, writes the release notes, commits, tags and pushes, then watches the release workflow.
+Start a release with `scripts/deploy.sh patch` (or `minor`, `major`, `vX.Y.Z`). The script runs the tests, bumps `MARKETING_VERSION` in `project.yml`, moves the entries under Unreleased in `CHANGELOG.md` into the new version, commits, tags and pushes, then watches the release workflow. Without entries under Unreleased it stops.
 
 The tag starts the [release workflow](.github/workflows/release.yml): it builds the app, signs it with the Developer ID certificate, notarizes the DMG, signs it for Sparkle and publishes the DMG plus `appcast.xml` as a GitHub release. The release notes appear on GitHub and in the update dialog. The signing certificate, the App Store Connect API key and the Sparkle private key live in the repository secrets.
 
