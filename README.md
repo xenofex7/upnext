@@ -76,7 +76,7 @@ The Mac App Store version updates through the App Store. The GitHub version uses
   - **Calendars**: pick the calendars upnext watches, grouped by account. All are on by default.
   - **Appearance**: choose a template, duplicate a built-in one or create your own, try it with "Show test reminder"
   - **Permissions**: status of calendar access, launch at login and notifications, with shortcuts to System Settings and a relaunch button
-  - **About**: version, links to GitHub, the changelog and the license, and "Show introduction" to run the first-launch walkthrough again
+  - **About**: version, links to the website and the privacy policy, and "Show introduction" to run the first-launch walkthrough again
 
 ## Development
 

@@ -455,9 +455,8 @@ struct PermissionRow<Actions: View>: View {
 
 private struct AboutView: View {
     let onboarding: OnboardingController
-    private let repository = URL(string: "https://github.com/xenofex7/upnext")!
-    private let license = URL(string: "https://github.com/xenofex7/upnext/blob/main/LICENSE")!
-    private let changelog = URL(string: "https://github.com/xenofex7/upnext/blob/main/CHANGELOG.md")!
+    private let website = URL(string: "https://xenofex7.github.io/upnext/")!
+    private let privacyPolicy = URL(string: "https://xenofex7.github.io/upnext/privacy.html")!
 
     private var version: String {
         let short = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "-"
@@ -477,9 +476,8 @@ private struct AboutView: View {
                 .frame(maxWidth: 360)
                 .padding(.top, 4)
             HStack(spacing: 16) {
-                Link("GitHub", destination: repository)
-                Link("Changelog", destination: changelog)
-                Link("MIT License", destination: license)
+                Link("Website", destination: website)
+                Link("Privacy Policy", destination: privacyPolicy)
             }
             .padding(.top, 8)
             Button("Show introduction", action: onboarding.show)

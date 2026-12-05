@@ -946,6 +946,41 @@
         }
       }
     },
+    "Settings > About now links to the website and the privacy policy" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen > Über verlinkt jetzt die Website und die Datenschutzerklärung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages > À propos renvoie désormais vers le site web et la politique de confidentialité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni > Info ora rimanda al sito web e all'informativa sulla privacy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes > Acerca de ahora enlaza al sitio web y a la política de privacidad"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes > Sobre agora tem links para o site e a política de privacidade"
+          }
+        }
+      }
+    },
     "Settings for calendars, reminder lead time, launch at login and permissions" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {

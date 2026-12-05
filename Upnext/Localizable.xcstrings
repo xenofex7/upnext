@@ -911,41 +911,6 @@
         }
       }
     },
-    "Changelog" : {
-      "comment" : "About page link to the changelog on GitHub.",
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novità"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Historique des modifications"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Historial de cambios"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Histórico de alterações"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Änderungsprotokoll"
-          }
-        }
-      }
-    },
     "Check for Updates…" : {
       "comment" : "Button in General settings, Updates section, that checks for a new version now.",
       "localizations" : {
@@ -1576,10 +1541,6 @@
         }
       }
     },
-    "GitHub" : {
-      "comment" : "About page link to the GitHub repository. Brand name.",
-      "shouldTranslate" : false
-    },
     "Here is what changed since you last opened upnext." : {
       "comment" : "What's new subtitle after an update",
       "localizations" : {
@@ -2136,41 +2097,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Links von Zoom, Google Meet, Teams, Webex und weiteren werden erkannt."
-          }
-        }
-      }
-    },
-    "MIT License" : {
-      "comment" : "About page link to the license file.",
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licenza MIT"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licence MIT"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licencia MIT"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licença MIT"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MIT-Lizenz"
           }
         }
       }
@@ -2976,6 +2902,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datenschutz"
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "comment" : "About page link to the privacy policy on the website.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzerklärung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informativa sulla privacy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidade"
           }
         }
       }
@@ -4376,6 +4337,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wartet auf Freigabe in Systemeinstellungen > Allgemein > Anmeldeobjekte."
+          }
+        }
+      }
+    },
+    "Website" : {
+      "comment" : "About page link to the upnext website.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site web"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sito web"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitio web"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site"
           }
         }
       }

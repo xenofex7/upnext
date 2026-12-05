@@ -4,6 +4,10 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Settings > About now links to the website and the privacy policy
+
 ### Fixed
 
 - The reminder no longer offers to remind you again after the meeting has ended
