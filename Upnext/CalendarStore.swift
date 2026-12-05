@@ -151,7 +151,8 @@ final class CalendarStore {
             alarmOffsets: (event.alarms ?? []).map { alarm in
                 alarm.absoluteDate.map { event.startDate.timeIntervalSince($0) } ?? -alarm.relativeOffset
             },
-            eventIdentifier: event.eventIdentifier
+            eventIdentifier: event.eventIdentifier,
+            calendarTitle: event.calendar.title
         )
     }
 }

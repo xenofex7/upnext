@@ -34,7 +34,9 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 - `Return` joins when the meeting has a link, `Esc` dismisses (keys and buttons respond after a one second delay, so typing or clicking elsewhere cannot join or dismiss by accident)
 - Snooze: have the reminder come back in 1, 3 or 5 minutes, or right when the meeting starts
 - Kept out of screen recordings and screen shares where macOS allows it
-- Four built-in templates (Midnight, Daylight, Calendar color, Minimal) and your own: background, text color, font, title size, countdown and accent, with live preview
+- Shows the calendar name next to the time
+- Five built-in templates (Midnight, Daylight, Tinted, Calendar color, Minimal) and your own: background, text color, font, title size, countdown and accent, with live preview. Tinted follows light and dark mode or stays light or dark.
+- Seasonal themes for Christmas (from the first Sunday of Advent to December 26) and New Year, can be turned off
 
 ### Privacy and notifications
 
@@ -74,7 +76,7 @@ The Mac App Store version updates through the App Store. The GitHub version uses
 - Open Settings from the menu:
   - **General**: reminder lead time, launch at login, language (applies after a relaunch), notifications at calendar alert times, updates, privacy mode while screen sharing
   - **Calendars**: pick the calendars upnext watches, grouped by account. All are on by default.
-  - **Appearance**: choose a template, duplicate a built-in one or create your own, try it with "Show test reminder"
+  - **Appearance**: choose a template, duplicate a built-in one or create your own, try it with "Show test reminder", turn seasonal themes on or off
   - **Permissions**: status of calendar access, launch at login and notifications, with shortcuts to System Settings and a relaunch button
   - **About**: version, links to the website and the privacy policy, and "Show introduction" to run the first-launch walkthrough again
 

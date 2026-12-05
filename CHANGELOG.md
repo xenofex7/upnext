@@ -4,6 +4,12 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- The reminder shows the calendar name next to the time
+- New Tinted template that follows light and dark mode, or stays light or dark
+- Seasonal themes for Christmas and New Year, which you can turn off in Settings
+
 ### Changed
 
 - Settings > About now links to the website and the privacy policy

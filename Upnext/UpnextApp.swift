@@ -46,7 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         store.onMeetingImminent = { [settings, reminder, screenShare] meeting in
             screenShare.refresh()
             guard !screenShare.hidesMeetings else { return false }
-            reminder.show(meeting, template: settings.selectedTemplate)
+            reminder.show(meeting, template: settings.reminderTemplate(on: Date()))
             return true
         }
         store.onCalendarAlert = { [notifier, screenShare] meeting, offset in

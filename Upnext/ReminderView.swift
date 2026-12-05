@@ -8,6 +8,7 @@ struct ReminderView: View {
     let onDismiss: () -> Void
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var systemColorScheme
     @State private var isRevealed = false
     @State private var acceptsInput = false
 
@@ -28,7 +29,9 @@ struct ReminderView: View {
         return snoozeMinutes.filter { TimeInterval($0 * 60) < secondsUntilStart }.map { .minutes($0) } + [.atStart]
     }
 
-    private var text: Color { template.textColor.color }
+    private var colorScheme: ColorScheme { template.colorScheme(system: systemColorScheme) }
+    private var textColor: RGBColor { template.resolvedTextColor(in: colorScheme) }
+    private var text: Color { textColor.color }
 
     var body: some View {
         ZStack {
@@ -58,7 +61,7 @@ struct ReminderView: View {
                     .minimumScaleFactor(0.5)
                     .padding(.horizontal, 80)
 
-                Text(meeting.timeRange)
+                Text((meeting.calendarTitle.map { "\($0) • " } ?? "") + meeting.timeRange)
                     .font(.system(size: 20, design: template.fontStyle.design))
                     .foregroundStyle(text.opacity(0.6))
 
@@ -67,7 +70,7 @@ struct ReminderView: View {
                         guard acceptsInput else { return }
                         onDismiss()
                     }
-                        .buttonStyle(ReminderButtonStyle(textColor: template.textColor, prominent: meeting.link == nil, design: template.fontStyle.design))
+                        .buttonStyle(ReminderButtonStyle(textColor: textColor, prominent: meeting.link == nil, design: template.fontStyle.design))
                         .keyboardShortcut(isInteractive ? .cancelAction : nil)
 
                     if let link = meeting.link {
@@ -76,7 +79,7 @@ struct ReminderView: View {
                             if !meeting.isSample { openURL(link) }
                             onDismiss()
                         }
-                        .buttonStyle(ReminderButtonStyle(textColor: template.textColor, prominent: true, design: template.fontStyle.design))
+                        .buttonStyle(ReminderButtonStyle(textColor: textColor, prominent: true, design: template.fontStyle.design))
                         .keyboardShortcut(isInteractive ? .defaultAction : nil)
                     }
                 }
@@ -90,6 +93,7 @@ struct ReminderView: View {
             .scaleEffect(isInteractive && !isRevealed && !reduceMotion ? 0.92 : 1)
         }
         .ignoresSafeArea()
+        .environment(\.colorScheme, colorScheme)
         .onAppear {
             guard isInteractive else { return }
             withAnimation(.easeOut(duration: ReminderController.revealDuration)) { isRevealed = true }
@@ -122,14 +126,14 @@ struct ReminderView: View {
                         guard acceptsInput else { return }
                         onSnooze(.seconds(minutes * 60))
                     }
-                    .buttonStyle(SnoozeButtonStyle(textColor: template.textColor))
+                    .buttonStyle(SnoozeButtonStyle(textColor: textColor))
                     .accessibilityLabel(Text("Remind again in \(minutes) min"))
                 case .atStart:
                     Button("At start") {
                         guard acceptsInput else { return }
                         onSnooze(.seconds(max(0, meeting.start.timeIntervalSinceNow)))
                     }
-                    .buttonStyle(SnoozeButtonStyle(textColor: template.textColor))
+                    .buttonStyle(SnoozeButtonStyle(textColor: textColor))
                     .accessibilityLabel(Text("Remind again when the meeting starts"))
                 }
             }
@@ -145,6 +149,10 @@ struct ReminderView: View {
         case .lightBlur:
             Rectangle().fill(.ultraThinMaterial)
             Color.white.opacity(0.6)
+        case .tintedBlur:
+            Rectangle().fill(.ultraThinMaterial)
+            meeting.color.opacity(0.3)
+            colorScheme == .dark ? Color.black.opacity(0.5) : Color.white.opacity(0.55)
         case .calendarColor:
             meeting.color
         case .solid:

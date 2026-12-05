@@ -24,11 +24,14 @@ struct RGBColor: Codable, Hashable {
     static let white = RGBColor(red: 1, green: 1, blue: 1)
     static let ink = RGBColor(red: 0.08, green: 0.08, blue: 0.1)
     static let indigo = RGBColor(red: 0.13, green: 0.07, blue: 0.3)
+    static let pine = RGBColor(red: 0.06, green: 0.24, blue: 0.16)
+    static let gold = RGBColor(red: 0.98, green: 0.85, blue: 0.55)
+    static let night = RGBColor(red: 0.05, green: 0.05, blue: 0.12)
 }
 
 struct ReminderTemplate: Codable, Identifiable, Hashable {
     enum Background: String, Codable, CaseIterable, Identifiable {
-        case darkBlur, lightBlur, calendarColor, solid
+        case darkBlur, lightBlur, tintedBlur, calendarColor, solid
 
         var id: Self { self }
 
@@ -36,8 +39,23 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
             switch self {
             case .darkBlur: String(localized: "Dark blur")
             case .lightBlur: String(localized: "Light blur")
+            case .tintedBlur: String(localized: "Tinted blur")
             case .calendarColor: String(localized: "Calendar color")
             case .solid: String(localized: "Solid color")
+            }
+        }
+    }
+
+    enum Appearance: String, Codable, CaseIterable, Identifiable {
+        case auto, light, dark
+
+        var id: Self { self }
+
+        var label: String {
+            switch self {
+            case .auto: String(localized: "Auto")
+            case .light: String(localized: "Light")
+            case .dark: String(localized: "Dark")
             }
         }
     }
@@ -75,6 +93,7 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
     var titleSize: Double
     var showCountdown: Bool
     var showAccent: Bool
+    var appearance: Appearance = .auto
 
     var isBuiltIn: Bool { Self.builtIns.contains { $0.id == id } }
 
@@ -84,8 +103,24 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
         case Self.daylight.id: String(localized: "Daylight")
         case Self.calendar.id: String(localized: "Calendar color")
         case Self.minimal.id: String(localized: "Minimal")
+        case Self.tinted.id: String(localized: "Tinted")
+        case Self.christmas.id: String(localized: "Christmas")
+        case Self.newYear.id: String(localized: "New Year")
         default: name
         }
+    }
+
+    func colorScheme(system: ColorScheme) -> ColorScheme {
+        switch appearance {
+        case .auto: system
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+
+    func resolvedTextColor(in scheme: ColorScheme) -> RGBColor {
+        guard background == .tintedBlur else { return textColor }
+        return scheme == .dark ? .white : .ink
     }
 
     func duplicated(named name: String) -> ReminderTemplate {
@@ -119,5 +154,59 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
         fontStyle: .monospaced, titleSize: 48, showCountdown: false, showAccent: false
     )
 
-    static let builtIns = [midnight, daylight, calendar, minimal]
+    static let tinted = ReminderTemplate(
+        id: UUID(uuidString: "00000000-0000-0000-0000-000000000005")!,
+        name: "Tinted", background: .tintedBlur, solidColor: .indigo, textColor: .white,
+        fontStyle: .rounded, titleSize: 64, showCountdown: true, showAccent: true
+    )
+
+    static let builtIns = [midnight, daylight, tinted, calendar, minimal]
+
+    static let christmas = ReminderTemplate(
+        id: UUID(uuidString: "00000000-0000-0000-0000-000000000101")!,
+        name: "Christmas", background: .solid, solidColor: .pine, textColor: .gold,
+        fontStyle: .serif, titleSize: 68, showCountdown: true, showAccent: false
+    )
+
+    static let newYear = ReminderTemplate(
+        id: UUID(uuidString: "00000000-0000-0000-0000-000000000102")!,
+        name: "New Year", background: .solid, solidColor: .night, textColor: .gold,
+        fontStyle: .serif, titleSize: 68, showCountdown: true, showAccent: false
+    )
+
+    static let seasonals = [christmas, newYear]
+
+    static func seasonal(on date: Date, calendar: Calendar = Calendar(identifier: .gregorian)) -> ReminderTemplate? {
+        let day = calendar.dateComponents([.year, .month, .day], from: date)
+        guard let year = day.year, let month = day.month, let dayOfMonth = day.day else { return nil }
+        if (month == 12 && dayOfMonth == 31) || (month == 1 && dayOfMonth == 1) { return newYear }
+        guard let advent = firstSundayOfAdvent(year: year, calendar: calendar),
+              let afterBoxingDay = calendar.date(from: DateComponents(year: year, month: 12, day: 27)),
+              (advent..<afterBoxingDay).contains(calendar.startOfDay(for: date))
+        else { return nil }
+        return christmas
+    }
+
+    static func firstSundayOfAdvent(year: Int, calendar: Calendar) -> Date? {
+        guard let christmasDay = calendar.date(from: DateComponents(year: year, month: 12, day: 25)) else { return nil }
+        let weekday = calendar.component(.weekday, from: christmasDay)
+        let daysBackToFourthAdvent = weekday == 1 ? 7 : weekday - 1
+        return calendar.date(byAdding: .day, value: -daysBackToFourthAdvent - 21, to: christmasDay)
+    }
+}
+
+extension ReminderTemplate {
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        background = try container.decode(Background.self, forKey: .background)
+        solidColor = try container.decode(RGBColor.self, forKey: .solidColor)
+        textColor = try container.decode(RGBColor.self, forKey: .textColor)
+        fontStyle = try container.decode(FontStyle.self, forKey: .fontStyle)
+        titleSize = try container.decode(Double.self, forKey: .titleSize)
+        showCountdown = try container.decode(Bool.self, forKey: .showCountdown)
+        showAccent = try container.decode(Bool.self, forKey: .showAccent)
+        appearance = try container.decodeIfPresent(Appearance.self, forKey: .appearance) ?? .auto
+    }
 }

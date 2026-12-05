@@ -421,6 +421,41 @@
         }
       }
     },
+    "Auto" : {
+      "comment" : "Appearance option: follow the system light or dark mode.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        }
+      }
+    },
     "Automatically check for updates" : {
       "comment" : "Toggle in General settings, Updates section.",
       "localizations" : {
@@ -946,6 +981,41 @@
         }
       }
     },
+    "Christmas" : {
+      "comment" : "Name of the seasonal reminder template used during Advent and Christmas.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weihnachten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noël"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natale"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navidad"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natal"
+          }
+        }
+      }
+    },
     "Continue" : {
       "comment" : "What's new: close button",
       "localizations" : {
@@ -1047,6 +1117,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eigene Vorlage, bearbeitbar und auf diesem Mac gespeichert."
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "comment" : "Appearance option: always dark.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dunkel"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sombre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scuro"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oscuro"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuro"
           }
         }
       }
@@ -2031,6 +2136,41 @@
         }
       }
     },
+    "Light" : {
+      "comment" : "Appearance option: always light.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hell"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clair"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiaro"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claro"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claro"
+          }
+        }
+      }
+    },
     "Light blur" : {
       "comment" : "Reminder background option: blurred light overlay.",
       "localizations" : {
@@ -2342,6 +2482,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Novo"
+          }
+        }
+      }
+    },
+    "New Year" : {
+      "comment" : "Name of the seasonal reminder template used on New Year's Eve and New Year's Day.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neujahr"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvel An"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capodanno"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Año Nuevo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ano Novo"
           }
         }
       }
@@ -3221,6 +3396,41 @@
         }
       }
     },
+    "Replaces your template from the first Sunday of Advent to December 26 and from New Year's Eve to January 1." : {
+      "comment" : "Footer below the seasonal themes toggle.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ersetzt Deine Vorlage vom 1. Advent bis zum 26. Dezember und von Silvester bis zum 1. Januar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplace votre modèle du premier dimanche de l'Avent au 26 décembre et de la Saint-Sylvestre au 1er janvier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituisce il tuo modello dalla prima domenica di Avvento al 26 dicembre e da San Silvestro al 1° gennaio."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sustituye tu plantilla desde el primer domingo de Adviento hasta el 26 de diciembre y desde Nochevieja hasta el 1 de enero."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Substitui o teu modelo desde o primeiro domingo do Advento até 26 de dezembro e da passagem de ano até 1 de janeiro."
+          }
+        }
+      }
+    },
     "Request access" : {
       "comment" : "Permissions tab button that asks for calendar access.",
       "localizations" : {
@@ -3427,6 +3637,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aktuelle Bildschirmfreigabe"
+          }
+        }
+      }
+    },
+    "Seasonal themes" : {
+      "comment" : "Settings toggle: use special reminder templates around holidays.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisonale Vorlagen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thèmes saisonniers"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temi stagionali"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas de temporada"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas sazonais"
           }
         }
       }
@@ -4061,6 +4306,76 @@
         }
       }
     },
+    "Tinted" : {
+      "comment" : "Name of the built-in reminder template with a blur tinted in the calendar color.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getönt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teinté"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colorato"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tintado"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tingido"
+          }
+        }
+      }
+    },
+    "Tinted blur" : {
+      "comment" : "Reminder background option: blur tinted with the calendar color.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getönte Unschärfe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flou teinté"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sfocatura colorata"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desenfoque tintado"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desfoque tingido"
+          }
+        }
+      }
+    },
     "Title and time left, plus today's meetings with one click." : {
       "comment" : "Onboarding window: feature text on the welcome step.",
       "localizations" : {
@@ -4547,6 +4862,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Während Dein Bildschirm geteilt, aufgenommen oder synchronisiert wird, zeigt die Menüleiste nur \"upnext\" und Vollbild-Erinnerungen werden übersprungen."
+          }
+        }
+      }
+    },
+    "Work" : {
+      "comment" : "Calendar name of the sample meeting shown in previews.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travail"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavoro"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trabajo"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trabalho"
           }
         }
       }

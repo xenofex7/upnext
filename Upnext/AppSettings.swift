@@ -12,6 +12,8 @@ final class AppSettings {
         static let excludedCalendarIDs = "excludedCalendarIDs"
         static let templateID = "templateID"
         static let customTemplates = "customTemplates"
+        static let tintedAppearance = "tintedAppearance"
+        static let seasonalThemes = "seasonalThemes"
         static let hideWhileScreenSharing = "hideWhileScreenSharing"
         static let notifyAtCalendarAlerts = "notifyAtCalendarAlerts"
         static let lastSeenVersion = "lastSeenVersion"
@@ -35,6 +37,14 @@ final class AppSettings {
 
     var customTemplates: [ReminderTemplate] {
         didSet { defaults.set(try? JSONEncoder().encode(customTemplates), forKey: Key.customTemplates) }
+    }
+
+    var tintedAppearance: ReminderTemplate.Appearance {
+        didSet { defaults.set(tintedAppearance.rawValue, forKey: Key.tintedAppearance) }
+    }
+
+    var seasonalThemes: Bool {
+        didSet { defaults.set(seasonalThemes, forKey: Key.seasonalThemes) }
     }
 
     var hideWhileScreenSharing: Bool {
@@ -62,14 +72,37 @@ final class AppSettings {
         templateID = defaults.string(forKey: Key.templateID).flatMap(UUID.init) ?? ReminderTemplate.midnight.id
         customTemplates = defaults.data(forKey: Key.customTemplates)
             .flatMap { try? JSONDecoder().decode([ReminderTemplate].self, from: $0) } ?? []
+        tintedAppearance = defaults.string(forKey: Key.tintedAppearance).flatMap(ReminderTemplate.Appearance.init) ?? .auto
+        seasonalThemes = defaults.object(forKey: Key.seasonalThemes) as? Bool ?? true
     }
 
     var isFirstLaunch: Bool { lastSeenVersion == nil && !hadLaunchedBefore }
 
-    var allTemplates: [ReminderTemplate] { ReminderTemplate.builtIns + customTemplates }
+    var allTemplates: [ReminderTemplate] {
+        ReminderTemplate.builtIns.map { builtIn in
+            var template = builtIn
+            if template.background == .tintedBlur { template.appearance = tintedAppearance }
+            return template
+        } + customTemplates
+    }
 
     var selectedTemplate: ReminderTemplate {
         allTemplates.first { $0.id == templateID } ?? .midnight
+    }
+
+    func reminderTemplate(on date: Date) -> ReminderTemplate {
+        guard seasonalThemes, let seasonal = ReminderTemplate.seasonal(on: date) else { return selectedTemplate }
+        return seasonal
+    }
+
+    func setAppearance(_ appearance: ReminderTemplate.Appearance) {
+        var template = selectedTemplate
+        if template.isBuiltIn {
+            tintedAppearance = appearance
+        } else {
+            template.appearance = appearance
+            save(template)
+        }
     }
 
     func save(_ template: ReminderTemplate) {

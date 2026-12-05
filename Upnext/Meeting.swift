@@ -9,6 +9,7 @@ struct Meeting: Identifiable, Equatable {
     let link: URL?
     var alarmOffsets: [TimeInterval] = []
     var eventIdentifier: String?
+    var calendarTitle: String?
 
     var isSample: Bool { id == Self.sampleID }
 
@@ -36,7 +37,8 @@ struct Meeting: Identifiable, Equatable {
             start: now.addingTimeInterval(60),
             end: now.addingTimeInterval(31 * 60),
             color: .indigo,
-            link: URL(string: "https://meet.google.com/abc-defg-hij")
+            link: URL(string: "https://meet.google.com/abc-defg-hij"),
+            calendarTitle: String(localized: "Work")
         )
     }
 }

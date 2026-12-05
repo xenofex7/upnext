@@ -30,7 +30,11 @@ Shown once on first launch, before calendar access is requested, and again via S
 
 ## Full-screen reminder
 
-Shown at the configured lead time (default one minute) before start, on every connected screen, above all windows and spaces. Its look comes from a template: built-in `Midnight` (default, spec below), `Daylight`, `Calendar color`, `Minimal`, or a custom one (background, colors, font, title size, countdown, accent).
+Shown at the configured lead time (default one minute) before start, on every connected screen, above all windows and spaces. Its look comes from a template: built-in `Midnight` (default, spec below), `Daylight`, `Tinted`, `Calendar color`, `Minimal`, or a custom one (background, colors, font, title size, countdown, accent).
+
+`Tinted` is a blur tinted with the calendar color at 30%, darkened (black 50%) or lightened (white 55%) by its appearance setting: Auto follows the system light or dark mode, Light and Dark fix it. Text is white in dark and near-black in light.
+
+Seasonal templates replace the chosen one while "Seasonal themes" is on (default): `Christmas` (pine green, gold serif text) from the first Sunday of Advent to December 26, `New Year` (night blue, gold serif text) on December 31 and January 1.
 
 Midnight:
 
@@ -40,7 +44,7 @@ Midnight:
 | Calendar accent | Capsule 64 x 6 pt in the calendar color |
 | Countdown | SF Rounded 22 pt medium, white 70%, monospaced digits |
 | Title | SF Rounded 64 pt bold, white, centered, max 3 lines |
-| Time range | SF Rounded 20 pt, white 60% |
+| Calendar and time range | Calendar name, bullet, time range; SF Rounded 20 pt, white 60% |
 | Primary button | White capsule, black text, SF Rounded 20 pt semibold |
 | Secondary button | White 15% capsule, white text |
 | Snooze row | `Remind again` at white 60% plus `1 min`, `3 min`, `5 min` and `At start` as white 10% capsules, SF Rounded 15 pt medium |

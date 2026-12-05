@@ -87,6 +87,24 @@ struct AppSettingsTests {
         #expect(settings.customTemplates.map(\.name) == ["B"])
     }
 
+    @Test func seasonalThemeReplacesTheSelectedTemplateUnlessTurnedOff() {
+        let settings = AppSettings(defaults: makeDefaults())
+        let christmasEve = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 12, day: 24, hour: 9))!
+        #expect(settings.seasonalThemes)
+        #expect(settings.reminderTemplate(on: christmasEve) == .christmas)
+        settings.seasonalThemes = false
+        #expect(settings.reminderTemplate(on: christmasEve) == .midnight)
+    }
+
+    @Test func appearanceOfBuiltInTintedTemplateIsStored() {
+        let defaults = makeDefaults()
+        let settings = AppSettings(defaults: defaults)
+        settings.templateID = ReminderTemplate.tinted.id
+        settings.setAppearance(.dark)
+        #expect(AppSettings(defaults: defaults).selectedTemplate.appearance == .dark)
+        #expect(settings.customTemplates.isEmpty)
+    }
+
     @Test func builtInTemplatesAreMarked() {
         let allBuiltIn = ReminderTemplate.builtIns.allSatisfy { $0.isBuiltIn }
         #expect(allBuiltIn)

@@ -666,6 +666,41 @@
         }
       }
     },
+    "New Tinted template that follows light and dark mode, or stays light or dark" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Vorlage Getönt, die dem hellen und dunklen Modus folgt oder fix hell oder dunkel bleibt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveau modèle Teinté qui suit le mode clair ou sombre, ou reste clair ou sombre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuovo modello Colorato che segue la modalità chiara e scura, o resta chiaro o scuro"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nueva plantilla Tintado que sigue el modo claro y oscuro, o se queda clara u oscura"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo modelo Tingido que segue o modo claro e escuro, ou fica sempre claro ou escuro"
+          }
+        }
+      }
+    },
     "Notification permission status in the Permissions tab" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {
@@ -946,6 +981,41 @@
         }
       }
     },
+    "Seasonal themes for Christmas and New Year, which you can turn off in Settings" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisonale Vorlagen für Weihnachten und Neujahr, abschaltbar in den Einstellungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thèmes saisonniers pour Noël et le Nouvel An, désactivables dans les réglages"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temi stagionali per Natale e Capodanno, disattivabili nelle impostazioni"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas de temporada para Navidad y Año Nuevo, que puedes desactivar en Ajustes"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temas sazonais para o Natal e o Ano Novo, que podes desativar nas definições"
+          }
+        }
+      }
+    },
     "Settings > About now links to the website and the privacy policy" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {
@@ -1152,6 +1222,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O lembrete já não oferece voltar a lembrar depois de a reunião terminar"
+          }
+        }
+      }
+    },
+    "The reminder shows the calendar name next to the time" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Erinnerung zeigt den Kalendernamen neben der Uhrzeit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le rappel affiche le nom du calendrier à côté de l'heure"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il promemoria mostra il nome del calendario accanto all'orario"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El recordatorio muestra el nombre del calendario junto a la hora"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O lembrete mostra o nome do calendário junto à hora"
           }
         }
       }

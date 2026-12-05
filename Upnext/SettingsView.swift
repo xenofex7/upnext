@@ -205,10 +205,28 @@ private struct AppearanceSettingsView: View {
                         Button("Delete", role: .destructive) { confirmingDeletion = true }
                     }
                 }
+                if settings.selectedTemplate.background == .tintedBlur {
+                    Picker("Appearance", selection: Binding(get: { settings.selectedTemplate.appearance }, set: settings.setAppearance)) {
+                        ForEach(ReminderTemplate.Appearance.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                }
             } footer: {
                 Text(settings.selectedTemplate.isBuiltIn
                      ? "Built-in templates can't be changed. Duplicate one to make it your own."
                      : "Custom template, editable and stored on this Mac.")
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                Toggle("Seasonal themes", isOn: $settings.seasonalThemes)
+                HStack(spacing: 16) {
+                    ForEach(ReminderTemplate.seasonals) { TemplateCard(template: $0, isSelected: false) }
+                }
+                .opacity(settings.seasonalThemes ? 1 : 0.4)
+                .padding(.vertical, 6)
+            } footer: {
+                Text("Replaces your template from the first Sunday of Advent to December 26 and from New Year's Eve to January 1.")
                     .foregroundStyle(.secondary)
             }
         }
