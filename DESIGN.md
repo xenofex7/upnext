@@ -67,10 +67,10 @@ The test reminder in Settings uses a sample meeting. Its `Join meeting` button o
 
 Product page in `docs/`, built by GitHub Pages with Jekyll. Colors and sizes live as variables in `docs/site.css`.
 
-- Dark indigo background (`--bg`), raised surfaces in `--bg-raised`, hairlines in `--line`. Accent gradient indigo, violet, pink only on headline words.
+- Dark indigo background (`--bg`), raised surfaces in `--bg-raised`, hairlines in `--line`. One accent color, `--indigo-light` from the app icon, only on headline words. No gradients, no colored glows.
 - System font stack, no web fonts. Headlines bold with tight tracking, body 17 px.
 - One filled primary action per section: `Download for Mac`. Secondary actions as outlined buttons or text links.
 - Sections carry their headline alone, without labels above it. Features as a plain grid with a hairline on top, no cards, no icons.
-- Real screenshots of the app, fictional meeting names only.
+- Real screenshots of the app at 2x, fictional meeting names only. The full-screen reminder is shown large, across the content width.
 - No third-party requests: no web fonts, CDNs, analytics or cookies. The privacy policy states this.
 - Motion only on hover, off with `prefers-reduced-motion`.
