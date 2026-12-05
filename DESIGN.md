@@ -62,3 +62,15 @@ The test reminder in Settings uses a sample meeting. Its `Join meeting` button o
 
 - English source, short, sentence case. Localized into German (Swiss orthography, "ss"), French, Italian, Spanish and Portuguese via `Upnext/Localizable.xcstrings` and `Upnext/InfoPlist.xcstrings`.
 - Times follow the system locale.
+
+## Website
+
+Product page in `docs/`, built by GitHub Pages with Jekyll. Colors and sizes live as variables in `docs/site.css`.
+
+- Dark indigo background (`--bg`), raised surfaces in `--bg-raised`, hairlines in `--line`. Accent gradient indigo, violet, pink only on headline words.
+- System font stack, no web fonts. Headlines bold with tight tracking, body 17 px.
+- One filled primary action per section: `Download for Mac`. Secondary actions as outlined buttons or text links.
+- Sections carry their headline alone, without labels above it. Features as a plain grid with a hairline on top, no cards, no icons.
+- Real screenshots of the app, fictional meeting names only.
+- No third-party requests: no web fonts, CDNs, analytics or cookies. The privacy policy states this.
+- Motion only on hover, off with `prefers-reduced-motion`.

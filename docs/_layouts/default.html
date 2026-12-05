@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title and page.title != site.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }} - {{ site.tagline }}{% endif %}</title>
   {% seo title=false %}
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   {% include software-application.html %}
   <meta name="theme-color" content="#0c0a1d">
   <link rel="icon" href="{{ '/icon.png' | relative_url }}">

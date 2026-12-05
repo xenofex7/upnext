@@ -4,11 +4,14 @@ description: Free, open source Mac menu bar app that shows your next meeting, re
 baseurl: /upnext
 url: https://xenofex7.github.io
 lang: en
+locale: en_US
 defaults:
   - scope:
       path: ""
     values:
-      image: /images/og.png
+      image:
+        path: /images/og.png
+        alt: "upnext: never miss the next meeting on your Mac. The menu bar popover lists today's meetings with Join buttons."
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
