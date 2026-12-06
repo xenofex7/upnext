@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import SwiftUI
 import Testing
@@ -29,6 +30,12 @@ struct ReminderTemplateTests {
         #expect(ReminderTemplate.seasonal(on: date(2027, 1, 1), calendar: calendar) == .newYear)
         #expect(ReminderTemplate.seasonal(on: date(2027, 1, 2), calendar: calendar) == nil)
         #expect(ReminderTemplate.seasonal(on: date(2027, 7, 15), calendar: calendar) == nil)
+    }
+
+    @Test(arguments: ReminderTemplate.seasonals)
+    func seasonalBackgroundImageIsBundled(template: ReminderTemplate) throws {
+        let name = try #require(template.backgroundImage)
+        #expect(NSImage(named: name) != nil)
     }
 
     @Test func tintedTemplateFollowsAppearance() {

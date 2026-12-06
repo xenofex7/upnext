@@ -94,6 +94,7 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
     var showCountdown: Bool
     var showAccent: Bool
     var appearance: Appearance = .auto
+    var backgroundImage: String?
 
     var isBuiltIn: Bool { Self.builtIns.contains { $0.id == id } }
 
@@ -165,13 +166,15 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
     static let christmas = ReminderTemplate(
         id: UUID(uuidString: "00000000-0000-0000-0000-000000000101")!,
         name: "Christmas", background: .solid, solidColor: .pine, textColor: .gold,
-        fontStyle: .serif, titleSize: 68, showCountdown: true, showAccent: false
+        fontStyle: .serif, titleSize: 68, showCountdown: true, showAccent: false,
+        backgroundImage: "SeasonalChristmas"
     )
 
     static let newYear = ReminderTemplate(
         id: UUID(uuidString: "00000000-0000-0000-0000-000000000102")!,
         name: "New Year", background: .solid, solidColor: .night, textColor: .gold,
-        fontStyle: .serif, titleSize: 68, showCountdown: true, showAccent: false
+        fontStyle: .serif, titleSize: 68, showCountdown: true, showAccent: false,
+        backgroundImage: "SeasonalNewYear"
     )
 
     static let seasonals = [christmas, newYear]
@@ -208,5 +211,6 @@ extension ReminderTemplate {
         showCountdown = try container.decode(Bool.self, forKey: .showCountdown)
         showAccent = try container.decode(Bool.self, forKey: .showAccent)
         appearance = try container.decodeIfPresent(Appearance.self, forKey: .appearance) ?? .auto
+        backgroundImage = try container.decodeIfPresent(String.self, forKey: .backgroundImage)
     }
 }

@@ -981,37 +981,37 @@
         }
       }
     },
-    "Seasonal themes for Christmas and New Year, which you can turn off in Settings" : {
+    "Seasonal themes for Christmas and New Year with festive backgrounds, which you can turn off in Settings" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saisonale Vorlagen für Weihnachten und Neujahr, abschaltbar in den Einstellungen"
+            "value" : "Saisonale Vorlagen für Weihnachten und Neujahr mit festlichen Hintergründen, abschaltbar in den Einstellungen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thèmes saisonniers pour Noël et le Nouvel An, désactivables dans les réglages"
+            "value" : "Thèmes saisonniers pour Noël et le Nouvel An avec des fonds festifs, désactivables dans les réglages"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Temi stagionali per Natale e Capodanno, disattivabili nelle impostazioni"
+            "value" : "Temi stagionali per Natale e Capodanno con sfondi festivi, disattivabili nelle impostazioni"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Temas de temporada para Navidad y Año Nuevo, que puedes desactivar en Ajustes"
+            "value" : "Temas de temporada para Navidad y Año Nuevo con fondos festivos, que puedes desactivar en Ajustes"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Temas sazonais para o Natal e o Ano Novo, que podes desativar nas definições"
+            "value" : "Temas sazonais para o Natal e o Ano Novo com fundos festivos, que podes desativar nas definições"
           }
         }
       }

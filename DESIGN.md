@@ -34,7 +34,7 @@ Shown at the configured lead time (default one minute) before start, on every co
 
 `Tinted` is a blur tinted with the calendar color at 30%, darkened (black 50%) or lightened (white 55%) by its appearance setting: Auto follows the system light or dark mode, Light and Dark fix it. Text is white in dark and near-black in light.
 
-Seasonal templates replace the chosen one while "Seasonal themes" is on (default): `Christmas` (pine green, gold serif text) from the first Sunday of Advent to December 26, `New Year` (night blue, gold serif text) on December 31 and January 1.
+Seasonal templates replace the chosen one while "Seasonal themes" is on (default): `Christmas` (pine green, gold serif text, background photo with decorated fir branches left and right) from the first Sunday of Advent to December 26, `New Year` (night blue, gold serif text, background photo with fireworks left and right) on December 31 and January 1. The background photos are generated, kept dark in the center for the text, and live in the asset catalog as `SeasonalChristmas` and `SeasonalNewYear`.
 
 Midnight:
 

@@ -36,6 +36,11 @@ struct ReminderView: View {
     var body: some View {
         ZStack {
             background
+            if let backgroundImage = template.backgroundImage {
+                Color.clear
+                    .overlay(Image(backgroundImage).resizable().scaledToFill())
+                    .clipped()
+            }
 
             VStack(spacing: 28) {
                 if template.showAccent {
