@@ -33,9 +33,11 @@ struct ReminderTemplateTests {
     }
 
     @Test(arguments: ReminderTemplate.seasonals)
-    func seasonalBackgroundImageIsBundled(template: ReminderTemplate) throws {
-        let name = try #require(template.backgroundImage)
-        #expect(NSImage(named: name) != nil)
+    func seasonalBackgroundImagesAreBundled(template: ReminderTemplate) {
+        #expect(template.backgroundImages.count == 6)
+        for name in template.backgroundImages {
+            #expect(NSImage(named: name) != nil, "\(name) is missing")
+        }
     }
 
     @Test func tintedTemplateFollowsAppearance() {

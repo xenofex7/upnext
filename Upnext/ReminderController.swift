@@ -43,6 +43,7 @@ final class ReminderController {
     }
 
     private func present(_ meeting: Meeting, template: ReminderTemplate) {
+        let backgroundImage = template.backgroundImages.randomElement()
         panels = NSScreen.screens.map { screen in
             let panel = ReminderPanel(
                 contentRect: screen.frame,
@@ -60,6 +61,7 @@ final class ReminderController {
                 rootView: ReminderView(
                     meeting: meeting,
                     template: template,
+                    backgroundImage: backgroundImage,
                     onSnooze: { [weak self] delay in self?.snooze(meeting, template: template, for: delay) },
                     onDismiss: { [weak self] in self?.dismiss() }
                 )

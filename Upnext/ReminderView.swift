@@ -4,6 +4,7 @@ struct ReminderView: View {
     let meeting: Meeting
     let template: ReminderTemplate
     var isInteractive = true
+    var backgroundImage: String?
     var onSnooze: (Duration) -> Void = { _ in }
     let onDismiss: () -> Void
     @Environment(\.openURL) private var openURL
@@ -36,7 +37,7 @@ struct ReminderView: View {
     var body: some View {
         ZStack {
             background
-            if let backgroundImage = template.backgroundImage {
+            if let backgroundImage {
                 Color.clear
                     .overlay(Image(backgroundImage).resizable().scaledToFill())
                     .clipped()

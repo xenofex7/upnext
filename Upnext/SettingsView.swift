@@ -220,11 +220,6 @@ private struct AppearanceSettingsView: View {
 
             Section {
                 Toggle("Seasonal themes", isOn: $settings.seasonalThemes)
-                HStack(spacing: 16) {
-                    ForEach(ReminderTemplate.seasonals) { TemplateCard(template: $0, isSelected: false) }
-                }
-                .opacity(settings.seasonalThemes ? 1 : 0.4)
-                .padding(.vertical, 6)
             } footer: {
                 Text("Replaces your template from the first Sunday of Advent to December 26 and from New Year's Eve to January 1.")
                     .foregroundStyle(.secondary)
