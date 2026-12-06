@@ -221,7 +221,7 @@ private struct AppearanceSettingsView: View {
             Section {
                 Toggle("Seasonal themes", isOn: $settings.seasonalThemes)
             } footer: {
-                Text("Replaces your template for Halloween from October 25 to 31, for Christmas from the first Sunday of Advent to December 26 and for New Year from December 31 to January 1.")
+                Text("Replaces your template on Valentine's Day, from Good Friday to Easter Monday, for Halloween from October 25 to 31, for Christmas from the first Sunday of Advent to December 26 and for New Year from December 31 to January 1.")
                     .foregroundStyle(.secondary)
             }
         }

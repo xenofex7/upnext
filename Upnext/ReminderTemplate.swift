@@ -29,6 +29,10 @@ struct RGBColor: Codable, Hashable {
     static let night = RGBColor(red: 0.05, green: 0.05, blue: 0.12)
     static let dusk = RGBColor(red: 0.08, green: 0.04, blue: 0.1)
     static let pumpkin = RGBColor(red: 1, green: 0.62, blue: 0.2)
+    static let wine = RGBColor(red: 0.16, green: 0.03, blue: 0.06)
+    static let blush = RGBColor(red: 1, green: 0.78, blue: 0.82)
+    static let cream = RGBColor(red: 0.97, green: 0.95, blue: 0.9)
+    static let moss = RGBColor(red: 0.2, green: 0.24, blue: 0.16)
 }
 
 struct ReminderTemplate: Codable, Identifiable, Hashable {
@@ -110,6 +114,8 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
         case Self.christmas.id: String(localized: "Christmas")
         case Self.newYear.id: String(localized: "New Year")
         case Self.halloween.id: String(localized: "Halloween")
+        case Self.valentine.id: String(localized: "Valentine's Day")
+        case Self.easter.id: String(localized: "Easter")
         default: name
         }
     }
@@ -187,18 +193,51 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
         backgroundImages: (1...6).map { "SeasonalHalloween\($0)" }
     )
 
-    static let seasonals = [halloween, christmas, newYear]
+    static let valentine = ReminderTemplate(
+        id: UUID(uuidString: "00000000-0000-0000-0000-000000000104")!,
+        name: "Valentine's Day", background: .solid, solidColor: .wine, textColor: .blush,
+        fontStyle: .serif, titleSize: 68, showCountdown: true, showAccent: false,
+        backgroundImages: (1...6).map { "SeasonalValentine\($0)" }
+    )
+
+    static let easter = ReminderTemplate(
+        id: UUID(uuidString: "00000000-0000-0000-0000-000000000105")!,
+        name: "Easter", background: .solid, solidColor: .cream, textColor: .moss,
+        fontStyle: .serif, titleSize: 68, showCountdown: true, showAccent: false,
+        backgroundImages: (1...6).map { "SeasonalEaster\($0)" }
+    )
+
+    static let seasonals = [valentine, easter, halloween, christmas, newYear]
 
     static func seasonal(on date: Date, calendar: Calendar = Calendar(identifier: .gregorian)) -> ReminderTemplate? {
         let day = calendar.dateComponents([.year, .month, .day], from: date)
         guard let year = day.year, let month = day.month, let dayOfMonth = day.day else { return nil }
         if (month == 12 && dayOfMonth == 31) || (month == 1 && dayOfMonth == 1) { return newYear }
+        if month == 2 && dayOfMonth == 14 { return valentine }
         if month == 10 && dayOfMonth >= 25 { return halloween }
+        if let easterSunday = easterSunday(year: year, calendar: calendar),
+           let goodFriday = calendar.date(byAdding: .day, value: -2, to: easterSunday),
+           let afterEasterMonday = calendar.date(byAdding: .day, value: 2, to: easterSunday),
+           (goodFriday..<afterEasterMonday).contains(calendar.startOfDay(for: date)) {
+            return easter
+        }
         guard let advent = firstSundayOfAdvent(year: year, calendar: calendar),
               let afterBoxingDay = calendar.date(from: DateComponents(year: year, month: 12, day: 27)),
               (advent..<afterBoxingDay).contains(calendar.startOfDay(for: date))
         else { return nil }
         return christmas
+    }
+
+    static func easterSunday(year: Int, calendar: Calendar) -> Date? {
+        let a = year % 19, b = year / 100, c = year % 100
+        let d = b / 4, e = b % 4, f = (b + 8) / 25, g = (b - f + 1) / 3
+        let h = (19 * a + b - d - g + 15) % 30
+        let i = c / 4, k = c % 4
+        let l = (32 + 2 * e + 2 * i - h - k) % 7
+        let m = (a + 11 * h + 22 * l) / 451
+        let month = (h + l - 7 * m + 114) / 31
+        let day = (h + l - 7 * m + 114) % 31 + 1
+        return calendar.date(from: DateComponents(year: year, month: month, day: day))
     }
 
     static func firstSundayOfAdvent(year: Int, calendar: Calendar) -> Date? {

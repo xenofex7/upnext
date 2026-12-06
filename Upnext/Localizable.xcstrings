@@ -1436,6 +1436,41 @@
         }
       }
     },
+    "Easter" : {
+      "comment" : "Name of the seasonal reminder template used from Good Friday to Easter Monday.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostern"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pâques"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasqua"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pascua"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páscoa"
+          }
+        }
+      }
+    },
     "Edit…" : {
       "comment" : "Appearance settings button that opens the selected custom template in the editor.",
       "localizations" : {
@@ -3431,37 +3466,37 @@
         }
       }
     },
-    "Replaces your template for Halloween from October 25 to 31, for Christmas from the first Sunday of Advent to December 26 and for New Year from December 31 to January 1." : {
+    "Replaces your template on Valentine's Day, from Good Friday to Easter Monday, for Halloween from October 25 to 31, for Christmas from the first Sunday of Advent to December 26 and for New Year from December 31 to January 1." : {
       "comment" : "Footer below the seasonal themes toggle.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ersetzt Deine Vorlage an Halloween vom 25. bis 31. Oktober, an Weihnachten vom 1. Advent bis zum 26. Dezember und an Neujahr vom 31. Dezember bis zum 1. Januar."
+            "value" : "Ersetzt Deine Vorlage am Valentinstag, von Karfreitag bis Ostermontag, an Halloween vom 25. bis 31. Oktober, an Weihnachten vom 1. Advent bis zum 26. Dezember und an Neujahr vom 31. Dezember bis zum 1. Januar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remplace votre modèle pour Halloween du 25 au 31 octobre, pour Noël du premier dimanche de l'Avent au 26 décembre et pour le Nouvel An du 31 décembre au 1er janvier."
+            "value" : "Remplace votre modèle à la Saint-Valentin, du Vendredi saint au lundi de Pâques, pour Halloween du 25 au 31 octobre, pour Noël du premier dimanche de l'Avent au 26 décembre et pour le Nouvel An du 31 décembre au 1er janvier."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sostituisce il tuo modello per Halloween dal 25 al 31 ottobre, per Natale dalla prima domenica di Avvento al 26 dicembre e per Capodanno dal 31 dicembre al 1° gennaio."
+            "value" : "Sostituisce il tuo modello a San Valentino, dal Venerdì santo al Lunedì dell'Angelo, per Halloween dal 25 al 31 ottobre, per Natale dalla prima domenica di Avvento al 26 dicembre e per Capodanno dal 31 dicembre al 1° gennaio."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sustituye tu plantilla en Halloween del 25 al 31 de octubre, en Navidad desde el primer domingo de Adviento hasta el 26 de diciembre y en Año Nuevo del 31 de diciembre al 1 de enero."
+            "value" : "Sustituye tu plantilla en San Valentín, del Viernes Santo al Lunes de Pascua, en Halloween del 25 al 31 de octubre, en Navidad desde el primer domingo de Adviento hasta el 26 de diciembre y en Año Nuevo del 31 de diciembre al 1 de enero."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Substitui o teu modelo no Halloween de 25 a 31 de outubro, no Natal desde o primeiro domingo do Advento até 26 de dezembro e no Ano Novo de 31 de dezembro a 1 de janeiro."
+            "value" : "Substitui o teu modelo no Dia dos Namorados, de Sexta-feira Santa a Segunda-feira de Páscoa, no Halloween de 25 a 31 de outubro, no Natal desde o primeiro domingo do Advento até 26 de dezembro e no Ano Novo de 31 de dezembro a 1 de janeiro."
           }
         }
       }
@@ -4582,6 +4617,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Updates"
+          }
+        }
+      }
+    },
+    "Valentine's Day" : {
+      "comment" : "Name of the seasonal reminder template used on February 14.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valentinstag"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saint-Valentin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "San Valentino"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "San Valentín"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dia dos Namorados"
           }
         }
       }

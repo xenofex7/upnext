@@ -32,6 +32,25 @@ struct ReminderTemplateTests {
         #expect(ReminderTemplate.seasonal(on: date(2027, 7, 15), calendar: calendar) == nil)
     }
 
+    @Test(arguments: [(2025, 4, 20), (2026, 4, 5), (2027, 3, 28), (2028, 4, 16), (2038, 4, 25)])
+    func easterSunday(year: Int, month: Int, day: Int) {
+        let easter = ReminderTemplate.easterSunday(year: year, calendar: calendar)
+        #expect(easter == calendar.date(from: DateComponents(year: year, month: month, day: day)))
+    }
+
+    @Test func easterRunsFromGoodFridayThroughEasterMonday() {
+        #expect(ReminderTemplate.seasonal(on: date(2026, 4, 2, hour: 23), calendar: calendar) == nil)
+        #expect(ReminderTemplate.seasonal(on: date(2026, 4, 3, hour: 0), calendar: calendar) == .easter)
+        #expect(ReminderTemplate.seasonal(on: date(2026, 4, 6, hour: 23), calendar: calendar) == .easter)
+        #expect(ReminderTemplate.seasonal(on: date(2026, 4, 7, hour: 0), calendar: calendar) == nil)
+    }
+
+    @Test func valentinesDayIsFebruary14() {
+        #expect(ReminderTemplate.seasonal(on: date(2027, 2, 13), calendar: calendar) == nil)
+        #expect(ReminderTemplate.seasonal(on: date(2027, 2, 14), calendar: calendar) == .valentine)
+        #expect(ReminderTemplate.seasonal(on: date(2027, 2, 15), calendar: calendar) == nil)
+    }
+
     @Test func halloweenRunsFromOctober25ThroughOctober31() {
         #expect(ReminderTemplate.seasonal(on: date(2026, 10, 24, hour: 23), calendar: calendar) == nil)
         #expect(ReminderTemplate.seasonal(on: date(2026, 10, 25, hour: 0), calendar: calendar) == .halloween)
