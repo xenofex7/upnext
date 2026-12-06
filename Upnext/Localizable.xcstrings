@@ -1646,6 +1646,41 @@
         }
       }
     },
+    "Halloween" : {
+      "comment" : "Name of the seasonal reminder template used in the last week of October.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halloween"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halloween"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halloween"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halloween"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halloween"
+          }
+        }
+      }
+    },
     "Here is what changed since you last opened upnext." : {
       "comment" : "What's new subtitle after an update",
       "localizations" : {
@@ -3396,37 +3431,37 @@
         }
       }
     },
-    "Replaces your template from the first Sunday of Advent to December 26 and from New Year's Eve to January 1." : {
+    "Replaces your template for Halloween from October 25 to 31, for Christmas from the first Sunday of Advent to December 26 and for New Year from December 31 to January 1." : {
       "comment" : "Footer below the seasonal themes toggle.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ersetzt Deine Vorlage vom 1. Advent bis zum 26. Dezember und von Silvester bis zum 1. Januar."
+            "value" : "Ersetzt Deine Vorlage an Halloween vom 25. bis 31. Oktober, an Weihnachten vom 1. Advent bis zum 26. Dezember und an Neujahr vom 31. Dezember bis zum 1. Januar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remplace votre modèle du premier dimanche de l'Avent au 26 décembre et de la Saint-Sylvestre au 1er janvier."
+            "value" : "Remplace votre modèle pour Halloween du 25 au 31 octobre, pour Noël du premier dimanche de l'Avent au 26 décembre et pour le Nouvel An du 31 décembre au 1er janvier."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sostituisce il tuo modello dalla prima domenica di Avvento al 26 dicembre e da San Silvestro al 1° gennaio."
+            "value" : "Sostituisce il tuo modello per Halloween dal 25 al 31 ottobre, per Natale dalla prima domenica di Avvento al 26 dicembre e per Capodanno dal 31 dicembre al 1° gennaio."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sustituye tu plantilla desde el primer domingo de Adviento hasta el 26 de diciembre y desde Nochevieja hasta el 1 de enero."
+            "value" : "Sustituye tu plantilla en Halloween del 25 al 31 de octubre, en Navidad desde el primer domingo de Adviento hasta el 26 de diciembre y en Año Nuevo del 31 de diciembre al 1 de enero."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Substitui o teu modelo desde o primeiro domingo do Advento até 26 de dezembro e da passagem de ano até 1 de janeiro."
+            "value" : "Substitui o teu modelo no Halloween de 25 a 31 de outubro, no Natal desde o primeiro domingo do Advento até 26 de dezembro e no Ano Novo de 31 de dezembro a 1 de janeiro."
           }
         }
       }

@@ -27,6 +27,8 @@ struct RGBColor: Codable, Hashable {
     static let pine = RGBColor(red: 0.06, green: 0.24, blue: 0.16)
     static let gold = RGBColor(red: 0.98, green: 0.85, blue: 0.55)
     static let night = RGBColor(red: 0.05, green: 0.05, blue: 0.12)
+    static let dusk = RGBColor(red: 0.08, green: 0.04, blue: 0.1)
+    static let pumpkin = RGBColor(red: 1, green: 0.62, blue: 0.2)
 }
 
 struct ReminderTemplate: Codable, Identifiable, Hashable {
@@ -107,6 +109,7 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
         case Self.tinted.id: String(localized: "Tinted")
         case Self.christmas.id: String(localized: "Christmas")
         case Self.newYear.id: String(localized: "New Year")
+        case Self.halloween.id: String(localized: "Halloween")
         default: name
         }
     }
@@ -177,12 +180,20 @@ struct ReminderTemplate: Codable, Identifiable, Hashable {
         backgroundImages: (1...6).map { "SeasonalNewYear\($0)" }
     )
 
-    static let seasonals = [christmas, newYear]
+    static let halloween = ReminderTemplate(
+        id: UUID(uuidString: "00000000-0000-0000-0000-000000000103")!,
+        name: "Halloween", background: .solid, solidColor: .dusk, textColor: .pumpkin,
+        fontStyle: .serif, titleSize: 68, showCountdown: true, showAccent: false,
+        backgroundImages: (1...6).map { "SeasonalHalloween\($0)" }
+    )
+
+    static let seasonals = [halloween, christmas, newYear]
 
     static func seasonal(on date: Date, calendar: Calendar = Calendar(identifier: .gregorian)) -> ReminderTemplate? {
         let day = calendar.dateComponents([.year, .month, .day], from: date)
         guard let year = day.year, let month = day.month, let dayOfMonth = day.day else { return nil }
         if (month == 12 && dayOfMonth == 31) || (month == 1 && dayOfMonth == 1) { return newYear }
+        if month == 10 && dayOfMonth >= 25 { return halloween }
         guard let advent = firstSundayOfAdvent(year: year, calendar: calendar),
               let afterBoxingDay = calendar.date(from: DateComponents(year: year, month: 12, day: 27)),
               (advent..<afterBoxingDay).contains(calendar.startOfDay(for: date))

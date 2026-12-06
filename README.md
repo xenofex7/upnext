@@ -36,7 +36,7 @@ upnext is a small macOS menu bar app that keeps your next meeting in sight. It r
 - Kept out of screen recordings and screen shares where macOS allows it
 - Shows the calendar name next to the time
 - Five built-in templates (Midnight, Daylight, Tinted, Calendar color, Minimal) and your own: background, text color, font, title size, countdown and accent, with live preview. Tinted follows light and dark mode or stays light or dark.
-- Seasonal themes for Christmas (from the first Sunday of Advent to December 26) and New Year, can be turned off
+- Seasonal themes for Halloween (October 25 to 31), Christmas (from the first Sunday of Advent to December 26) and New Year, each with six festive backgrounds picked at random, can be turned off
 
 ### Privacy and notifications
 

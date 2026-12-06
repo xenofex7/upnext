@@ -32,6 +32,13 @@ struct ReminderTemplateTests {
         #expect(ReminderTemplate.seasonal(on: date(2027, 7, 15), calendar: calendar) == nil)
     }
 
+    @Test func halloweenRunsFromOctober25ThroughOctober31() {
+        #expect(ReminderTemplate.seasonal(on: date(2026, 10, 24, hour: 23), calendar: calendar) == nil)
+        #expect(ReminderTemplate.seasonal(on: date(2026, 10, 25, hour: 0), calendar: calendar) == .halloween)
+        #expect(ReminderTemplate.seasonal(on: date(2026, 10, 31, hour: 23), calendar: calendar) == .halloween)
+        #expect(ReminderTemplate.seasonal(on: date(2026, 11, 1, hour: 0), calendar: calendar) == nil)
+    }
+
     @Test(arguments: ReminderTemplate.seasonals)
     func seasonalBackgroundImagesAreBundled(template: ReminderTemplate) {
         #expect(template.backgroundImages.count == 6)
