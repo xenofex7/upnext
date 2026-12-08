@@ -206,7 +206,7 @@ private struct AppearanceSettingsView: View {
                     }
                 }
                 if settings.selectedTemplate.background == .tintedBlur {
-                    Picker("Appearance", selection: Binding(get: { settings.selectedTemplate.appearance }, set: settings.setAppearance)) {
+                    Picker("Appearance", selection: Binding(get: { settings.selectedTemplate.appearance }, set: { settings.setAppearance($0) })) {
                         ForEach(ReminderTemplate.Appearance.allCases) { Text($0.label).tag($0) }
                     }
                     .pickerStyle(.segmented)
