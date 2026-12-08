@@ -1121,6 +1121,41 @@
         }
       }
     },
+    "Settings use thin scroll bars that hide while you are not scrolling, also with a mouse" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Einstellungen zeigen schmale Scrollbalken, die sich beim Nichtscrollen ausblenden, auch mit Maus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les réglages affichent des barres de défilement fines qui se masquent quand vous ne faites pas défiler, même avec une souris"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le impostazioni mostrano barre di scorrimento sottili che si nascondono quando non scorri, anche con il mouse"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los ajustes muestran barras de desplazamiento finas que se ocultan cuando no te desplazas, también con ratón"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os ajustes mostram barras de rolagem finas que se ocultam quando você não está rolando, também com mouse"
+          }
+        }
+      }
+    },
     "Signed and notarized DMG download" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {

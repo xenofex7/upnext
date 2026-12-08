@@ -116,6 +116,7 @@ private struct GeneralSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .background(OverlayScrollers())
     }
 }
 
@@ -147,6 +148,7 @@ private struct CalendarSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .background(OverlayScrollers())
     }
 
     private func binding(for calendar: CalendarInfo) -> Binding<Bool> {
@@ -226,6 +228,7 @@ private struct AppearanceSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .background(OverlayScrollers())
         .sheet(item: $editing) { template in
             TemplateEditor(template: template) { saved in
                 settings.save(saved)
@@ -326,6 +329,7 @@ private struct TemplateEditor: View {
                     Toggle("Show calendar color accent", isOn: $template.showAccent)
                 }
                 .formStyle(.grouped)
+                .background(OverlayScrollers())
                 .frame(width: 320)
 
                 ReminderPreview(template: template, width: 340)
@@ -405,6 +409,7 @@ private struct PermissionsSettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .background(OverlayScrollers())
         .onAppear(perform: refresh)
         .onReceive(Timer.publish(every: 2, on: .main, in: .common).autoconnect()) { _ in refresh() }
     }
