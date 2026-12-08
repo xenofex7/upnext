@@ -4,8 +4,6 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
-## [2.5.0] - 2026-12-08
-
 ### Added
 
 - The reminder shows the calendar name next to the time
