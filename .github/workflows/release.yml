@@ -13,7 +13,7 @@ jobs:
     env:
       VERSION: ${{ github.ref_name }}
       # renovate: datasource=github-releases depName=sparkle-project/Sparkle
-      SPARKLE_VERSION: 2.10.1
+      SPARKLE_VERSION: 2.11.0
     steps:
       - uses: actions/checkout@v7
 
