@@ -3501,41 +3501,6 @@
         }
       }
     },
-    "Request access" : {
-      "comment" : "Permissions tab button that asks for calendar access.",
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Richiedi accesso"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Demander l'accès"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solicitar acceso"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solicitar acesso"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zugriff anfordern"
-          }
-        }
-      }
-    },
     "Right before a meeting, a reminder covers every screen. Return joins, Esc dismisses, or snooze it for a few minutes." : {
       "comment" : "Onboarding window: reminder step text.",
       "localizations" : {

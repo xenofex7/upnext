@@ -388,7 +388,7 @@ private struct PermissionsSettingsView: View {
                     isGranted: [.authorized, .provisional].contains(notificationStatus)
                 ) {
                     if notificationStatus == .notDetermined {
-                        Button("Request access") {
+                        Button("Continue") {
                             Task {
                                 _ = await notifier.requestAuthorization()
                                 refresh()

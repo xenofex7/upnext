@@ -72,7 +72,7 @@ struct CalendarPermissionRow: View {
     var body: some View {
         PermissionRow(title: "Calendar full access", detail: status.permissionDetail, isGranted: status == .fullAccess) {
             if status == .notDetermined {
-                Button("Request access") {
+                Button("Continue") {
                     Task {
                         await store.start()
                         refresh()

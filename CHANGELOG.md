@@ -6,6 +6,7 @@ All notable changes to upnext are documented in this file.
 
 ### Changed
 
+- The buttons that ask for calendar and notification access now say Continue
 - Settings use thin scroll bars that hide while you are not scrolling, also with a mouse
 
 ## [2.5.1] - 2026-12-08

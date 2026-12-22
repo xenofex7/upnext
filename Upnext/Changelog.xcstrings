@@ -1226,6 +1226,41 @@
         }
       }
     },
+    "The buttons that ask for calendar and notification access now say Continue" : {
+      "comment" : "Changelog entry shown in the What's new window",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Knöpfe für den Kalender- und Mitteilungszugriff heissen jetzt Weiter"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les boutons qui demandent l'accès au calendrier et aux notifications indiquent désormais Continuer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I pulsanti che chiedono l'accesso al calendario e alle notifiche ora dicono Continua"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los botones que piden acceso al calendario y a las notificaciones ahora dicen Continuar"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os botões que pedem acesso ao calendário e às notificações agora dizem Continuar"
+          }
+        }
+      }
+    },
     "The reminder no longer offers to remind you again after the meeting has ended" : {
       "comment" : "Changelog entry shown in the What's new window",
       "localizations" : {
