@@ -4,6 +4,8 @@ All notable changes to upnext are documented in this file.
 
 ## [Unreleased]
 
+## [2.5.2] - 2026-12-22
+
 ### Changed
 
 - The buttons that ask for calendar and notification access now say Continue
